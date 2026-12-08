@@ -1,7 +1,7 @@
 {
-    "generatedAtUtc":  "2026-12-08T10:42:28.6651167+00:00",
-    "repoCount":  43,
-    "totalCommits":  1017,
+    "generatedAtUtc":  "2026-12-08T10:53:50.9103500+00:00",
+    "repoCount":  44,
+    "totalCommits":  1020,
     "repos":  [
                   {
                       "app":  "_audit",
@@ -54,6 +54,11 @@
                       "commits":  40
                   },
                   {
+                      "app":  "MiniDevHub",
+                      "branch":  "master",
+                      "commits":  1
+                  },
+                  {
                       "app":  "MiniDMS",
                       "branch":  "main",
                       "commits":  40
@@ -76,7 +81,7 @@
                   {
                       "app":  "MiniHCC",
                       "branch":  "master",
-                      "commits":  3
+                      "commits":  4
                   },
                   {
                       "app":  "MiniHR",
@@ -176,7 +181,7 @@
                   {
                       "app":  "MiniSSO",
                       "branch":  "master",
-                      "commits":  26
+                      "commits":  27
                   },
                   {
                       "app":  "MiniStamp",
@@ -226,7 +231,7 @@
                   },
                   {
                       "wave":  "wave-1-export-auth",
-                      "count":  211
+                      "count":  212
                   },
                   {
                       "wave":  "wave-2-react-spa",
@@ -234,14 +239,56 @@
                   },
                   {
                       "wave":  "wave-3-enterprise",
-                      "count":  85
+                      "count":  86
                   },
                   {
                       "wave":  "wave-4-platform",
-                      "count":  50
+                      "count":  51
                   }
               ],
     "commits":  [
+                    {
+                        "id":  "MiniSSO-3b49cc3",
+                        "app":  "MiniSSO",
+                        "branch":  "master",
+                        "sha":  "3b49cc30dd444bb6cc9a9305c3043e6ad1cd5974",
+                        "shortSha":  "3b49cc3",
+                        "dateIso":  "2026-12-08T17:52:58+07:00",
+                        "author":  "kientran1705",
+                        "subject":  "fix(ui): guard unauthenticated /api/v1/dashboard call on landing for zero console 401s",
+                        "filesChanged":  3,
+                        "insertions":  33,
+                        "deletions":  19,
+                        "waveTag":  "wave-1-export-auth"
+                    },
+                    {
+                        "id":  "MiniHCC-dccfc5b",
+                        "app":  "MiniHCC",
+                        "branch":  "master",
+                        "sha":  "dccfc5b0a7b740ee64185cca5208011ef7efc842",
+                        "shortSha":  "dccfc5b",
+                        "dateIso":  "2026-12-08T17:52:41+07:00",
+                        "author":  "kientran1705",
+                        "subject":  "fix(mobile): wrap section header and export bar cleanly on 390x844 viewport",
+                        "filesChanged":  4,
+                        "insertions":  27,
+                        "deletions":  3,
+                        "waveTag":  "wave-3-enterprise"
+                    },
+                    {
+                        "id":  "MiniDevHub-6da16a3",
+                        "app":  "MiniDevHub",
+                        "branch":  "master",
+                        "sha":  "6da16a33e4f53b4f0842bd4113f2ce67cd00365f",
+                        "shortSha":  "6da16a3",
+                        "dateIso":  "2026-12-08T17:42:50+07:00",
+                        "author":  "kientran1705",
+                        "subject":  "feat(devhub): launch VinaCore MiniDevHub portal (.NET 10 + React 19.3.1) with full 39-repo git history \u0026 _platform v1.1.1 snapshot",
+                        "filesChanged":  108,
+                        "insertions":  53543,
+                        "deletions":  0,
+                        "waveTag":  "wave-4-platform"
+                    },
                     {
                         "id":  "MiniNotify-816f25c",
                         "app":  "MiniNotify",
@@ -803,20 +850,6 @@
                         "waveTag":  "wave-0-foundation"
                     },
                     {
-                        "id":  "MiniHCC-7704700",
-                        "app":  "MiniHCC",
-                        "branch":  "master",
-                        "sha":  "7704700f819d1eb066635fe149e6df6f794fba75",
-                        "shortSha":  "7704700",
-                        "dateIso":  "2026-12-08T16:59:50+07:00",
-                        "author":  "kientran1705",
-                        "subject":  "feat(auth): idempotently seed 3 global admin accounts (precomputed hashes) and disable Vite sourcemaps",
-                        "filesChanged":  2,
-                        "insertions":  59,
-                        "deletions":  1,
-                        "waveTag":  "wave-1-export-auth"
-                    },
-                    {
                         "id":  "MiniVeloca-9166c9e",
                         "app":  "MiniVeloca",
                         "branch":  "master",
@@ -831,16 +864,30 @@
                         "waveTag":  "wave-1-export-auth"
                     },
                     {
-                        "id":  "MiniContract-09476fa",
-                        "app":  "MiniContract",
+                        "id":  "MiniHCC-7704700",
+                        "app":  "MiniHCC",
                         "branch":  "master",
-                        "sha":  "09476fadeecb97ceac2584078eef860bc9e2133a",
-                        "shortSha":  "09476fa",
+                        "sha":  "7704700f819d1eb066635fe149e6df6f794fba75",
+                        "shortSha":  "7704700",
+                        "dateIso":  "2026-12-08T16:59:50+07:00",
+                        "author":  "kientran1705",
+                        "subject":  "feat(auth): idempotently seed 3 global admin accounts (precomputed hashes) and disable Vite sourcemaps",
+                        "filesChanged":  2,
+                        "insertions":  59,
+                        "deletions":  1,
+                        "waveTag":  "wave-1-export-auth"
+                    },
+                    {
+                        "id":  "MiniWMS-95e087d",
+                        "app":  "MiniWMS",
+                        "branch":  "master",
+                        "sha":  "95e087d5969f97a4cbabd00a49cf8d326f4bc465",
+                        "shortSha":  "95e087d",
                         "dateIso":  "2026-12-08T16:59:49+07:00",
                         "author":  "kientran1705",
                         "subject":  "feat(auth): idempotently seed 3 global admin accounts (precomputed hashes) and disable Vite sourcemaps",
                         "filesChanged":  2,
-                        "insertions":  54,
+                        "insertions":  64,
                         "deletions":  1,
                         "waveTag":  "wave-1-export-auth"
                     },
@@ -856,20 +903,6 @@
                         "filesChanged":  5,
                         "insertions":  48,
                         "deletions":  3,
-                        "waveTag":  "wave-1-export-auth"
-                    },
-                    {
-                        "id":  "MiniWMS-95e087d",
-                        "app":  "MiniWMS",
-                        "branch":  "master",
-                        "sha":  "95e087d5969f97a4cbabd00a49cf8d326f4bc465",
-                        "shortSha":  "95e087d",
-                        "dateIso":  "2026-12-08T16:59:49+07:00",
-                        "author":  "kientran1705",
-                        "subject":  "feat(auth): idempotently seed 3 global admin accounts (precomputed hashes) and disable Vite sourcemaps",
-                        "filesChanged":  2,
-                        "insertions":  64,
-                        "deletions":  1,
                         "waveTag":  "wave-1-export-auth"
                     },
                     {
@@ -898,6 +931,20 @@
                         "filesChanged":  10,
                         "insertions":  220,
                         "deletions":  23,
+                        "waveTag":  "wave-1-export-auth"
+                    },
+                    {
+                        "id":  "MiniContract-09476fa",
+                        "app":  "MiniContract",
+                        "branch":  "master",
+                        "sha":  "09476fadeecb97ceac2584078eef860bc9e2133a",
+                        "shortSha":  "09476fa",
+                        "dateIso":  "2026-12-08T16:59:49+07:00",
+                        "author":  "kientran1705",
+                        "subject":  "feat(auth): idempotently seed 3 global admin accounts (precomputed hashes) and disable Vite sourcemaps",
+                        "filesChanged":  2,
+                        "insertions":  54,
+                        "deletions":  1,
                         "waveTag":  "wave-1-export-auth"
                     },
                     {
@@ -2693,20 +2740,6 @@
                         "waveTag":  "wave-3-enterprise"
                     },
                     {
-                        "id":  "MiniRBAC-6a39c85",
-                        "app":  "MiniRBAC",
-                        "branch":  "master",
-                        "sha":  "6a39c8589cc9ae9e0cae8762f43f24903229f397",
-                        "shortSha":  "6a39c85",
-                        "dateIso":  "2026-12-08T12:49:05+07:00",
-                        "author":  "kientran1705",
-                        "subject":  "feat(minirbac): rewrite to 100% pure React 18 SPA, secure /api/orgs/register, add JIT/SoD/ABAC/recertification \u0026 PdfSharpCore",
-                        "filesChanged":  37,
-                        "insertions":  8642,
-                        "deletions":  1870,
-                        "waveTag":  "wave-3-enterprise"
-                    },
-                    {
                         "id":  "MiniForm-a9f474b",
                         "app":  "MiniForm",
                         "branch":  "master",
@@ -2719,6 +2752,20 @@
                         "insertions":  9209,
                         "deletions":  1803,
                         "waveTag":  "wave-2-react-spa"
+                    },
+                    {
+                        "id":  "MiniRBAC-6a39c85",
+                        "app":  "MiniRBAC",
+                        "branch":  "master",
+                        "sha":  "6a39c8589cc9ae9e0cae8762f43f24903229f397",
+                        "shortSha":  "6a39c85",
+                        "dateIso":  "2026-12-08T12:49:05+07:00",
+                        "author":  "kientran1705",
+                        "subject":  "feat(minirbac): rewrite to 100% pure React 18 SPA, secure /api/orgs/register, add JIT/SoD/ABAC/recertification \u0026 PdfSharpCore",
+                        "filesChanged":  37,
+                        "insertions":  8642,
+                        "deletions":  1870,
+                        "waveTag":  "wave-3-enterprise"
                     },
                     {
                         "id":  "DropshipOpsVN-0e0c41b",
@@ -10113,20 +10160,6 @@
                         "waveTag":  "wave-0-foundation"
                     },
                     {
-                        "id":  "_audit-6dc6a7a",
-                        "app":  "_audit",
-                        "branch":  "master",
-                        "sha":  "6dc6a7a0d98899243d379fcff52f6ca73cf87df6",
-                        "shortSha":  "6dc6a7a",
-                        "dateIso":  "2026-10-12T08:58:17+07:00",
-                        "author":  "kientran1705",
-                        "subject":  "Round 161: 1:1 error codes \u0026 guards SerAppTypeMsts, NetworkMsts, MstMaintainTaskItems; port §12 fields",
-                        "filesChanged":  2,
-                        "insertions":  379,
-                        "deletions":  1,
-                        "waveTag":  "wave-2-react-spa"
-                    },
-                    {
                         "id":  "labs-audit-6dc6a7a",
                         "app":  "labs-audit",
                         "branch":  "master",
@@ -10141,8 +10174,22 @@
                         "waveTag":  "wave-2-react-spa"
                     },
                     {
-                        "id":  "_audit-8c4fc7d",
+                        "id":  "_audit-6dc6a7a",
                         "app":  "_audit",
+                        "branch":  "master",
+                        "sha":  "6dc6a7a0d98899243d379fcff52f6ca73cf87df6",
+                        "shortSha":  "6dc6a7a",
+                        "dateIso":  "2026-10-12T08:58:17+07:00",
+                        "author":  "kientran1705",
+                        "subject":  "Round 161: 1:1 error codes \u0026 guards SerAppTypeMsts, NetworkMsts, MstMaintainTaskItems; port §12 fields",
+                        "filesChanged":  2,
+                        "insertions":  379,
+                        "deletions":  1,
+                        "waveTag":  "wave-2-react-spa"
+                    },
+                    {
+                        "id":  "labs-audit-8c4fc7d",
+                        "app":  "labs-audit",
                         "branch":  "master",
                         "sha":  "8c4fc7d0e64bd2c9116cbffbdd920431d10b5f03",
                         "shortSha":  "8c4fc7d",
@@ -10155,8 +10202,8 @@
                         "waveTag":  "wave-2-react-spa"
                     },
                     {
-                        "id":  "labs-audit-8c4fc7d",
-                        "app":  "labs-audit",
+                        "id":  "_audit-8c4fc7d",
+                        "app":  "_audit",
                         "branch":  "master",
                         "sha":  "8c4fc7d0e64bd2c9116cbffbdd920431d10b5f03",
                         "shortSha":  "8c4fc7d",
@@ -10253,8 +10300,8 @@
                         "waveTag":  "wave-2-react-spa"
                     },
                     {
-                        "id":  "_audit-a358e6b",
-                        "app":  "_audit",
+                        "id":  "labs-audit-a358e6b",
+                        "app":  "labs-audit",
                         "branch":  "master",
                         "sha":  "a358e6b3c6b59636f4a3f8e107afc21ae75b5939",
                         "shortSha":  "a358e6b",
@@ -10267,8 +10314,8 @@
                         "waveTag":  "wave-2-react-spa"
                     },
                     {
-                        "id":  "labs-audit-a358e6b",
-                        "app":  "labs-audit",
+                        "id":  "_audit-a358e6b",
+                        "app":  "_audit",
                         "branch":  "master",
                         "sha":  "a358e6b3c6b59636f4a3f8e107afc21ae75b5939",
                         "shortSha":  "a358e6b",
@@ -10393,8 +10440,8 @@
                         "waveTag":  "wave-0-foundation"
                     },
                     {
-                        "id":  "labs-audit-8fafdf1",
-                        "app":  "labs-audit",
+                        "id":  "_audit-8fafdf1",
+                        "app":  "_audit",
                         "branch":  "master",
                         "sha":  "8fafdf1f4598f3ba6247d425bd1c9e9f298f6130",
                         "shortSha":  "8fafdf1",
@@ -10407,8 +10454,8 @@
                         "waveTag":  "wave-2-react-spa"
                     },
                     {
-                        "id":  "_audit-8fafdf1",
-                        "app":  "_audit",
+                        "id":  "labs-audit-8fafdf1",
+                        "app":  "labs-audit",
                         "branch":  "master",
                         "sha":  "8fafdf1f4598f3ba6247d425bd1c9e9f298f6130",
                         "shortSha":  "8fafdf1",
@@ -10449,20 +10496,6 @@
                         "waveTag":  "wave-2-react-spa"
                     },
                     {
-                        "id":  "labs-audit-6cbfdde",
-                        "app":  "labs-audit",
-                        "branch":  "master",
-                        "sha":  "6cbfdde0f2dab41eb1e67eeb4528ff7fb2e95aee",
-                        "shortSha":  "6cbfdde",
-                        "dateIso":  "2026-10-12T03:06:54+07:00",
-                        "author":  "kientran1705",
-                        "subject":  "Round 149: Log 1:1 error codes \u0026 guards MstDocs, MstSettingRunJobs, SerServiceTypes (§12 audit fields)",
-                        "filesChanged":  2,
-                        "insertions":  252,
-                        "deletions":  0,
-                        "waveTag":  "wave-2-react-spa"
-                    },
-                    {
                         "id":  "_audit-6cbfdde",
                         "app":  "_audit",
                         "branch":  "master",
@@ -10477,18 +10510,18 @@
                         "waveTag":  "wave-2-react-spa"
                     },
                     {
-                        "id":  "_audit-ff82d6f",
-                        "app":  "_audit",
+                        "id":  "labs-audit-6cbfdde",
+                        "app":  "labs-audit",
                         "branch":  "master",
-                        "sha":  "ff82d6f6ba2e32faec4a8ee172da6b89d8f3fedb",
-                        "shortSha":  "ff82d6f",
-                        "dateIso":  "2026-10-12T02:29:47+07:00",
+                        "sha":  "6cbfdde0f2dab41eb1e67eeb4528ff7fb2e95aee",
+                        "shortSha":  "6cbfdde",
+                        "dateIso":  "2026-10-12T03:06:54+07:00",
                         "author":  "kientran1705",
-                        "subject":  "docs(audit): log round 148 LoaiThungMsts, PlateColorMsts, RptDuBaoDatHang5THTMV (651/651 entity audited)",
-                        "filesChanged":  1,
-                        "insertions":  38,
+                        "subject":  "Round 149: Log 1:1 error codes \u0026 guards MstDocs, MstSettingRunJobs, SerServiceTypes (§12 audit fields)",
+                        "filesChanged":  2,
+                        "insertions":  252,
                         "deletions":  0,
-                        "waveTag":  "wave-0-foundation"
+                        "waveTag":  "wave-2-react-spa"
                     },
                     {
                         "id":  "labs-audit-ff82d6f",
@@ -10505,8 +10538,22 @@
                         "waveTag":  "wave-0-foundation"
                     },
                     {
-                        "id":  "labs-audit-d1dbbb5",
-                        "app":  "labs-audit",
+                        "id":  "_audit-ff82d6f",
+                        "app":  "_audit",
+                        "branch":  "master",
+                        "sha":  "ff82d6f6ba2e32faec4a8ee172da6b89d8f3fedb",
+                        "shortSha":  "ff82d6f",
+                        "dateIso":  "2026-10-12T02:29:47+07:00",
+                        "author":  "kientran1705",
+                        "subject":  "docs(audit): log round 148 LoaiThungMsts, PlateColorMsts, RptDuBaoDatHang5THTMV (651/651 entity audited)",
+                        "filesChanged":  1,
+                        "insertions":  38,
+                        "deletions":  0,
+                        "waveTag":  "wave-0-foundation"
+                    },
+                    {
+                        "id":  "_audit-d1dbbb5",
+                        "app":  "_audit",
                         "branch":  "master",
                         "sha":  "d1dbbb5dd8d8c3e5a8d52e25d0e22e6700f7085f",
                         "shortSha":  "d1dbbb5",
@@ -10519,8 +10566,8 @@
                         "waveTag":  "wave-2-react-spa"
                     },
                     {
-                        "id":  "_audit-d1dbbb5",
-                        "app":  "_audit",
+                        "id":  "labs-audit-d1dbbb5",
+                        "app":  "labs-audit",
                         "branch":  "master",
                         "sha":  "d1dbbb5dd8d8c3e5a8d52e25d0e22e6700f7085f",
                         "shortSha":  "d1dbbb5",
@@ -10617,20 +10664,6 @@
                         "waveTag":  "wave-2-react-spa"
                     },
                     {
-                        "id":  "labs-audit-2bf62cd",
-                        "app":  "labs-audit",
-                        "branch":  "master",
-                        "sha":  "2bf62cda43f835908c7a9002a63b6b6c934b137c",
-                        "shortSha":  "2bf62cd",
-                        "dateIso":  "2026-10-11T23:49:41+07:00",
-                        "author":  "kientran1705",
-                        "subject":  "docs: round 143 progress log 1:1 error codes \u0026 guards MstMinInventories, MstMaintainTypes, CustomerTypes",
-                        "filesChanged":  2,
-                        "insertions":  427,
-                        "deletions":  1,
-                        "waveTag":  "wave-2-react-spa"
-                    },
-                    {
                         "id":  "_audit-2bf62cd",
                         "app":  "_audit",
                         "branch":  "master",
@@ -10645,16 +10678,16 @@
                         "waveTag":  "wave-2-react-spa"
                     },
                     {
-                        "id":  "_audit-3ec00a8",
-                        "app":  "_audit",
+                        "id":  "labs-audit-2bf62cd",
+                        "app":  "labs-audit",
                         "branch":  "master",
-                        "sha":  "3ec00a8eb375feeab24c203f588923d5efa02f04",
-                        "shortSha":  "3ec00a8",
-                        "dateIso":  "2026-10-11T23:02:27+07:00",
+                        "sha":  "2bf62cda43f835908c7a9002a63b6b6c934b137c",
+                        "shortSha":  "2bf62cd",
+                        "dateIso":  "2026-10-11T23:49:41+07:00",
                         "author":  "kientran1705",
-                        "subject":  "docs: round 142 progress log 1:1 error codes \u0026 guards MstCostTypes, MstViolateTypes, DealerBanks",
-                        "filesChanged":  1,
-                        "insertions":  37,
+                        "subject":  "docs: round 143 progress log 1:1 error codes \u0026 guards MstMinInventories, MstMaintainTypes, CustomerTypes",
+                        "filesChanged":  2,
+                        "insertions":  427,
                         "deletions":  1,
                         "waveTag":  "wave-2-react-spa"
                     },
@@ -10673,8 +10706,22 @@
                         "waveTag":  "wave-2-react-spa"
                     },
                     {
-                        "id":  "_audit-b9fe050",
+                        "id":  "_audit-3ec00a8",
                         "app":  "_audit",
+                        "branch":  "master",
+                        "sha":  "3ec00a8eb375feeab24c203f588923d5efa02f04",
+                        "shortSha":  "3ec00a8",
+                        "dateIso":  "2026-10-11T23:02:27+07:00",
+                        "author":  "kientran1705",
+                        "subject":  "docs: round 142 progress log 1:1 error codes \u0026 guards MstCostTypes, MstViolateTypes, DealerBanks",
+                        "filesChanged":  1,
+                        "insertions":  37,
+                        "deletions":  1,
+                        "waveTag":  "wave-2-react-spa"
+                    },
+                    {
+                        "id":  "labs-audit-b9fe050",
+                        "app":  "labs-audit",
                         "branch":  "master",
                         "sha":  "b9fe0505ea4844a91a478b907a3f249a4254271d",
                         "shortSha":  "b9fe050",
@@ -10687,8 +10734,8 @@
                         "waveTag":  "wave-2-react-spa"
                     },
                     {
-                        "id":  "labs-audit-b9fe050",
-                        "app":  "labs-audit",
+                        "id":  "_audit-b9fe050",
+                        "app":  "_audit",
                         "branch":  "master",
                         "sha":  "b9fe0505ea4844a91a478b907a3f249a4254271d",
                         "shortSha":  "b9fe050",
@@ -10785,20 +10832,6 @@
                         "waveTag":  "wave-2-react-spa"
                     },
                     {
-                        "id":  "labs-audit-d1ab3db",
-                        "app":  "labs-audit",
-                        "branch":  "master",
-                        "sha":  "d1ab3dbaf0468b97b66226032ea9acc69f2700ef",
-                        "shortSha":  "d1ab3db",
-                        "dateIso":  "2026-10-11T20:02:31+07:00",
-                        "author":  "kientran1705",
-                        "subject":  "docs(round-137): log audit \u0026 verify round 137 (MstDealerSalesTypes, MstStaffs, MstPolicyExpenseTypes)",
-                        "filesChanged":  2,
-                        "insertions":  339,
-                        "deletions":  1,
-                        "waveTag":  "wave-0-foundation"
-                    },
-                    {
                         "id":  "_audit-d1ab3db",
                         "app":  "_audit",
                         "branch":  "master",
@@ -10813,8 +10846,22 @@
                         "waveTag":  "wave-0-foundation"
                     },
                     {
-                        "id":  "labs-audit-95d913d",
+                        "id":  "labs-audit-d1ab3db",
                         "app":  "labs-audit",
+                        "branch":  "master",
+                        "sha":  "d1ab3dbaf0468b97b66226032ea9acc69f2700ef",
+                        "shortSha":  "d1ab3db",
+                        "dateIso":  "2026-10-11T20:02:31+07:00",
+                        "author":  "kientran1705",
+                        "subject":  "docs(round-137): log audit \u0026 verify round 137 (MstDealerSalesTypes, MstStaffs, MstPolicyExpenseTypes)",
+                        "filesChanged":  2,
+                        "insertions":  339,
+                        "deletions":  1,
+                        "waveTag":  "wave-0-foundation"
+                    },
+                    {
+                        "id":  "_audit-95d913d",
+                        "app":  "_audit",
                         "branch":  "master",
                         "sha":  "95d913d3d1593d230f41553ea2e253f76efb58dd",
                         "shortSha":  "95d913d",
@@ -10827,8 +10874,8 @@
                         "waveTag":  "wave-0-foundation"
                     },
                     {
-                        "id":  "_audit-95d913d",
-                        "app":  "_audit",
+                        "id":  "labs-audit-95d913d",
+                        "app":  "labs-audit",
                         "branch":  "master",
                         "sha":  "95d913d3d1593d230f41553ea2e253f76efb58dd",
                         "shortSha":  "95d913d",
@@ -12451,20 +12498,6 @@
                         "waveTag":  "wave-0-foundation"
                     },
                     {
-                        "id":  "MiniSign-a73aa43",
-                        "app":  "MiniSign",
-                        "branch":  "master",
-                        "sha":  "a73aa4379b3b796401dcbcfdc72fd18303d48c30",
-                        "shortSha":  "a73aa43",
-                        "dateIso":  "2026-09-04T03:23:16+07:00",
-                        "author":  "kientran1705",
-                        "subject":  "feat: add import/certs endpoint for bulk dealer cert seeding",
-                        "filesChanged":  1,
-                        "insertions":  19,
-                        "deletions":  0,
-                        "waveTag":  "wave-1-export-auth"
-                    },
-                    {
                         "id":  "MiniOrigin-314cc6f",
                         "app":  "MiniOrigin",
                         "branch":  "master",
@@ -12477,6 +12510,20 @@
                         "insertions":  70,
                         "deletions":  0,
                         "waveTag":  "wave-0-foundation"
+                    },
+                    {
+                        "id":  "MiniSign-a73aa43",
+                        "app":  "MiniSign",
+                        "branch":  "master",
+                        "sha":  "a73aa4379b3b796401dcbcfdc72fd18303d48c30",
+                        "shortSha":  "a73aa43",
+                        "dateIso":  "2026-09-04T03:23:16+07:00",
+                        "author":  "kientran1705",
+                        "subject":  "feat: add import/certs endpoint for bulk dealer cert seeding",
+                        "filesChanged":  1,
+                        "insertions":  19,
+                        "deletions":  0,
+                        "waveTag":  "wave-1-export-auth"
                     },
                     {
                         "id":  "MiniTrace-abcda18",
