@@ -1,5 +1,5 @@
 import React from 'react';
-import { VinaExportBar } from '../vinacore-ui/index.js';
+import { VinaExportBar, VinaWorkflowMap } from '../vinacore-ui/index.js';
 
 export function OverviewPage({ overview, onNavigate }) {
   if (!overview) {
@@ -8,6 +8,68 @@ export function OverviewPage({ overview, onNavigate }) {
 
   const maxDayCommits = Math.max(1, ...(overview.commitsByDay || []).map((d) => d.commits));
   const totalWaveCommits = Math.max(1, (overview.commitsByWave || []).reduce((acc, w) => acc + w.count, 0));
+
+  const devHubSteps = [
+    {
+      id: 'wf-docs',
+      stepNo: 1,
+      phase: 'input',
+      title: '36 Blueprint Nghiệp vụ',
+      subtitle: 'Tra cứu đặc tả luồng, Master & Báo cáo chuẩn toàn hệ sinh thái',
+      role: 'BA / Architect',
+      count: overview.blueprintCount,
+      countLabel: 'hồ sơ',
+      status: 'ok',
+      route: '/docs'
+    },
+    {
+      id: 'wf-platform',
+      stepNo: 2,
+      phase: 'process',
+      title: 'Thư viện Chuẩn _platform',
+      subtitle: `Kiểm tra SHA-256 VinaCore.Core v${overview.coreVersion} & @vinacore/ui-kit v${overview.uiKitVersion}`,
+      role: 'Platform Eng',
+      count: (overview.coreFileCount || 0) + (overview.uiKitFileCount || 0),
+      countLabel: 'tệp chuẩn',
+      status: 'ok',
+      route: '/platform-lib'
+    },
+    {
+      id: 'wf-git',
+      stepNo: 3,
+      phase: 'process',
+      title: 'Lịch sử Commit 39+ Repo',
+      subtitle: 'Truy vết thay đổi từng dòng code theo Wave & ứng dụng',
+      role: 'Developer',
+      count: overview.totalCommits,
+      countLabel: 'commits',
+      status: 'ok',
+      route: '/git-history'
+    },
+    {
+      id: 'wf-matrix',
+      stepNo: 4,
+      phase: 'approve',
+      title: 'Ma trận Phủ chuẩn 39/39',
+      subtitle: 'Xác thực PdfSharpCore, Mobile 390×844, Copilot AI & Consent NĐ 13',
+      role: 'QA / Security',
+      count: overview.totalApps,
+      countLabel: 'ứng dụng',
+      status: 'ok',
+      route: '/platform-lib'
+    },
+    {
+      id: 'wf-release',
+      stepNo: 5,
+      phase: 'done',
+      title: 'Nhật ký Phát hành & Xuất BI',
+      subtitle: 'Ghi nhận Release Note xuống DB & xuất báo cáo Excel/PDF tiếng Việt',
+      role: 'Release Manager',
+      countLabel: 'Sẵn sàng',
+      status: 'ok',
+      route: '/release-notes'
+    }
+  ];
 
   const coverageBars = [
     { label: 'PdfSharpCore (Chống OOM 512MB)', pct: overview.pdfSharpCoveragePct, count: `${overview.matrixSummary?.withPdfSharpCore ?? 0}/${overview.totalApps}` },
@@ -18,7 +80,15 @@ export function OverviewPage({ overview, onNavigate }) {
   ];
 
   return (
-    <div style={{ display: 'grid', gap: '16px' }}>
+    <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: '16px', minWidth: 0 }}>
+      <VinaWorkflowMap
+        title="Bản đồ Luồng Quản trị Kỹ thuật & Phát hành VinaCore"
+        subtitle="Theo dõi liền mạch từ 36 hồ sơ nghiệp vụ → Thư viện chuẩn _platform → Lịch sử Git → Ma trận Kiểm định → Nhật ký Phát hành."
+        steps={devHubSteps}
+        activeStepId="wf-matrix"
+        onSelectStep={(step) => step?.route && onNavigate(step.route)}
+      />
+
       <div className="vc-card" style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '12px' }}>
         <div>
           <h2 style={{ margin: 0, fontSize: '18px', color: '#0f172a' }}>

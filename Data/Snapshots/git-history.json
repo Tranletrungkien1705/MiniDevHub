@@ -1,7 +1,7 @@
 {
-    "generatedAtUtc":  "2026-12-08T10:53:50.9103500+00:00",
+    "generatedAtUtc":  "2026-12-08T17:26:22.9634863+00:00",
     "repoCount":  44,
-    "totalCommits":  1020,
+    "totalCommits":  1061,
     "repos":  [
                   {
                       "app":  "_audit",
@@ -11,17 +11,17 @@
                   {
                       "app":  "_platform",
                       "branch":  "master",
-                      "commits":  5
+                      "commits":  6
                   },
                   {
                       "app":  "cloudflare-edge-kit",
                       "branch":  "main",
-                      "commits":  3
+                      "commits":  5
                   },
                   {
                       "app":  "DropshipOpsVN",
                       "branch":  "master",
-                      "commits":  14
+                      "commits":  15
                   },
                   {
                       "app":  "labs-audit",
@@ -31,17 +31,17 @@
                   {
                       "app":  "MacroFlowAtlas",
                       "branch":  "master",
-                      "commits":  19
+                      "commits":  20
                   },
                   {
                       "app":  "MiniAccounting",
                       "branch":  "master",
-                      "commits":  17
+                      "commits":  18
                   },
                   {
                       "app":  "MiniBooking",
                       "branch":  "master",
-                      "commits":  14
+                      "commits":  15
                   },
                   {
                       "app":  "MiniContract",
@@ -56,7 +56,7 @@
                   {
                       "app":  "MiniDevHub",
                       "branch":  "master",
-                      "commits":  1
+                      "commits":  3
                   },
                   {
                       "app":  "MiniDMS",
@@ -66,7 +66,7 @@
                   {
                       "app":  "MiniForm",
                       "branch":  "master",
-                      "commits":  12
+                      "commits":  13
                   },
                   {
                       "app":  "MiniGate",
@@ -76,17 +76,17 @@
                   {
                       "app":  "MiniGeo",
                       "branch":  "master",
-                      "commits":  13
+                      "commits":  14
                   },
                   {
                       "app":  "MiniHCC",
                       "branch":  "master",
-                      "commits":  4
+                      "commits":  7
                   },
                   {
                       "app":  "MiniHR",
                       "branch":  "master",
-                      "commits":  16
+                      "commits":  17
                   },
                   {
                       "app":  "MiniHTC",
@@ -101,7 +101,7 @@
                   {
                       "app":  "MiniInsurance",
                       "branch":  "master",
-                      "commits":  22
+                      "commits":  23
                   },
                   {
                       "app":  "MiniLoyalty",
@@ -111,57 +111,57 @@
                   {
                       "app":  "MiniMobile",
                       "branch":  "master",
-                      "commits":  23
+                      "commits":  24
                   },
                   {
                       "app":  "MiniNotify",
                       "branch":  "master",
-                      "commits":  17
+                      "commits":  18
                   },
                   {
                       "app":  "MiniOrigin",
                       "branch":  "master",
-                      "commits":  14
+                      "commits":  15
                   },
                   {
                       "app":  "MiniParts",
                       "branch":  "master",
-                      "commits":  12
+                      "commits":  13
                   },
                   {
                       "app":  "MiniPay",
                       "branch":  "master",
-                      "commits":  16
+                      "commits":  17
                   },
                   {
                       "app":  "MiniPIM",
                       "branch":  "master",
-                      "commits":  26
+                      "commits":  27
                   },
                   {
                       "app":  "MiniPricing",
                       "branch":  "master",
-                      "commits":  15
+                      "commits":  16
                   },
                   {
                       "app":  "MiniPromo",
                       "branch":  "master",
-                      "commits":  14
+                      "commits":  15
                   },
                   {
                       "app":  "MiniRBAC",
                       "branch":  "master",
-                      "commits":  13
+                      "commits":  15
                   },
                   {
                       "app":  "MiniReconcile",
                       "branch":  "master",
-                      "commits":  17
+                      "commits":  18
                   },
                   {
                       "app":  "MiniSales",
                       "branch":  "master",
-                      "commits":  15
+                      "commits":  16
                   },
                   {
                       "app":  "MiniService",
@@ -171,17 +171,17 @@
                   {
                       "app":  "MiniShowroom",
                       "branch":  "master",
-                      "commits":  23
+                      "commits":  24
                   },
                   {
                       "app":  "MiniSign",
                       "branch":  "master",
-                      "commits":  15
+                      "commits":  16
                   },
                   {
                       "app":  "MiniSSO",
                       "branch":  "master",
-                      "commits":  27
+                      "commits":  29
                   },
                   {
                       "app":  "MiniStamp",
@@ -191,22 +191,22 @@
                   {
                       "app":  "MiniTrace",
                       "branch":  "master",
-                      "commits":  32
+                      "commits":  34
                   },
                   {
                       "app":  "MiniTVAN",
                       "branch":  "master",
-                      "commits":  38
+                      "commits":  40
                   },
                   {
                       "app":  "MiniVehicle",
                       "branch":  "master",
-                      "commits":  21
+                      "commits":  22
                   },
                   {
                       "app":  "MiniVeloca",
                       "branch":  "master",
-                      "commits":  3
+                      "commits":  5
                   },
                   {
                       "app":  "MiniWMS",
@@ -216,7 +216,7 @@
                   {
                       "app":  "PersonalOpsHub",
                       "branch":  "master",
-                      "commits":  19
+                      "commits":  21
                   },
                   {
                       "app":  "QinvoiceLite",
@@ -227,26 +227,852 @@
     "waves":  [
                   {
                       "wave":  "wave-0-foundation",
-                      "count":  532
+                      "count":  563
                   },
                   {
                       "wave":  "wave-1-export-auth",
-                      "count":  212
+                      "count":  225
                   },
                   {
                       "wave":  "wave-2-react-spa",
-                      "count":  139
+                      "count":  136
                   },
                   {
                       "wave":  "wave-3-enterprise",
-                      "count":  86
+                      "count":  84
                   },
                   {
                       "wave":  "wave-4-platform",
-                      "count":  51
+                      "count":  53
                   }
               ],
     "commits":  [
+                    {
+                        "id":  "MiniHTC-4e45520",
+                        "app":  "MiniHTC",
+                        "branch":  "master",
+                        "sha":  "4e455200b8165313cbe37b1f419d06b02845536a",
+                        "shortSha":  "4e45520",
+                        "dateIso":  "2026-12-09T00:25:20+07:00",
+                        "author":  "kientran1705",
+                        "subject":  "feat(ux,ai): add 8-step VinaWorkflowMap process pipeline, 4-tier sidebar \u0026 Gemini 3.5 Flash AI Gateway v1.2.0",
+                        "filesChanged":  17,
+                        "insertions":  1202,
+                        "deletions":  182,
+                        "waveTag":  "wave-0-foundation"
+                    },
+                    {
+                        "id":  "MiniGate-0de9175",
+                        "app":  "MiniGate",
+                        "branch":  "master",
+                        "sha":  "0de9175823ba9253bdfbb1e629ff12b5ad390554",
+                        "shortSha":  "0de9175",
+                        "dateIso":  "2026-12-09T00:22:48+07:00",
+                        "author":  "kientran1705",
+                        "subject":  "feat(ux,ai): add visual VinaWorkflowMap pipeline, 4-tier sidebar \u0026 Gemini 3.5 Flash AI v1.2.0",
+                        "filesChanged":  17,
+                        "insertions":  1052,
+                        "deletions":  229,
+                        "waveTag":  "wave-0-foundation"
+                    },
+                    {
+                        "id":  "MiniLoyalty-538873f",
+                        "app":  "MiniLoyalty",
+                        "branch":  "master",
+                        "sha":  "538873f4a874f98186169480268cea1d5a712c32",
+                        "shortSha":  "538873f",
+                        "dateIso":  "2026-12-09T00:22:44+07:00",
+                        "author":  "kientran1705",
+                        "subject":  "feat(ux,ai): add visual VinaWorkflowMap pipeline, 4-tier sidebar \u0026 Gemini 3.5 Flash AI v1.2.0",
+                        "filesChanged":  18,
+                        "insertions":  1156,
+                        "deletions":  359,
+                        "waveTag":  "wave-0-foundation"
+                    },
+                    {
+                        "id":  "MiniContract-58c0459",
+                        "app":  "MiniContract",
+                        "branch":  "master",
+                        "sha":  "58c0459538be6fa25add0ea70974f9de8e2e46a0",
+                        "shortSha":  "58c0459",
+                        "dateIso":  "2026-12-09T00:22:40+07:00",
+                        "author":  "kientran1705",
+                        "subject":  "feat(ux,ai): add visual VinaWorkflowMap pipeline, 4-tier sidebar \u0026 Gemini 3.5 Flash AI v1.2.0",
+                        "filesChanged":  18,
+                        "insertions":  1109,
+                        "deletions":  356,
+                        "waveTag":  "wave-0-foundation"
+                    },
+                    {
+                        "id":  "MiniCSKH-58db367",
+                        "app":  "MiniCSKH",
+                        "branch":  "master",
+                        "sha":  "58db367a401ce817bcf691ae6df7ffa4ee44121b",
+                        "shortSha":  "58db367",
+                        "dateIso":  "2026-12-09T00:22:37+07:00",
+                        "author":  "kientran1705",
+                        "subject":  "feat(ux,ai): add visual VinaWorkflowMap pipeline, 4-tier sidebar \u0026 Gemini 3.5 Flash AI v1.2.0",
+                        "filesChanged":  17,
+                        "insertions":  1119,
+                        "deletions":  273,
+                        "waveTag":  "wave-0-foundation"
+                    },
+                    {
+                        "id":  "MiniTVAN-8af0fca",
+                        "app":  "MiniTVAN",
+                        "branch":  "master",
+                        "sha":  "8af0fca0f35ab4be72cb6274da1d85fbedc004ff",
+                        "shortSha":  "8af0fca",
+                        "dateIso":  "2026-12-09T00:22:36+07:00",
+                        "author":  "kientran1705",
+                        "subject":  "feat(ux,ai): add visual VinaWorkflowMap pipeline, process-tiered navigation \u0026 Gemini 3.5 Flash AI v1.2.0",
+                        "filesChanged":  16,
+                        "insertions":  1153,
+                        "deletions":  174,
+                        "waveTag":  "wave-0-foundation"
+                    },
+                    {
+                        "id":  "QinvoiceLite-31e1efd",
+                        "app":  "QinvoiceLite",
+                        "branch":  "master",
+                        "sha":  "31e1efd3295e03faa25e53c6fdce336beed90031",
+                        "shortSha":  "31e1efd",
+                        "dateIso":  "2026-12-09T00:22:32+07:00",
+                        "author":  "kientran1705",
+                        "subject":  "feat(ux,ai): add visual VinaWorkflowMap pipeline, process-tiered navigation \u0026 Gemini 3.5 Flash AI v1.2.0",
+                        "filesChanged":  14,
+                        "insertions":  1083,
+                        "deletions":  174,
+                        "waveTag":  "wave-0-foundation"
+                    },
+                    {
+                        "id":  "MiniDMS-27d7a03",
+                        "app":  "MiniDMS",
+                        "branch":  "main",
+                        "sha":  "27d7a03390ebacbe1cb8a5445293406f97fcf967",
+                        "shortSha":  "27d7a03",
+                        "dateIso":  "2026-12-09T00:22:28+07:00",
+                        "author":  "kientran1705",
+                        "subject":  "feat(ux,ai): add visual VinaWorkflowMap pipeline, process-tiered navigation \u0026 Gemini 3.5 Flash AI v1.2.0",
+                        "filesChanged":  14,
+                        "insertions":  1053,
+                        "deletions":  232,
+                        "waveTag":  "wave-0-foundation"
+                    },
+                    {
+                        "id":  "MiniTrace-8a19a8e",
+                        "app":  "MiniTrace",
+                        "branch":  "master",
+                        "sha":  "8a19a8ea7d54e625c7755821045c22d8ee355462",
+                        "shortSha":  "8a19a8e",
+                        "dateIso":  "2026-12-09T00:21:17+07:00",
+                        "author":  "kientran1705",
+                        "subject":  "feat(ux,ai): add visual VinaWorkflowMap pipeline, 4-tier sidebar \u0026 Gemini 3.5 Flash AI v1.2.0",
+                        "filesChanged":  16,
+                        "insertions":  976,
+                        "deletions":  204,
+                        "waveTag":  "wave-0-foundation"
+                    },
+                    {
+                        "id":  "MiniBooking-c150201",
+                        "app":  "MiniBooking",
+                        "branch":  "master",
+                        "sha":  "c1502012830f72c81fc8e20443b294450d46a59c",
+                        "shortSha":  "c150201",
+                        "dateIso":  "2026-12-09T00:21:12+07:00",
+                        "author":  "kientran1705",
+                        "subject":  "feat(ux,ai): add visual VinaWorkflowMap pipeline, 4-tier sidebar \u0026 Gemini 3.5 Flash AI v1.2.0",
+                        "filesChanged":  19,
+                        "insertions":  1108,
+                        "deletions":  187,
+                        "waveTag":  "wave-0-foundation"
+                    },
+                    {
+                        "id":  "MiniStamp-32cedb6",
+                        "app":  "MiniStamp",
+                        "branch":  "master",
+                        "sha":  "32cedb65356c1242358a6e30d32f383a8d0542e7",
+                        "shortSha":  "32cedb6",
+                        "dateIso":  "2026-12-09T00:21:11+07:00",
+                        "author":  "kientran1705",
+                        "subject":  "feat(ux,ai): add visual VinaWorkflowMap pipeline, 4-tier sidebar \u0026 Gemini 3.5 Flash AI v1.2.0",
+                        "filesChanged":  18,
+                        "insertions":  989,
+                        "deletions":  178,
+                        "waveTag":  "wave-0-foundation"
+                    },
+                    {
+                        "id":  "MiniVehicle-37f1c60",
+                        "app":  "MiniVehicle",
+                        "branch":  "master",
+                        "sha":  "37f1c60214e2251c99aa0d21e9f598ffa3db82ba",
+                        "shortSha":  "37f1c60",
+                        "dateIso":  "2026-12-09T00:21:05+07:00",
+                        "author":  "kientran1705",
+                        "subject":  "feat(ux,ai): add visual VinaWorkflowMap pipeline, 4-tier sidebar \u0026 Gemini 3.5 Flash AI v1.2.0",
+                        "filesChanged":  22,
+                        "insertions":  1385,
+                        "deletions":  418,
+                        "waveTag":  "wave-0-foundation"
+                    },
+                    {
+                        "id":  "MiniWMS-bb4794d",
+                        "app":  "MiniWMS",
+                        "branch":  "master",
+                        "sha":  "bb4794d68dbaddaecaa53984b51e310441305f46",
+                        "shortSha":  "bb4794d",
+                        "dateIso":  "2026-12-09T00:21:04+07:00",
+                        "author":  "kientran1705",
+                        "subject":  "feat(ux,ai): add visual VinaWorkflowMap pipeline, 4-tier sidebar \u0026 Gemini 3.5 Flash AI v1.2.0",
+                        "filesChanged":  15,
+                        "insertions":  957,
+                        "deletions":  196,
+                        "waveTag":  "wave-0-foundation"
+                    },
+                    {
+                        "id":  "MiniShowroom-19f4603",
+                        "app":  "MiniShowroom",
+                        "branch":  "master",
+                        "sha":  "19f46031546a7db393fa03fd076e31ae878cf7c6",
+                        "shortSha":  "19f4603",
+                        "dateIso":  "2026-12-09T00:20:59+07:00",
+                        "author":  "kientran1705",
+                        "subject":  "feat(ux,ai): add visual VinaWorkflowMap pipeline, 4-tier sidebar \u0026 Gemini 3.5 Flash AI v1.2.0",
+                        "filesChanged":  23,
+                        "insertions":  1660,
+                        "deletions":  211,
+                        "waveTag":  "wave-0-foundation"
+                    },
+                    {
+                        "id":  "MiniService-92ca054",
+                        "app":  "MiniService",
+                        "branch":  "master",
+                        "sha":  "92ca0548e4381f3a16f8957cbbbf8522f1fff94e",
+                        "shortSha":  "92ca054",
+                        "dateIso":  "2026-12-09T00:20:58+07:00",
+                        "author":  "kientran1705",
+                        "subject":  "feat(ux,ai): add visual VinaWorkflowMap pipeline, 4-tier sidebar \u0026 Gemini 3.5 Flash AI v1.2.0",
+                        "filesChanged":  15,
+                        "insertions":  979,
+                        "deletions":  173,
+                        "waveTag":  "wave-0-foundation"
+                    },
+                    {
+                        "id":  "MiniSales-1849f55",
+                        "app":  "MiniSales",
+                        "branch":  "master",
+                        "sha":  "1849f5556b5a3b16b2be49cf18abae33d1db8125",
+                        "shortSha":  "1849f55",
+                        "dateIso":  "2026-12-09T00:20:52+07:00",
+                        "author":  "kientran1705",
+                        "subject":  "feat(ux,ai): add visual VinaWorkflowMap pipeline, 4-tier sidebar \u0026 Gemini 3.5 Flash AI v1.2.0",
+                        "filesChanged":  23,
+                        "insertions":  2024,
+                        "deletions":  420,
+                        "waveTag":  "wave-0-foundation"
+                    },
+                    {
+                        "id":  "MiniPricing-295db4b",
+                        "app":  "MiniPricing",
+                        "branch":  "master",
+                        "sha":  "295db4b6753d2abad566cc8b43e132969c6f55b6",
+                        "shortSha":  "295db4b",
+                        "dateIso":  "2026-12-09T00:17:42+07:00",
+                        "author":  "kientran1705",
+                        "subject":  "feat(ux,ai): add visual VinaWorkflowMap pipeline, 4-tier sidebar \u0026 Gemini 3.5 Flash AI v1.2.0",
+                        "filesChanged":  23,
+                        "insertions":  1000,
+                        "deletions":  196,
+                        "waveTag":  "wave-0-foundation"
+                    },
+                    {
+                        "id":  "MiniPay-6942331",
+                        "app":  "MiniPay",
+                        "branch":  "master",
+                        "sha":  "6942331dced9298cf42ff3bdeae94308b6d06825",
+                        "shortSha":  "6942331",
+                        "dateIso":  "2026-12-09T00:17:31+07:00",
+                        "author":  "kientran1705",
+                        "subject":  "feat(ux,ai): add visual VinaWorkflowMap pipeline, 4-tier sidebar \u0026 Gemini 3.5 Flash AI v1.2.0",
+                        "filesChanged":  23,
+                        "insertions":  1048,
+                        "deletions":  198,
+                        "waveTag":  "wave-0-foundation"
+                    },
+                    {
+                        "id":  "MiniReconcile-3a01b0c",
+                        "app":  "MiniReconcile",
+                        "branch":  "master",
+                        "sha":  "3a01b0ca40d53e3b98fe950ab5256bc09ac2e90e",
+                        "shortSha":  "3a01b0c",
+                        "dateIso":  "2026-12-09T00:17:21+07:00",
+                        "author":  "kientran1705",
+                        "subject":  "feat(ux,ai): add visual VinaWorkflowMap pipeline, 4-tier sidebar \u0026 Gemini 3.5 Flash AI v1.2.0",
+                        "filesChanged":  21,
+                        "insertions":  1004,
+                        "deletions":  183,
+                        "waveTag":  "wave-0-foundation"
+                    },
+                    {
+                        "id":  "MiniAccounting-23a95bb",
+                        "app":  "MiniAccounting",
+                        "branch":  "master",
+                        "sha":  "23a95bb13b19ee9127b4b7ad2e018f1219ac5f68",
+                        "shortSha":  "23a95bb",
+                        "dateIso":  "2026-12-09T00:17:13+07:00",
+                        "author":  "kientran1705",
+                        "subject":  "feat(ux,ai): add visual VinaWorkflowMap pipeline, 4-tier sidebar \u0026 Gemini 3.5 Flash AI v1.2.0",
+                        "filesChanged":  24,
+                        "insertions":  1087,
+                        "deletions":  203,
+                        "waveTag":  "wave-0-foundation"
+                    },
+                    {
+                        "id":  "MiniSign-477e6dc",
+                        "app":  "MiniSign",
+                        "branch":  "master",
+                        "sha":  "477e6dc900409f8ead7a9c0ba5c4e95fc2d0cec2",
+                        "shortSha":  "477e6dc",
+                        "dateIso":  "2026-12-09T00:16:06+07:00",
+                        "author":  "kientran1705",
+                        "subject":  "feat(ux,ai): add visual VinaWorkflowMap pipeline, 4-tier sidebar \u0026 Gemini 3.5 Flash AI v1.2.0",
+                        "filesChanged":  18,
+                        "insertions":  1109,
+                        "deletions":  181,
+                        "waveTag":  "wave-0-foundation"
+                    },
+                    {
+                        "id":  "MiniVeloca-aff86b0",
+                        "app":  "MiniVeloca",
+                        "branch":  "master",
+                        "sha":  "aff86b09023eb5028b7d10531c6a59bf84b658dd",
+                        "shortSha":  "aff86b0",
+                        "dateIso":  "2026-12-09T00:16:05+07:00",
+                        "author":  "kientran1705",
+                        "subject":  "feat(ux,ai): add visual VinaWorkflowMap pipeline, 4-tier sidebar \u0026 Gemini 3.5 Flash AI v1.2.0",
+                        "filesChanged":  20,
+                        "insertions":  1761,
+                        "deletions":  176,
+                        "waveTag":  "wave-0-foundation"
+                    },
+                    {
+                        "id":  "MiniGeo-5748182",
+                        "app":  "MiniGeo",
+                        "branch":  "master",
+                        "sha":  "574818253c2b391f115888df890c7fee06c9bba3",
+                        "shortSha":  "5748182",
+                        "dateIso":  "2026-12-09T00:15:57+07:00",
+                        "author":  "kientran1705",
+                        "subject":  "feat(ux,ai): add visual VinaWorkflowMap pipeline, 4-tier sidebar \u0026 Gemini 3.5 Flash AI v1.2.0",
+                        "filesChanged":  18,
+                        "insertions":  1195,
+                        "deletions":  194,
+                        "waveTag":  "wave-0-foundation"
+                    },
+                    {
+                        "id":  "MiniMobile-f1dacb1",
+                        "app":  "MiniMobile",
+                        "branch":  "master",
+                        "sha":  "f1dacb1ea803b083bce067c02e5ad4e180697740",
+                        "shortSha":  "f1dacb1",
+                        "dateIso":  "2026-12-09T00:15:57+07:00",
+                        "author":  "kientran1705",
+                        "subject":  "feat(ux,ai): add visual VinaWorkflowMap pipeline, 4-tier sidebar \u0026 Gemini 3.5 Flash AI v1.2.0",
+                        "filesChanged":  14,
+                        "insertions":  918,
+                        "deletions":  143,
+                        "waveTag":  "wave-0-foundation"
+                    },
+                    {
+                        "id":  "MiniInsurance-da14e70",
+                        "app":  "MiniInsurance",
+                        "branch":  "master",
+                        "sha":  "da14e70e9eb08e361ac49a7ce5f1c92b00e3808d",
+                        "shortSha":  "da14e70",
+                        "dateIso":  "2026-12-09T00:15:48+07:00",
+                        "author":  "kientran1705",
+                        "subject":  "feat(ux,ai): add visual VinaWorkflowMap pipeline, 4-tier sidebar \u0026 Gemini 3.5 Flash AI v1.2.0",
+                        "filesChanged":  16,
+                        "insertions":  893,
+                        "deletions":  164,
+                        "waveTag":  "wave-0-foundation"
+                    },
+                    {
+                        "id":  "MiniNotify-d5eed67",
+                        "app":  "MiniNotify",
+                        "branch":  "master",
+                        "sha":  "d5eed67e11438a91b7bac16e862333bacf446fa4",
+                        "shortSha":  "d5eed67",
+                        "dateIso":  "2026-12-09T00:15:48+07:00",
+                        "author":  "kientran1705",
+                        "subject":  "feat(ux,ai): add visual VinaWorkflowMap pipeline, 4-tier sidebar \u0026 Gemini 3.5 Flash AI v1.2.0",
+                        "filesChanged":  19,
+                        "insertions":  1265,
+                        "deletions":  180,
+                        "waveTag":  "wave-0-foundation"
+                    },
+                    {
+                        "id":  "MiniParts-51f230c",
+                        "app":  "MiniParts",
+                        "branch":  "master",
+                        "sha":  "51f230c698f0ee1969247b1eb8c9b196e8753d43",
+                        "shortSha":  "51f230c",
+                        "dateIso":  "2026-12-09T00:15:33+07:00",
+                        "author":  "kientran1705",
+                        "subject":  "feat(ux,ai): add visual VinaWorkflowMap pipeline, 4-tier sidebar \u0026 Gemini 3.5 Flash AI v1.2.0",
+                        "filesChanged":  15,
+                        "insertions":  902,
+                        "deletions":  185,
+                        "waveTag":  "wave-0-foundation"
+                    },
+                    {
+                        "id":  "MiniOrigin-993a31e",
+                        "app":  "MiniOrigin",
+                        "branch":  "master",
+                        "sha":  "993a31eb96c2b685f60eb80dab93a4ddfe135a97",
+                        "shortSha":  "993a31e",
+                        "dateIso":  "2026-12-09T00:15:29+07:00",
+                        "author":  "kientran1705",
+                        "subject":  "feat(ux,ai): add visual VinaWorkflowMap pipeline, 4-tier sidebar \u0026 Gemini 3.5 Flash AI v1.2.0",
+                        "filesChanged":  18,
+                        "insertions":  1163,
+                        "deletions":  192,
+                        "waveTag":  "wave-0-foundation"
+                    },
+                    {
+                        "id":  "MacroFlowAtlas-19092ab",
+                        "app":  "MacroFlowAtlas",
+                        "branch":  "master",
+                        "sha":  "19092abd2284369bd79a751a318c215b58cc3e05",
+                        "shortSha":  "19092ab",
+                        "dateIso":  "2026-12-09T00:15:16+07:00",
+                        "author":  "kientran1705",
+                        "subject":  "feat(ux,ai): add visual VinaWorkflowMap pipeline, 4-tier sidebar \u0026 Gemini 3.5 Flash AI v1.2.0",
+                        "filesChanged":  15,
+                        "insertions":  1030,
+                        "deletions":  164,
+                        "waveTag":  "wave-0-foundation"
+                    },
+                    {
+                        "id":  "MiniPIM-3d733ee",
+                        "app":  "MiniPIM",
+                        "branch":  "master",
+                        "sha":  "3d733eefaf1147b7b4eedb004d9c1ff322f629f9",
+                        "shortSha":  "3d733ee",
+                        "dateIso":  "2026-12-09T00:10:27+07:00",
+                        "author":  "kientran1705",
+                        "subject":  "feat(ux,ai): add visual VinaWorkflowMap pipeline, 4-tier sidebar \u0026 Gemini 3.5 Flash AI v1.2.0",
+                        "filesChanged":  14,
+                        "insertions":  1036,
+                        "deletions":  293,
+                        "waveTag":  "wave-0-foundation"
+                    },
+                    {
+                        "id":  "MiniForm-7a8cb47",
+                        "app":  "MiniForm",
+                        "branch":  "master",
+                        "sha":  "7a8cb47377224e3a55f71a48ff04209b5a49a920",
+                        "shortSha":  "7a8cb47",
+                        "dateIso":  "2026-12-09T00:10:17+07:00",
+                        "author":  "kientran1705",
+                        "subject":  "feat(ux,ai): add visual VinaWorkflowMap pipeline, 4-tier sidebar \u0026 Gemini 3.5 Flash AI v1.2.0",
+                        "filesChanged":  15,
+                        "insertions":  1188,
+                        "deletions":  442,
+                        "waveTag":  "wave-0-foundation"
+                    },
+                    {
+                        "id":  "MiniHR-fc153c8",
+                        "app":  "MiniHR",
+                        "branch":  "master",
+                        "sha":  "fc153c8b475f87bc0d9ee87a79b64e6adf6aef50",
+                        "shortSha":  "fc153c8",
+                        "dateIso":  "2026-12-09T00:10:06+07:00",
+                        "author":  "kientran1705",
+                        "subject":  "feat(ux,ai): add visual VinaWorkflowMap pipeline, 4-tier sidebar \u0026 Gemini 3.5 Flash AI v1.2.0",
+                        "filesChanged":  13,
+                        "insertions":  911,
+                        "deletions":  128,
+                        "waveTag":  "wave-0-foundation"
+                    },
+                    {
+                        "id":  "DropshipOpsVN-85d318f",
+                        "app":  "DropshipOpsVN",
+                        "branch":  "master",
+                        "sha":  "85d318f1c5f819d8d85381425cce61ba0fb7a802",
+                        "shortSha":  "85d318f",
+                        "dateIso":  "2026-12-09T00:10:00+07:00",
+                        "author":  "kientran1705",
+                        "subject":  "feat(ux,ai): add visual VinaWorkflowMap pipeline, 4-tier sidebar \u0026 Gemini 3.5 Flash AI v1.2.0",
+                        "filesChanged":  11,
+                        "insertions":  724,
+                        "deletions":  100,
+                        "waveTag":  "wave-0-foundation"
+                    },
+                    {
+                        "id":  "MiniPromo-943d030",
+                        "app":  "MiniPromo",
+                        "branch":  "master",
+                        "sha":  "943d0302a4557b7cae86d9562322397d44c56202",
+                        "shortSha":  "943d030",
+                        "dateIso":  "2026-12-09T00:09:59+07:00",
+                        "author":  "kientran1705",
+                        "subject":  "feat(ux,ai): add visual VinaWorkflowMap pipeline, 4-tier sidebar \u0026 Gemini 3.5 Flash AI v1.2.0",
+                        "filesChanged":  14,
+                        "insertions":  937,
+                        "deletions":  168,
+                        "waveTag":  "wave-0-foundation"
+                    },
+                    {
+                        "id":  "PersonalOpsHub-98127f7",
+                        "app":  "PersonalOpsHub",
+                        "branch":  "master",
+                        "sha":  "98127f7fb2254309b66ce5ac4d7c1d1dd0e1fe6d",
+                        "shortSha":  "98127f7",
+                        "dateIso":  "2026-12-09T00:09:51+07:00",
+                        "author":  "kientran1705",
+                        "subject":  "feat(ux,ai): add visual VinaWorkflowMap pipeline, 4-tier sidebar \u0026 Gemini 3.5 Flash AI v1.2.0",
+                        "filesChanged":  17,
+                        "insertions":  1445,
+                        "deletions":  520,
+                        "waveTag":  "wave-0-foundation"
+                    },
+                    {
+                        "id":  "MiniHCC-83b1cbd",
+                        "app":  "MiniHCC",
+                        "branch":  "master",
+                        "sha":  "83b1cbdab88f1e9477ca7c2013de31c4f7a4645e",
+                        "shortSha":  "83b1cbd",
+                        "dateIso":  "2026-12-09T00:08:29+07:00",
+                        "author":  "kientran1705",
+                        "subject":  "feat(ux,ai): add visual VinaWorkflowMap pipeline, 4-tier sidebar \u0026 Gemini 3.5 Flash AI v1.2.0",
+                        "filesChanged":  13,
+                        "insertions":  840,
+                        "deletions":  121,
+                        "waveTag":  "wave-0-foundation"
+                    },
+                    {
+                        "id":  "MiniSSO-2da3edd",
+                        "app":  "MiniSSO",
+                        "branch":  "master",
+                        "sha":  "2da3edd8832c75e64ac158bfbc63b951b9006ef0",
+                        "shortSha":  "2da3edd",
+                        "dateIso":  "2026-12-09T00:08:21+07:00",
+                        "author":  "kientran1705",
+                        "subject":  "feat(ux,ai): add visual VinaWorkflowMap pipeline, 4-tier sidebar \u0026 Gemini 3.5 Flash AI v1.2.0",
+                        "filesChanged":  14,
+                        "insertions":  1084,
+                        "deletions":  321,
+                        "waveTag":  "wave-0-foundation"
+                    },
+                    {
+                        "id":  "MiniRBAC-4277138",
+                        "app":  "MiniRBAC",
+                        "branch":  "master",
+                        "sha":  "42771380179647b74159079aaef6ec06edd0b227",
+                        "shortSha":  "4277138",
+                        "dateIso":  "2026-12-09T00:08:11+07:00",
+                        "author":  "kientran1705",
+                        "subject":  "feat(ux,ai): add visual VinaWorkflowMap pipeline, 4-tier sidebar \u0026 Gemini 3.5 Flash AI v1.2.0",
+                        "filesChanged":  14,
+                        "insertions":  907,
+                        "deletions":  167,
+                        "waveTag":  "wave-0-foundation"
+                    },
+                    {
+                        "id":  "_platform-4e99a08",
+                        "app":  "_platform",
+                        "branch":  "master",
+                        "sha":  "4e99a08cf867bcc0a0828e33847ca2fe5745f82d",
+                        "shortSha":  "4e99a08",
+                        "dateIso":  "2026-12-08T23:59:08+07:00",
+                        "author":  "kientran1705",
+                        "subject":  "feat(platform): release v1.2.0 with VinaWorkflowMap visual process pipeline and live multi-turn Gemini 3.5 Flash AI Gateway",
+                        "filesChanged":  8,
+                        "insertions":  702,
+                        "deletions":  78,
+                        "waveTag":  "wave-4-platform"
+                    },
+                    {
+                        "id":  "cloudflare-edge-kit-ce9da08",
+                        "app":  "cloudflare-edge-kit",
+                        "branch":  "main",
+                        "sha":  "ce9da08b0975713bf469c2f3a552c699a43b914a",
+                        "shortSha":  "ce9da08",
+                        "dateIso":  "2026-12-08T23:57:10+07:00",
+                        "author":  "kientran1705",
+                        "subject":  "fix(edge): enable Cloudflare Smart Placement for Gemini AI Gateway outside restricted colos",
+                        "filesChanged":  2,
+                        "insertions":  9,
+                        "deletions":  1,
+                        "waveTag":  "wave-0-foundation"
+                    },
+                    {
+                        "id":  "cloudflare-edge-kit-997017c",
+                        "app":  "cloudflare-edge-kit",
+                        "branch":  "main",
+                        "sha":  "997017cae2aa3ea3614408355f39c902d0909d40",
+                        "shortSha":  "997017c",
+                        "dateIso":  "2026-12-08T23:55:28+07:00",
+                        "author":  "kientran1705",
+                        "subject":  "feat(edge): add central multi-model Gemini AI Gateway (/edge/ai/chat) with Cloudflare Secret Vault",
+                        "filesChanged":  1,
+                        "insertions":  97,
+                        "deletions":  0,
+                        "waveTag":  "wave-0-foundation"
+                    },
+                    {
+                        "id":  "MiniTrace-95fd011",
+                        "app":  "MiniTrace",
+                        "branch":  "master",
+                        "sha":  "95fd011603717d51e6d481e95435cf51b0259bb4",
+                        "shortSha":  "95fd011",
+                        "dateIso":  "2026-12-08T23:52:45+07:00",
+                        "author":  "kientran1705",
+                        "subject":  "feat(auth): add kientlt59@gmail.com global admin alias alongside kientlt59@mmail.com",
+                        "filesChanged":  2,
+                        "insertions":  24,
+                        "deletions":  1,
+                        "waveTag":  "wave-1-export-auth"
+                    },
+                    {
+                        "id":  "PersonalOpsHub-f8010e0",
+                        "app":  "PersonalOpsHub",
+                        "branch":  "master",
+                        "sha":  "f8010e044ba3b4a3d18fcd5b83614c181cd38793",
+                        "shortSha":  "f8010e0",
+                        "dateIso":  "2026-12-08T23:52:00+07:00",
+                        "author":  "kientran1705",
+                        "subject":  "feat(auth): add kientlt59@gmail.com global admin alias alongside kientlt59@mmail.com",
+                        "filesChanged":  2,
+                        "insertions":  24,
+                        "deletions":  1,
+                        "waveTag":  "wave-1-export-auth"
+                    },
+                    {
+                        "id":  "MiniLoyalty-2990564",
+                        "app":  "MiniLoyalty",
+                        "branch":  "master",
+                        "sha":  "29905647833d09e2115af1282c0015ffdc6ce263",
+                        "shortSha":  "2990564",
+                        "dateIso":  "2026-12-08T23:50:59+07:00",
+                        "author":  "kientran1705",
+                        "subject":  "feat(auth): add kientlt59@gmail.com global admin alias alongside kientlt59@mmail.com",
+                        "filesChanged":  2,
+                        "insertions":  4,
+                        "deletions":  2,
+                        "waveTag":  "wave-1-export-auth"
+                    },
+                    {
+                        "id":  "MiniDevHub-8cee9e5",
+                        "app":  "MiniDevHub",
+                        "branch":  "master",
+                        "sha":  "8cee9e5f773a0ce9bbcac8e1b4a6619253ff9d93",
+                        "shortSha":  "8cee9e5",
+                        "dateIso":  "2026-12-08T23:50:50+07:00",
+                        "author":  "kientran1705",
+                        "subject":  "feat(auth): add kientlt59@gmail.com global admin alias alongside kientlt59@mmail.com",
+                        "filesChanged":  1,
+                        "insertions":  1,
+                        "deletions":  0,
+                        "waveTag":  "wave-1-export-auth"
+                    },
+                    {
+                        "id":  "MiniHCC-1f5f140",
+                        "app":  "MiniHCC",
+                        "branch":  "master",
+                        "sha":  "1f5f140a8416186b5ce6cddd1f13ba2db9b1d23d",
+                        "shortSha":  "1f5f140",
+                        "dateIso":  "2026-12-08T23:50:12+07:00",
+                        "author":  "kientran1705",
+                        "subject":  "feat(auth): add kientlt59@gmail.com global admin alias alongside kientlt59@mmail.com",
+                        "filesChanged":  1,
+                        "insertions":  1,
+                        "deletions":  0,
+                        "waveTag":  "wave-1-export-auth"
+                    },
+                    {
+                        "id":  "MiniCSKH-acff55e",
+                        "app":  "MiniCSKH",
+                        "branch":  "master",
+                        "sha":  "acff55ec7afa83f97d4059499e3307c91ff493c3",
+                        "shortSha":  "acff55e",
+                        "dateIso":  "2026-12-08T23:49:13+07:00",
+                        "author":  "kientran1705",
+                        "subject":  "feat(auth): add kientlt59@gmail.com global admin alias alongside kientlt59@mmail.com",
+                        "filesChanged":  3,
+                        "insertions":  5,
+                        "deletions":  3,
+                        "waveTag":  "wave-1-export-auth"
+                    },
+                    {
+                        "id":  "MiniVeloca-eafc649",
+                        "app":  "MiniVeloca",
+                        "branch":  "master",
+                        "sha":  "eafc649fcbc86985df4745275fda49c31cd150c0",
+                        "shortSha":  "eafc649",
+                        "dateIso":  "2026-12-08T23:49:08+07:00",
+                        "author":  "kientran1705",
+                        "subject":  "feat(auth): add kientlt59@gmail.com global admin alias alongside kientlt59@mmail.com",
+                        "filesChanged":  1,
+                        "insertions":  1,
+                        "deletions":  0,
+                        "waveTag":  "wave-1-export-auth"
+                    },
+                    {
+                        "id":  "MiniGate-1cc5469",
+                        "app":  "MiniGate",
+                        "branch":  "master",
+                        "sha":  "1cc5469e43eac8825b8d6255050b540ea34a8f87",
+                        "shortSha":  "1cc5469",
+                        "dateIso":  "2026-12-08T23:47:57+07:00",
+                        "author":  "kientran1705",
+                        "subject":  "feat(auth): add kientlt59@gmail.com global admin alias alongside kientlt59@mmail.com",
+                        "filesChanged":  1,
+                        "insertions":  1,
+                        "deletions":  0,
+                        "waveTag":  "wave-1-export-auth"
+                    },
+                    {
+                        "id":  "MiniWMS-04e6303",
+                        "app":  "MiniWMS",
+                        "branch":  "master",
+                        "sha":  "04e630334c2addc58765c25af79ad506a294eb73",
+                        "shortSha":  "04e6303",
+                        "dateIso":  "2026-12-08T23:46:01+07:00",
+                        "author":  "kientran1705",
+                        "subject":  "feat(auth): add kientlt59@gmail.com global admin alias alongside kientlt59@mmail.com",
+                        "filesChanged":  1,
+                        "insertions":  1,
+                        "deletions":  0,
+                        "waveTag":  "wave-1-export-auth"
+                    },
+                    {
+                        "id":  "MiniTVAN-7fa30e6",
+                        "app":  "MiniTVAN",
+                        "branch":  "master",
+                        "sha":  "7fa30e68381414fbf5898ea0c145f9a9230169b0",
+                        "shortSha":  "7fa30e6",
+                        "dateIso":  "2026-12-08T23:45:11+07:00",
+                        "author":  "kientran1705",
+                        "subject":  "feat(auth): add kientlt59@gmail.com global admin alias alongside kientlt59@mmail.com",
+                        "filesChanged":  2,
+                        "insertions":  4,
+                        "deletions":  2,
+                        "waveTag":  "wave-1-export-auth"
+                    },
+                    {
+                        "id":  "MiniContract-bca5af5",
+                        "app":  "MiniContract",
+                        "branch":  "master",
+                        "sha":  "bca5af5720d39c11da8f35166ce6e34f719cf830",
+                        "shortSha":  "bca5af5",
+                        "dateIso":  "2026-12-08T23:44:14+07:00",
+                        "author":  "kientran1705",
+                        "subject":  "feat(auth): add kientlt59@gmail.com global admin alias alongside kientlt59@mmail.com",
+                        "filesChanged":  1,
+                        "insertions":  1,
+                        "deletions":  0,
+                        "waveTag":  "wave-1-export-auth"
+                    },
+                    {
+                        "id":  "MiniDMS-3eb1179",
+                        "app":  "MiniDMS",
+                        "branch":  "main",
+                        "sha":  "3eb11796ef47e2b60157dd638755a540a6dfbe49",
+                        "shortSha":  "3eb1179",
+                        "dateIso":  "2026-12-08T23:43:40+07:00",
+                        "author":  "kientran1705",
+                        "subject":  "feat(auth): add kientlt59@gmail.com global admin alias alongside kientlt59@mmail.com",
+                        "filesChanged":  2,
+                        "insertions":  5,
+                        "deletions":  2,
+                        "waveTag":  "wave-1-export-auth"
+                    },
+                    {
+                        "id":  "MiniStamp-9330b7f",
+                        "app":  "MiniStamp",
+                        "branch":  "master",
+                        "sha":  "9330b7f90dd3b094fc7b060547d4a708b2a0e3e4",
+                        "shortSha":  "9330b7f",
+                        "dateIso":  "2026-12-08T23:42:50+07:00",
+                        "author":  "kientran1705",
+                        "subject":  "feat(auth): add kientlt59@gmail.com global admin alias alongside kientlt59@mmail.com",
+                        "filesChanged":  1,
+                        "insertions":  1,
+                        "deletions":  0,
+                        "waveTag":  "wave-1-export-auth"
+                    },
+                    {
+                        "id":  "MiniRBAC-6b87c9b",
+                        "app":  "MiniRBAC",
+                        "branch":  "master",
+                        "sha":  "6b87c9b7ee831fd460f59f5f3f70df43adf95fed",
+                        "shortSha":  "6b87c9b",
+                        "dateIso":  "2026-12-08T23:40:18+07:00",
+                        "author":  "kientran1705",
+                        "subject":  "feat(auth): add kientlt59@gmail.com global admin alias alongside kientlt59@mmail.com",
+                        "filesChanged":  2,
+                        "insertions":  4,
+                        "deletions":  3,
+                        "waveTag":  "wave-1-export-auth"
+                    },
+                    {
+                        "id":  "QinvoiceLite-6a4e927",
+                        "app":  "QinvoiceLite",
+                        "branch":  "master",
+                        "sha":  "6a4e927481efbe4ff5084caf8561ab0d191d72f3",
+                        "shortSha":  "6a4e927",
+                        "dateIso":  "2026-12-08T23:40:08+07:00",
+                        "author":  "kientran1705",
+                        "subject":  "fix(pdf,auth): fix DejaVu Sans VNĐ PDF glyphs and add kientlt59@gmail.com admin",
+                        "filesChanged":  7,
+                        "insertions":  17,
+                        "deletions":  13,
+                        "waveTag":  "wave-1-export-auth"
+                    },
+                    {
+                        "id":  "MiniSSO-20e9e5f",
+                        "app":  "MiniSSO",
+                        "branch":  "master",
+                        "sha":  "20e9e5f744d52a14fabbe08fe6f089208286452b",
+                        "shortSha":  "20e9e5f",
+                        "dateIso":  "2026-12-08T23:37:59+07:00",
+                        "author":  "kientran1705",
+                        "subject":  "feat(auth): add kientlt59@gmail.com global admin alias alongside kientlt59@mmail.com",
+                        "filesChanged":  2,
+                        "insertions":  4,
+                        "deletions":  2,
+                        "waveTag":  "wave-1-export-auth"
+                    },
+                    {
+                        "id":  "MiniHCC-61e8566",
+                        "app":  "MiniHCC",
+                        "branch":  "master",
+                        "sha":  "61e85661c771a285a933f7627a2e4446adc38b1d",
+                        "shortSha":  "61e8566",
+                        "dateIso":  "2026-12-08T17:54:55+07:00",
+                        "author":  "kientran1705",
+                        "subject":  "fix(mobile): constrain DashboardPage grid track to minmax(0, 1fr) on 390x844",
+                        "filesChanged":  5,
+                        "insertions":  6,
+                        "deletions":  6,
+                        "waveTag":  "wave-3-enterprise"
+                    },
+                    {
+                        "id":  "MiniDevHub-710754b",
+                        "app":  "MiniDevHub",
+                        "branch":  "master",
+                        "sha":  "710754bd340b469cf8d047d11d7e11bfdaeb796a",
+                        "shortSha":  "710754b",
+                        "dateIso":  "2026-12-08T17:54:00+07:00",
+                        "author":  "kientran1705",
+                        "subject":  "chore(devhub): refresh ecosystem snapshot after MiniHCC mobile \u0026 MiniSSO landing polish",
+                        "filesChanged":  3,
+                        "insertions":  176,
+                        "deletions":  129,
+                        "waveTag":  "wave-4-platform"
+                    },
                     {
                         "id":  "MiniSSO-3b49cc3",
                         "app":  "MiniSSO",
@@ -850,20 +1676,6 @@
                         "waveTag":  "wave-0-foundation"
                     },
                     {
-                        "id":  "MiniVeloca-9166c9e",
-                        "app":  "MiniVeloca",
-                        "branch":  "master",
-                        "sha":  "9166c9ec4c693ebadb8c4e2c663f0a00a450f2af",
-                        "shortSha":  "9166c9e",
-                        "dateIso":  "2026-12-08T16:59:50+07:00",
-                        "author":  "kientran1705",
-                        "subject":  "feat(auth): idempotently seed 3 global admin accounts (precomputed hashes) and disable Vite sourcemaps",
-                        "filesChanged":  2,
-                        "insertions":  37,
-                        "deletions":  1,
-                        "waveTag":  "wave-1-export-auth"
-                    },
-                    {
                         "id":  "MiniHCC-7704700",
                         "app":  "MiniHCC",
                         "branch":  "master",
@@ -878,45 +1690,17 @@
                         "waveTag":  "wave-1-export-auth"
                     },
                     {
-                        "id":  "MiniWMS-95e087d",
-                        "app":  "MiniWMS",
+                        "id":  "MiniVeloca-9166c9e",
+                        "app":  "MiniVeloca",
                         "branch":  "master",
-                        "sha":  "95e087d5969f97a4cbabd00a49cf8d326f4bc465",
-                        "shortSha":  "95e087d",
-                        "dateIso":  "2026-12-08T16:59:49+07:00",
+                        "sha":  "9166c9ec4c693ebadb8c4e2c663f0a00a450f2af",
+                        "shortSha":  "9166c9e",
+                        "dateIso":  "2026-12-08T16:59:50+07:00",
                         "author":  "kientran1705",
                         "subject":  "feat(auth): idempotently seed 3 global admin accounts (precomputed hashes) and disable Vite sourcemaps",
                         "filesChanged":  2,
-                        "insertions":  64,
+                        "insertions":  37,
                         "deletions":  1,
-                        "waveTag":  "wave-1-export-auth"
-                    },
-                    {
-                        "id":  "MiniStamp-8724d93",
-                        "app":  "MiniStamp",
-                        "branch":  "master",
-                        "sha":  "8724d93410b629471506681a9da9569df5127109",
-                        "shortSha":  "8724d93",
-                        "dateIso":  "2026-12-08T16:59:49+07:00",
-                        "author":  "kientran1705",
-                        "subject":  "feat(auth): idempotently seed 3 global admin accounts (precomputed hashes) and disable Vite sourcemaps",
-                        "filesChanged":  5,
-                        "insertions":  48,
-                        "deletions":  3,
-                        "waveTag":  "wave-1-export-auth"
-                    },
-                    {
-                        "id":  "QinvoiceLite-7640c9c",
-                        "app":  "QinvoiceLite",
-                        "branch":  "master",
-                        "sha":  "7640c9cf6a61ef031fec8a6d97f1220fd06d18d6",
-                        "shortSha":  "7640c9c",
-                        "dateIso":  "2026-12-08T16:59:49+07:00",
-                        "author":  "kientran1705",
-                        "subject":  "feat(auth): idempotently seed 3 global admin accounts (precomputed hashes) and disable Vite sourcemaps",
-                        "filesChanged":  5,
-                        "insertions":  143,
-                        "deletions":  4,
                         "waveTag":  "wave-1-export-auth"
                     },
                     {
@@ -944,6 +1728,48 @@
                         "subject":  "feat(auth): idempotently seed 3 global admin accounts (precomputed hashes) and disable Vite sourcemaps",
                         "filesChanged":  2,
                         "insertions":  54,
+                        "deletions":  1,
+                        "waveTag":  "wave-1-export-auth"
+                    },
+                    {
+                        "id":  "QinvoiceLite-7640c9c",
+                        "app":  "QinvoiceLite",
+                        "branch":  "master",
+                        "sha":  "7640c9cf6a61ef031fec8a6d97f1220fd06d18d6",
+                        "shortSha":  "7640c9c",
+                        "dateIso":  "2026-12-08T16:59:49+07:00",
+                        "author":  "kientran1705",
+                        "subject":  "feat(auth): idempotently seed 3 global admin accounts (precomputed hashes) and disable Vite sourcemaps",
+                        "filesChanged":  5,
+                        "insertions":  143,
+                        "deletions":  4,
+                        "waveTag":  "wave-1-export-auth"
+                    },
+                    {
+                        "id":  "MiniStamp-8724d93",
+                        "app":  "MiniStamp",
+                        "branch":  "master",
+                        "sha":  "8724d93410b629471506681a9da9569df5127109",
+                        "shortSha":  "8724d93",
+                        "dateIso":  "2026-12-08T16:59:49+07:00",
+                        "author":  "kientran1705",
+                        "subject":  "feat(auth): idempotently seed 3 global admin accounts (precomputed hashes) and disable Vite sourcemaps",
+                        "filesChanged":  5,
+                        "insertions":  48,
+                        "deletions":  3,
+                        "waveTag":  "wave-1-export-auth"
+                    },
+                    {
+                        "id":  "MiniWMS-95e087d",
+                        "app":  "MiniWMS",
+                        "branch":  "master",
+                        "sha":  "95e087d5969f97a4cbabd00a49cf8d326f4bc465",
+                        "shortSha":  "95e087d",
+                        "dateIso":  "2026-12-08T16:59:49+07:00",
+                        "author":  "kientran1705",
+                        "subject":  "feat(auth): idempotently seed 3 global admin accounts (precomputed hashes) and disable Vite sourcemaps",
+                        "filesChanged":  2,
+                        "insertions":  64,
                         "deletions":  1,
                         "waveTag":  "wave-1-export-auth"
                     },
@@ -2740,20 +3566,6 @@
                         "waveTag":  "wave-3-enterprise"
                     },
                     {
-                        "id":  "MiniForm-a9f474b",
-                        "app":  "MiniForm",
-                        "branch":  "master",
-                        "sha":  "a9f474ba4513cd44d743354b96d439c7d6716a70",
-                        "shortSha":  "a9f474b",
-                        "dateIso":  "2026-12-08T12:49:05+07:00",
-                        "author":  "kientran1705",
-                        "subject":  "feat(MiniForm): rewrite to 100% React 18 SPA, multi-level approval workflow, security fixes \u0026 BI reports",
-                        "filesChanged":  36,
-                        "insertions":  9209,
-                        "deletions":  1803,
-                        "waveTag":  "wave-2-react-spa"
-                    },
-                    {
                         "id":  "MiniRBAC-6a39c85",
                         "app":  "MiniRBAC",
                         "branch":  "master",
@@ -2766,6 +3578,20 @@
                         "insertions":  8642,
                         "deletions":  1870,
                         "waveTag":  "wave-3-enterprise"
+                    },
+                    {
+                        "id":  "MiniForm-a9f474b",
+                        "app":  "MiniForm",
+                        "branch":  "master",
+                        "sha":  "a9f474ba4513cd44d743354b96d439c7d6716a70",
+                        "shortSha":  "a9f474b",
+                        "dateIso":  "2026-12-08T12:49:05+07:00",
+                        "author":  "kientran1705",
+                        "subject":  "feat(MiniForm): rewrite to 100% React 18 SPA, multi-level approval workflow, security fixes \u0026 BI reports",
+                        "filesChanged":  36,
+                        "insertions":  9209,
+                        "deletions":  1803,
+                        "waveTag":  "wave-2-react-spa"
                     },
                     {
                         "id":  "DropshipOpsVN-0e0c41b",
@@ -7360,20 +8186,6 @@
                         "waveTag":  "wave-0-foundation"
                     },
                     {
-                        "id":  "MiniHTC-1aa1cc0",
-                        "app":  "MiniHTC",
-                        "branch":  "master",
-                        "sha":  "1aa1cc04d418aa4e10b8f8cb6ed37155a844ed4b",
-                        "shortSha":  "1aa1cc0",
-                        "dateIso":  "2026-12-06T02:06:14+07:00",
-                        "author":  "kientran1705",
-                        "subject":  "merge(mod/warehouse): integrate 64/64 DA_AUDIT Warehouse module into master",
-                        "filesChanged":  0,
-                        "insertions":  0,
-                        "deletions":  0,
-                        "waveTag":  "wave-2-react-spa"
-                    },
-                    {
                         "id":  "MiniDMS-fb9f10e",
                         "app":  "MiniDMS",
                         "branch":  "main",
@@ -8158,20 +8970,6 @@
                         "waveTag":  "wave-0-foundation"
                     },
                     {
-                        "id":  "MiniDMS-66fb2d0",
-                        "app":  "MiniDMS",
-                        "branch":  "main",
-                        "sha":  "66fb2d05674e025eaef23a79ec2990a64743ba02",
-                        "shortSha":  "66fb2d0",
-                        "dateIso":  "2026-12-05T21:19:58+07:00",
-                        "author":  "kientran1705",
-                        "subject":  "feat(1to1): port Wave 10 8 controllers (DlrContractCancel, DlrCtrCancelMinutes, DlrCA, DlrStorageLocal, DLSDealerCustomer, StoRearrangeCB, StoTranspReqDT, PmtTransportIns - 227 cot)",
-                        "filesChanged":  58,
-                        "insertions":  14246,
-                        "deletions":  636,
-                        "waveTag":  "wave-0-foundation"
-                    },
-                    {
                         "id":  "MiniCSKH-9ef8669",
                         "app":  "MiniCSKH",
                         "branch":  "master",
@@ -8309,20 +9107,6 @@
                         "filesChanged":  53,
                         "insertions":  8219,
                         "deletions":  26,
-                        "waveTag":  "wave-0-foundation"
-                    },
-                    {
-                        "id":  "MiniDMS-75bf482",
-                        "app":  "MiniDMS",
-                        "branch":  "main",
-                        "sha":  "75bf482319710eea9b6e199c38e470a1b11d2769",
-                        "shortSha":  "75bf482",
-                        "dateIso":  "2026-12-05T16:16:27+07:00",
-                        "author":  "kientran1705",
-                        "subject":  "feat(1to1): wave 9 port 8 controllers (343 cols) + audit fix W8",
-                        "filesChanged":  79,
-                        "insertions":  8450,
-                        "deletions":  67,
                         "waveTag":  "wave-0-foundation"
                     },
                     {
@@ -9670,20 +10454,6 @@
                         "waveTag":  "wave-3-enterprise"
                     },
                     {
-                        "id":  "MiniStamp-7ccc999",
-                        "app":  "MiniStamp",
-                        "branch":  "master",
-                        "sha":  "7ccc9991e668d7847ce8bea8dfe41e7f636e58b7",
-                        "shortSha":  "7ccc999",
-                        "dateIso":  "2026-12-04T23:54:59+07:00",
-                        "author":  "kientran1705",
-                        "subject":  "feat(1to1): Wave 4 port Mst_Product/Index, InvF_InventoryInDtl, Inv_InventoryBox, Register Create/CreateNetwork/CreateNetworkNoCreateOrg (179 cot) + Wave 3 audit fixes + 7 xUnit tests",
-                        "filesChanged":  18,
-                        "insertions":  3373,
-                        "deletions":  22,
-                        "waveTag":  "wave-3-enterprise"
-                    },
-                    {
                         "id":  "MiniMobile-9a9f5a8",
                         "app":  "MiniMobile",
                         "branch":  "master",
@@ -9849,20 +10619,6 @@
                         "filesChanged":  23,
                         "insertions":  3503,
                         "deletions":  127,
-                        "waveTag":  "wave-3-enterprise"
-                    },
-                    {
-                        "id":  "MiniStamp-3d1ca32",
-                        "app":  "MiniStamp",
-                        "branch":  "master",
-                        "sha":  "3d1ca322a6de3e907907d50b6c5fcde2122983a0",
-                        "shortSha":  "3d1ca32",
-                        "dateIso":  "2026-12-04T23:35:47+07:00",
-                        "author":  "kientran1705",
-                        "subject":  "feat(1to1): Wave 3 port TrademarkProtection, OS_PrdCenter_Mst_Spec, Mst_NNT Update+Detail, LoadPromotion, Inv_InventoryVerifiedID (248 cot) + Wave 2 audit fixes + 6 xUnit tests",
-                        "filesChanged":  17,
-                        "insertions":  3587,
-                        "deletions":  35,
                         "waveTag":  "wave-3-enterprise"
                     },
                     {
@@ -10188,8 +10944,8 @@
                         "waveTag":  "wave-2-react-spa"
                     },
                     {
-                        "id":  "labs-audit-8c4fc7d",
-                        "app":  "labs-audit",
+                        "id":  "_audit-8c4fc7d",
+                        "app":  "_audit",
                         "branch":  "master",
                         "sha":  "8c4fc7d0e64bd2c9116cbffbdd920431d10b5f03",
                         "shortSha":  "8c4fc7d",
@@ -10202,8 +10958,8 @@
                         "waveTag":  "wave-2-react-spa"
                     },
                     {
-                        "id":  "_audit-8c4fc7d",
-                        "app":  "_audit",
+                        "id":  "labs-audit-8c4fc7d",
+                        "app":  "labs-audit",
                         "branch":  "master",
                         "sha":  "8c4fc7d0e64bd2c9116cbffbdd920431d10b5f03",
                         "shortSha":  "8c4fc7d",
@@ -10244,8 +11000,8 @@
                         "waveTag":  "wave-0-foundation"
                     },
                     {
-                        "id":  "labs-audit-ba19ad3",
-                        "app":  "labs-audit",
+                        "id":  "_audit-ba19ad3",
+                        "app":  "_audit",
                         "branch":  "master",
                         "sha":  "ba19ad327f52ad9d89c8e10e05a7a903d0398be8",
                         "shortSha":  "ba19ad3",
@@ -10258,8 +11014,8 @@
                         "waveTag":  "wave-2-react-spa"
                     },
                     {
-                        "id":  "_audit-ba19ad3",
-                        "app":  "_audit",
+                        "id":  "labs-audit-ba19ad3",
+                        "app":  "labs-audit",
                         "branch":  "master",
                         "sha":  "ba19ad327f52ad9d89c8e10e05a7a903d0398be8",
                         "shortSha":  "ba19ad3",
@@ -10328,8 +11084,8 @@
                         "waveTag":  "wave-2-react-spa"
                     },
                     {
-                        "id":  "_audit-56367d1",
-                        "app":  "_audit",
+                        "id":  "labs-audit-56367d1",
+                        "app":  "labs-audit",
                         "branch":  "master",
                         "sha":  "56367d19513d3a0bd35fe2c85969acab5509fbb2",
                         "shortSha":  "56367d1",
@@ -10342,8 +11098,8 @@
                         "waveTag":  "wave-0-foundation"
                     },
                     {
-                        "id":  "labs-audit-56367d1",
-                        "app":  "labs-audit",
+                        "id":  "_audit-56367d1",
+                        "app":  "_audit",
                         "branch":  "master",
                         "sha":  "56367d19513d3a0bd35fe2c85969acab5509fbb2",
                         "shortSha":  "56367d1",
@@ -10384,8 +11140,8 @@
                         "waveTag":  "wave-0-foundation"
                     },
                     {
-                        "id":  "labs-audit-4f0d086",
-                        "app":  "labs-audit",
+                        "id":  "_audit-4f0d086",
+                        "app":  "_audit",
                         "branch":  "master",
                         "sha":  "4f0d0860c5b6617d26e0faa5aee4b6430b00ca06",
                         "shortSha":  "4f0d086",
@@ -10398,8 +11154,8 @@
                         "waveTag":  "wave-0-foundation"
                     },
                     {
-                        "id":  "_audit-4f0d086",
-                        "app":  "_audit",
+                        "id":  "labs-audit-4f0d086",
+                        "app":  "labs-audit",
                         "branch":  "master",
                         "sha":  "4f0d0860c5b6617d26e0faa5aee4b6430b00ca06",
                         "shortSha":  "4f0d086",
@@ -10468,20 +11224,6 @@
                         "waveTag":  "wave-2-react-spa"
                     },
                     {
-                        "id":  "labs-audit-0b21e2c",
-                        "app":  "labs-audit",
-                        "branch":  "master",
-                        "sha":  "0b21e2cc63400262990c08896152477bb6ed03fb",
-                        "shortSha":  "0b21e2c",
-                        "dateIso":  "2026-10-12T03:36:31+07:00",
-                        "author":  "kientran1705",
-                        "subject":  "Round 150: Log 1:1 error codes \u0026 guards FilePathVideos, ServiceTradeMarks, ROWarrantyTypes (§12 audit fields)",
-                        "filesChanged":  2,
-                        "insertions":  280,
-                        "deletions":  0,
-                        "waveTag":  "wave-2-react-spa"
-                    },
-                    {
                         "id":  "_audit-0b21e2c",
                         "app":  "_audit",
                         "branch":  "master",
@@ -10496,8 +11238,22 @@
                         "waveTag":  "wave-2-react-spa"
                     },
                     {
-                        "id":  "_audit-6cbfdde",
-                        "app":  "_audit",
+                        "id":  "labs-audit-0b21e2c",
+                        "app":  "labs-audit",
+                        "branch":  "master",
+                        "sha":  "0b21e2cc63400262990c08896152477bb6ed03fb",
+                        "shortSha":  "0b21e2c",
+                        "dateIso":  "2026-10-12T03:36:31+07:00",
+                        "author":  "kientran1705",
+                        "subject":  "Round 150: Log 1:1 error codes \u0026 guards FilePathVideos, ServiceTradeMarks, ROWarrantyTypes (§12 audit fields)",
+                        "filesChanged":  2,
+                        "insertions":  280,
+                        "deletions":  0,
+                        "waveTag":  "wave-2-react-spa"
+                    },
+                    {
+                        "id":  "labs-audit-6cbfdde",
+                        "app":  "labs-audit",
                         "branch":  "master",
                         "sha":  "6cbfdde0f2dab41eb1e67eeb4528ff7fb2e95aee",
                         "shortSha":  "6cbfdde",
@@ -10510,8 +11266,8 @@
                         "waveTag":  "wave-2-react-spa"
                     },
                     {
-                        "id":  "labs-audit-6cbfdde",
-                        "app":  "labs-audit",
+                        "id":  "_audit-6cbfdde",
+                        "app":  "_audit",
                         "branch":  "master",
                         "sha":  "6cbfdde0f2dab41eb1e67eeb4528ff7fb2e95aee",
                         "shortSha":  "6cbfdde",
@@ -10636,20 +11392,6 @@
                         "waveTag":  "wave-2-react-spa"
                     },
                     {
-                        "id":  "_audit-1553dd2",
-                        "app":  "_audit",
-                        "branch":  "master",
-                        "sha":  "1553dd2ada2fac3b5f7ef47ef30a9468deec8178",
-                        "shortSha":  "1553dd2",
-                        "dateIso":  "2026-10-12T00:29:31+07:00",
-                        "author":  "kientran1705",
-                        "subject":  "docs: round 144 progress log 1:1 error codes \u0026 guards ContractTypeMsts, ContractTypeModels, InsuranceAttachmentTypes",
-                        "filesChanged":  2,
-                        "insertions":  255,
-                        "deletions":  1,
-                        "waveTag":  "wave-2-react-spa"
-                    },
-                    {
                         "id":  "labs-audit-1553dd2",
                         "app":  "labs-audit",
                         "branch":  "master",
@@ -10664,16 +11406,16 @@
                         "waveTag":  "wave-2-react-spa"
                     },
                     {
-                        "id":  "_audit-2bf62cd",
+                        "id":  "_audit-1553dd2",
                         "app":  "_audit",
                         "branch":  "master",
-                        "sha":  "2bf62cda43f835908c7a9002a63b6b6c934b137c",
-                        "shortSha":  "2bf62cd",
-                        "dateIso":  "2026-10-11T23:49:41+07:00",
+                        "sha":  "1553dd2ada2fac3b5f7ef47ef30a9468deec8178",
+                        "shortSha":  "1553dd2",
+                        "dateIso":  "2026-10-12T00:29:31+07:00",
                         "author":  "kientran1705",
-                        "subject":  "docs: round 143 progress log 1:1 error codes \u0026 guards MstMinInventories, MstMaintainTypes, CustomerTypes",
+                        "subject":  "docs: round 144 progress log 1:1 error codes \u0026 guards ContractTypeMsts, ContractTypeModels, InsuranceAttachmentTypes",
                         "filesChanged":  2,
-                        "insertions":  427,
+                        "insertions":  255,
                         "deletions":  1,
                         "waveTag":  "wave-2-react-spa"
                     },
@@ -10692,8 +11434,22 @@
                         "waveTag":  "wave-2-react-spa"
                     },
                     {
-                        "id":  "labs-audit-3ec00a8",
-                        "app":  "labs-audit",
+                        "id":  "_audit-2bf62cd",
+                        "app":  "_audit",
+                        "branch":  "master",
+                        "sha":  "2bf62cda43f835908c7a9002a63b6b6c934b137c",
+                        "shortSha":  "2bf62cd",
+                        "dateIso":  "2026-10-11T23:49:41+07:00",
+                        "author":  "kientran1705",
+                        "subject":  "docs: round 143 progress log 1:1 error codes \u0026 guards MstMinInventories, MstMaintainTypes, CustomerTypes",
+                        "filesChanged":  2,
+                        "insertions":  427,
+                        "deletions":  1,
+                        "waveTag":  "wave-2-react-spa"
+                    },
+                    {
+                        "id":  "_audit-3ec00a8",
+                        "app":  "_audit",
                         "branch":  "master",
                         "sha":  "3ec00a8eb375feeab24c203f588923d5efa02f04",
                         "shortSha":  "3ec00a8",
@@ -10706,8 +11462,8 @@
                         "waveTag":  "wave-2-react-spa"
                     },
                     {
-                        "id":  "_audit-3ec00a8",
-                        "app":  "_audit",
+                        "id":  "labs-audit-3ec00a8",
+                        "app":  "labs-audit",
                         "branch":  "master",
                         "sha":  "3ec00a8eb375feeab24c203f588923d5efa02f04",
                         "shortSha":  "3ec00a8",
@@ -10748,8 +11504,8 @@
                         "waveTag":  "wave-2-react-spa"
                     },
                     {
-                        "id":  "_audit-3ed5bfe",
-                        "app":  "_audit",
+                        "id":  "labs-audit-3ed5bfe",
+                        "app":  "labs-audit",
                         "branch":  "master",
                         "sha":  "3ed5bfef71178c899c6823a6143719a1ec802232",
                         "shortSha":  "3ed5bfe",
@@ -10762,8 +11518,8 @@
                         "waveTag":  "wave-0-foundation"
                     },
                     {
-                        "id":  "labs-audit-3ed5bfe",
-                        "app":  "labs-audit",
+                        "id":  "_audit-3ed5bfe",
+                        "app":  "_audit",
                         "branch":  "master",
                         "sha":  "3ed5bfef71178c899c6823a6143719a1ec802232",
                         "shortSha":  "3ed5bfe",
@@ -10832,20 +11588,6 @@
                         "waveTag":  "wave-2-react-spa"
                     },
                     {
-                        "id":  "_audit-d1ab3db",
-                        "app":  "_audit",
-                        "branch":  "master",
-                        "sha":  "d1ab3dbaf0468b97b66226032ea9acc69f2700ef",
-                        "shortSha":  "d1ab3db",
-                        "dateIso":  "2026-10-11T20:02:31+07:00",
-                        "author":  "kientran1705",
-                        "subject":  "docs(round-137): log audit \u0026 verify round 137 (MstDealerSalesTypes, MstStaffs, MstPolicyExpenseTypes)",
-                        "filesChanged":  2,
-                        "insertions":  339,
-                        "deletions":  1,
-                        "waveTag":  "wave-0-foundation"
-                    },
-                    {
                         "id":  "labs-audit-d1ab3db",
                         "app":  "labs-audit",
                         "branch":  "master",
@@ -10860,16 +11602,16 @@
                         "waveTag":  "wave-0-foundation"
                     },
                     {
-                        "id":  "_audit-95d913d",
+                        "id":  "_audit-d1ab3db",
                         "app":  "_audit",
                         "branch":  "master",
-                        "sha":  "95d913d3d1593d230f41553ea2e253f76efb58dd",
-                        "shortSha":  "95d913d",
-                        "dateIso":  "2026-10-11T19:38:31+07:00",
+                        "sha":  "d1ab3dbaf0468b97b66226032ea9acc69f2700ef",
+                        "shortSha":  "d1ab3db",
+                        "dateIso":  "2026-10-11T20:02:31+07:00",
                         "author":  "kientran1705",
-                        "subject":  "docs(progress): audit round 136 MstQualifications, MstPositions, SalesManTypes — DONE đủ 7 bước",
+                        "subject":  "docs(round-137): log audit \u0026 verify round 137 (MstDealerSalesTypes, MstStaffs, MstPolicyExpenseTypes)",
                         "filesChanged":  2,
-                        "insertions":  321,
+                        "insertions":  339,
                         "deletions":  1,
                         "waveTag":  "wave-0-foundation"
                     },
@@ -10888,8 +11630,22 @@
                         "waveTag":  "wave-0-foundation"
                     },
                     {
-                        "id":  "_audit-300e15d",
+                        "id":  "_audit-95d913d",
                         "app":  "_audit",
+                        "branch":  "master",
+                        "sha":  "95d913d3d1593d230f41553ea2e253f76efb58dd",
+                        "shortSha":  "95d913d",
+                        "dateIso":  "2026-10-11T19:38:31+07:00",
+                        "author":  "kientran1705",
+                        "subject":  "docs(progress): audit round 136 MstQualifications, MstPositions, SalesManTypes — DONE đủ 7 bước",
+                        "filesChanged":  2,
+                        "insertions":  321,
+                        "deletions":  1,
+                        "waveTag":  "wave-0-foundation"
+                    },
+                    {
+                        "id":  "labs-audit-300e15d",
+                        "app":  "labs-audit",
                         "branch":  "master",
                         "sha":  "300e15d2818763e3c0ce5e6a622780573e2a8896",
                         "shortSha":  "300e15d",
@@ -10902,8 +11658,8 @@
                         "waveTag":  "wave-2-react-spa"
                     },
                     {
-                        "id":  "labs-audit-300e15d",
-                        "app":  "labs-audit",
+                        "id":  "_audit-300e15d",
+                        "app":  "_audit",
                         "branch":  "master",
                         "sha":  "300e15d2818763e3c0ce5e6a622780573e2a8896",
                         "shortSha":  "300e15d",
@@ -11798,20 +12554,6 @@
                         "waveTag":  "wave-0-foundation"
                     },
                     {
-                        "id":  "MiniService-d9e20d2",
-                        "app":  "MiniService",
-                        "branch":  "master",
-                        "sha":  "d9e20d2e69917561e1bf0d88358e6fd5e075e85a",
-                        "shortSha":  "d9e20d2",
-                        "dateIso":  "2026-09-05T09:47:02+07:00",
-                        "author":  "kientran1705",
-                        "subject":  "fix: AddLine API endpoint khong bat InvalidOperationException tu guard co san trong AddLineAsync - crash 500 thay vi 400 sach khi them dong vao RO da ket thuc",
-                        "filesChanged":  1,
-                        "insertions":  2,
-                        "deletions":  1,
-                        "waveTag":  "wave-0-foundation"
-                    },
-                    {
                         "id":  "MiniSSO-6cbab43",
                         "app":  "MiniSSO",
                         "branch":  "master",
@@ -12098,20 +12840,6 @@
                         "sha":  "8de30907a0352b5b476f99d9bb508a7c9615523d",
                         "shortSha":  "8de3090",
                         "dateIso":  "2026-09-04T23:39:44+07:00",
-                        "author":  "kientran1705",
-                        "subject":  "feat: bao cao license ve MiniSSO khi khoi dong (cong khai, khong chan app)",
-                        "filesChanged":  2,
-                        "insertions":  20,
-                        "deletions":  0,
-                        "waveTag":  "wave-1-export-auth"
-                    },
-                    {
-                        "id":  "MiniWMS-22168ff",
-                        "app":  "MiniWMS",
-                        "branch":  "master",
-                        "sha":  "22168ff51b51ac9d0674a9f3bd18c13ebd40e7e5",
-                        "shortSha":  "22168ff",
-                        "dateIso":  "2026-09-04T23:35:21+07:00",
                         "author":  "kientran1705",
                         "subject":  "feat: bao cao license ve MiniSSO khi khoi dong (cong khai, khong chan app)",
                         "filesChanged":  2,
@@ -12484,20 +13212,6 @@
                         "waveTag":  "wave-1-export-auth"
                     },
                     {
-                        "id":  "MiniNotify-29c6e66",
-                        "app":  "MiniNotify",
-                        "branch":  "master",
-                        "sha":  "29c6e662a7e12d6e17c2dedee49646db0138baaa",
-                        "shortSha":  "29c6e66",
-                        "dateIso":  "2026-09-04T03:23:16+07:00",
-                        "author":  "kientran1705",
-                        "subject":  "feat: add import/templates + import/notifications endpoints",
-                        "filesChanged":  1,
-                        "insertions":  48,
-                        "deletions":  0,
-                        "waveTag":  "wave-0-foundation"
-                    },
-                    {
                         "id":  "MiniOrigin-314cc6f",
                         "app":  "MiniOrigin",
                         "branch":  "master",
@@ -12508,6 +13222,20 @@
                         "subject":  "feat: add import/glns + import/products + import/lots endpoints",
                         "filesChanged":  1,
                         "insertions":  70,
+                        "deletions":  0,
+                        "waveTag":  "wave-0-foundation"
+                    },
+                    {
+                        "id":  "MiniNotify-29c6e66",
+                        "app":  "MiniNotify",
+                        "branch":  "master",
+                        "sha":  "29c6e662a7e12d6e17c2dedee49646db0138baaa",
+                        "shortSha":  "29c6e66",
+                        "dateIso":  "2026-09-04T03:23:16+07:00",
+                        "author":  "kientran1705",
+                        "subject":  "feat: add import/templates + import/notifications endpoints",
+                        "filesChanged":  1,
+                        "insertions":  48,
                         "deletions":  0,
                         "waveTag":  "wave-0-foundation"
                     },
@@ -12606,20 +13334,6 @@
                         "subject":  "feat: add POST /api/import/engineers + /api/import/appointments (CarService real data)",
                         "filesChanged":  1,
                         "insertions":  47,
-                        "deletions":  0,
-                        "waveTag":  "wave-0-foundation"
-                    },
-                    {
-                        "id":  "MiniWMS-ee2d04c",
-                        "app":  "MiniWMS",
-                        "branch":  "master",
-                        "sha":  "ee2d04cdd075bb97bc588b87e3dd0c63bd48b1f0",
-                        "shortSha":  "ee2d04c",
-                        "dateIso":  "2026-09-04T02:51:51+07:00",
-                        "author":  "kientran1705",
-                        "subject":  "feat: add POST /api/import/warehouses + /api/import/products (WMS real data)",
-                        "filesChanged":  1,
-                        "insertions":  45,
                         "deletions":  0,
                         "waveTag":  "wave-0-foundation"
                     },
@@ -13100,34 +13814,6 @@
                         "waveTag":  "wave-0-foundation"
                     },
                     {
-                        "id":  "MiniGate-96e0225",
-                        "app":  "MiniGate",
-                        "branch":  "master",
-                        "sha":  "96e0225fb427cb054af0ac1233949ae2581cb71c",
-                        "shortSha":  "96e0225",
-                        "dateIso":  "2026-08-31T08:37:45+07:00",
-                        "author":  "Tranletrungkien1705",
-                        "subject":  "keep-warm: minimobile -\u003e minimobile-tk (relocated kientlt59)",
-                        "filesChanged":  1,
-                        "insertions":  1,
-                        "deletions":  1,
-                        "waveTag":  "wave-3-enterprise"
-                    },
-                    {
-                        "id":  "MiniGate-3b11551",
-                        "app":  "MiniGate",
-                        "branch":  "master",
-                        "sha":  "3b115519e479f13de3727005531ccc61834bcca5",
-                        "shortSha":  "3b11551",
-                        "dateIso":  "2026-08-31T08:33:43+07:00",
-                        "author":  "Tranletrungkien1705",
-                        "subject":  "keep-warm: minitvan -\u003e minitvan-tk (relocated to tltkien1705)",
-                        "filesChanged":  1,
-                        "insertions":  1,
-                        "deletions":  1,
-                        "waveTag":  "wave-0-foundation"
-                    },
-                    {
                         "id":  "MiniPay-a00d14d",
                         "app":  "MiniPay",
                         "branch":  "master",
@@ -13506,20 +14192,6 @@
                         "waveTag":  "wave-1-export-auth"
                     },
                     {
-                        "id":  "MiniLoyalty-4842873",
-                        "app":  "MiniLoyalty",
-                        "branch":  "master",
-                        "sha":  "4842873669b1d3d459fd887999329139d2eabe67",
-                        "shortSha":  "4842873",
-                        "dateIso":  "2026-08-29T21:27:44+07:00",
-                        "author":  "kientran1705",
-                        "subject":  "Cut log volume: drop /healthz + Microsoft framework request logs (Bonsai 35k-doc overage)",
-                        "filesChanged":  1,
-                        "insertions":  3,
-                        "deletions":  2,
-                        "waveTag":  "wave-1-export-auth"
-                    },
-                    {
                         "id":  "MiniInsurance-da469a9",
                         "app":  "MiniInsurance",
                         "branch":  "master",
@@ -13686,34 +14358,6 @@
                         "insertions":  20,
                         "deletions":  0,
                         "waveTag":  "wave-0-foundation"
-                    },
-                    {
-                        "id":  "MiniLoyalty-e4b4a24",
-                        "app":  "MiniLoyalty",
-                        "branch":  "master",
-                        "sha":  "e4b4a2421c268184742e9d0c9d136084850b73c8",
-                        "shortSha":  "e4b4a24",
-                        "dateIso":  "2026-08-28T21:23:58+07:00",
-                        "author":  "toannh",
-                        "subject":  "Production template: React SPA + api/v1 (loyalty tích/đổi điểm) + FleetObs + 5 tests",
-                        "filesChanged":  19,
-                        "insertions":  2471,
-                        "deletions":  2,
-                        "waveTag":  "wave-2-react-spa"
-                    },
-                    {
-                        "id":  "MiniCSKH-c2f7043",
-                        "app":  "MiniCSKH",
-                        "branch":  "master",
-                        "sha":  "c2f7043981eb5d0fd48f47d09c92cda269dd83f9",
-                        "shortSha":  "c2f7043",
-                        "dateIso":  "2026-08-28T21:19:04+07:00",
-                        "author":  "toannh",
-                        "subject":  "Production template: React SPA agent + api/v1 (CSKH đa kênh) + FleetObs + 6 tests",
-                        "filesChanged":  19,
-                        "insertions":  2568,
-                        "deletions":  2,
-                        "waveTag":  "wave-2-react-spa"
                     },
                     {
                         "id":  "MiniAccounting-8a7a261",
@@ -13964,20 +14608,6 @@
                         "subject":  "Fix: add FleetObs.ConfigureLogger so OpenSearch sink activates",
                         "filesChanged":  1,
                         "insertions":  1,
-                        "deletions":  0,
-                        "waveTag":  "wave-0-foundation"
-                    },
-                    {
-                        "id":  "MiniContract-5a18385",
-                        "app":  "MiniContract",
-                        "branch":  "master",
-                        "sha":  "5a1838503e68a18a8e3403cd41b58f1740508f76",
-                        "shortSha":  "5a18385",
-                        "dateIso":  "2026-08-28T18:45:41+07:00",
-                        "author":  "toannh",
-                        "subject":  "Add fleet observability (Serilog+OpenSearch correlation-id, Redis, Swagger)",
-                        "filesChanged":  3,
-                        "insertions":  84,
                         "deletions":  0,
                         "waveTag":  "wave-0-foundation"
                     },
@@ -14400,62 +15030,6 @@
                         "insertions":  724,
                         "deletions":  0,
                         "waveTag":  "wave-2-react-spa"
-                    },
-                    {
-                        "id":  "QinvoiceLite-f7d9587",
-                        "app":  "QinvoiceLite",
-                        "branch":  "master",
-                        "sha":  "f7d95879c16d03df9f3e4eb6d03698817247a6a9",
-                        "shortSha":  "f7d9587",
-                        "dateIso":  "2026-08-26T19:59:09+07:00",
-                        "author":  "toannh",
-                        "subject":  "Fix Redis fallback nham: AbortOnConnectFail=true (block toi khi connected that) bọc try/catch — URL dung -\u003e Redis active, URL sai -\u003e in-process khong sap. Bug cu: false lam IsConnected=false tuc thi",
-                        "filesChanged":  1,
-                        "insertions":  7,
-                        "deletions":  6,
-                        "waveTag":  "wave-0-foundation"
-                    },
-                    {
-                        "id":  "MiniContract-3f75680",
-                        "app":  "MiniContract",
-                        "branch":  "master",
-                        "sha":  "3f756803adc32088964f2345b64fd0b60907d92b",
-                        "shortSha":  "3f75680",
-                        "dateIso":  "2026-08-26T19:57:34+07:00",
-                        "author":  "toannh",
-                        "subject":  "MiniContract — HĐĐT đa tenant (.NET 8 MVC): soạn HĐ → gửi ký → ký số CKS (RSA-SHA256 XML-DSig) / OTP từng bên → tự hoàn tất khi đủ chữ ký; PDF QuestPDF; API POST /api/contracts (MiniDMS tạo HĐ đại lý); Org/OrgId query filter cô lập + POST /api/orgs/register",
-                        "filesChanged":  23,
-                        "insertions":  1257,
-                        "deletions":  0,
-                        "waveTag":  "wave-1-export-auth"
-                    },
-                    {
-                        "id":  "QinvoiceLite-13a7837",
-                        "app":  "QinvoiceLite",
-                        "branch":  "master",
-                        "sha":  "13a783719d4de1420039515a7b97b265c47de702",
-                        "shortSha":  "13a7837",
-                        "dateIso":  "2026-08-26T19:47:20+07:00",
-                        "author":  "toannh",
-                        "subject":  "Redis chan doan + chiu loi: AbortOnConnectFail=false (URL sai khong sap app, degrade in-process) + log [REDIS] + /api/info tra issueQueue=redis|inprocess de kiem tra REDIS_URL da bat chua",
-                        "filesChanged":  2,
-                        "insertions":  24,
-                        "deletions":  4,
-                        "waveTag":  "wave-0-foundation"
-                    },
-                    {
-                        "id":  "MiniCSKH-59c3820",
-                        "app":  "MiniCSKH",
-                        "branch":  "master",
-                        "sha":  "59c3820b10483c060f82ec73bd6a6f77837c0157",
-                        "shortSha":  "59c3820",
-                        "dateIso":  "2026-08-26T17:01:49+07:00",
-                        "author":  "toannh",
-                        "subject":  "Multi-tenant (nhan khach): Org + IOrgOwned.OrgId tren 6 bang CSKH + EF query filter + auto-stamp + middleware (cookie org_key UI / header X-Api-Key API) + OrgController /Org (tao/chuyen to chuc) + topbar hien to chuc; POST /api/orgs/register; migration Postgres. Test: org moi 0 phieu vs default 5 (co lap)",
-                        "filesChanged":  10,
-                        "insertions":  253,
-                        "deletions":  16,
-                        "waveTag":  "wave-0-foundation"
                     },
                     {
                         "id":  "MiniAccounting-d7b7651",
