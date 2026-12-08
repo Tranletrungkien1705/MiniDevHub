@@ -1,0 +1,361 @@
+.dh-sidebar-search-wrap {
+  padding: 10px 12px 6px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.dh-sidebar-search {
+  width: 100%;
+  padding: 7px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.08);
+  color: #f8fafc;
+  font-size: 13px;
+  outline: none;
+}
+
+.dh-sidebar-search::placeholder {
+  color: #94a3b8;
+}
+
+.dh-sidebar-search:focus {
+  border-color: #60a5fa;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.dh-nav-group-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #94a3b8;
+  padding: 10px 12px 4px;
+}
+
+.dh-nav-badge {
+  margin-left: auto;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #e2e8f0;
+}
+
+.dh-topbar-sub {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.dh-kpi-card {
+  background: var(--vc-surface);
+  border: 1px solid var(--vc-border);
+  border-radius: 12px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.dh-kpi-label {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--vc-muted);
+}
+
+.dh-kpi-value {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--vc-navy);
+  line-height: 1.2;
+}
+
+.dh-kpi-sub {
+  font-size: 12px;
+  color: #475569;
+}
+
+.dh-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.dh-badge-blue {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.dh-badge-green {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.dh-badge-amber {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.dh-badge-red {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.dh-badge-slate {
+  background: #f1f5f9;
+  color: #334155;
+}
+
+.dh-sha {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 12px;
+  background: #f1f5f9;
+  color: #0f172a;
+  padding: 2px 6px;
+  border-radius: 6px;
+  border: 1px solid #e2e8f0;
+  white-space: nowrap;
+}
+
+.dh-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.dh-tab-btn {
+  padding: 7px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--vc-border);
+  background: var(--vc-surface);
+  color: #334155;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  min-height: 36px;
+}
+
+.dh-tab-btn.active {
+  background: var(--vc-navy);
+  border-color: var(--vc-navy);
+  color: #ffffff;
+}
+
+.dh-section-title {
+  margin: 0 0 10px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--vc-navy);
+}
+
+.dh-progress-track {
+  width: 100%;
+  height: 8px;
+  background: #e2e8f0;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.dh-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #2563eb, #0ea5e9);
+}
+
+/* Doc Reader + Sticky TOC */
+.dh-doc-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 260px;
+  gap: 16px;
+  align-items: start;
+}
+
+.dh-doc-article {
+  background: var(--vc-surface);
+  border: 1px solid var(--vc-border);
+  border-radius: 12px;
+  padding: 22px 26px;
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.dh-doc-toc {
+  position: sticky;
+  top: 16px;
+  background: var(--vc-surface);
+  border: 1px solid var(--vc-border);
+  border-radius: 12px;
+  padding: 14px;
+  max-height: calc(100dvh - 110px);
+  overflow-y: auto;
+}
+
+.dh-toc-link {
+  display: block;
+  padding: 4px 6px;
+  font-size: 12.5px;
+  color: #334155;
+  text-decoration: none;
+  border-radius: 6px;
+  line-height: 1.35;
+}
+
+.dh-toc-link:hover {
+  background: #eff6ff;
+  color: #1d4ed8;
+}
+
+.dh-md h1 {
+  font-size: 22px;
+  color: #0f172a;
+  margin: 0 0 12px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #e2e8f0;
+}
+
+.dh-md h2 {
+  font-size: 18px;
+  color: #0f172a;
+  margin: 22px 0 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.dh-md h3 {
+  font-size: 15.5px;
+  color: #1e293b;
+  margin: 16px 0 6px;
+}
+
+.dh-md p {
+  margin: 8px 0;
+  line-height: 1.62;
+  color: #1e293b;
+  font-size: 14px;
+}
+
+.dh-md ul,
+.dh-md ol {
+  margin: 8px 0 10px 20px;
+  padding: 0;
+  line-height: 1.58;
+  font-size: 14px;
+  color: #1e293b;
+}
+
+.dh-md code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12.5px;
+  background: #f1f5f9;
+  color: #0f172a;
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+
+.dh-md pre {
+  background: #0f172a;
+  color: #e2e8f0;
+  padding: 12px 14px;
+  border-radius: 10px;
+  overflow-x: auto;
+  max-width: 100%;
+  font-size: 12.5px;
+  line-height: 1.5;
+  margin: 10px 0;
+}
+
+.dh-md pre code {
+  background: transparent;
+  color: inherit;
+  padding: 0;
+}
+
+.dh-callout {
+  padding: 10px 14px;
+  border-radius: 8px;
+  border-left: 4px solid #2563eb;
+  background: #eff6ff;
+  margin: 10px 0;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: #1e293b;
+}
+
+.dh-callout-warn {
+  border-left-color: #d97706;
+  background: #fffbeb;
+}
+
+.dh-callout-danger {
+  border-left-color: #dc2626;
+  background: #fef2f2;
+}
+
+.dh-callout-tip {
+  border-left-color: #059669;
+  background: #ecfdf5;
+}
+
+/* Git Timeline */
+.dh-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.dh-timeline-item {
+  background: var(--vc-surface);
+  border: 1px solid var(--vc-border);
+  border-left: 4px solid var(--vc-blue);
+  border-radius: 10px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.dh-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 22px;
+  transform: translateX(-50%);
+  z-index: 1500;
+  background: #0f172a;
+  color: #ffffff;
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-size: 13.5px;
+  font-weight: 600;
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.25);
+  max-width: calc(100vw - 24px);
+}
+
+@media (max-width: 1024px) {
+  .dh-doc-layout {
+    grid-template-columns: 1fr;
+  }
+  .dh-doc-toc {
+    position: static;
+    max-height: none;
+    order: -1;
+  }
+}
+
+@media (max-width: 768px) {
+  .dh-doc-article {
+    padding: 14px;
+  }
+  .dh-kpi-value {
+    font-size: 20px;
+  }
+}
