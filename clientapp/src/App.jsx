@@ -34,6 +34,7 @@ const NAV_ITEMS = [
 
 const DEFAULT_SESSION = {
   authenticated: false,
+  checked: false,
   name: null,
   email: null,
   tenant: null,
@@ -47,11 +48,13 @@ const DEFAULT_SESSION = {
 function AppInner() {
   const [route, setRoute] = useState(() => parseRoute(window.location.pathname));
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+  const [openGroups, setOpenGroups] = useState({ core: true, docs: true });
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [sidebarSearch, setSidebarSearch] = useState('');
   const [overview, setOverview] = useState(null);
   const [quickDocs, setQuickDocs] = useState([]);
   const [session, setSession] = useState(DEFAULT_SESSION);
+  const [ssoError, setSsoError] = useState('');
   const [accessModalOpen, setAccessModalOpen] = useState(false);
   const [accessModalTab, setAccessModalTab] = useState('login');
   const [cmdOpen, setCmdOpen] = useState(false);
@@ -94,6 +97,7 @@ function AppInner() {
     const params = new URLSearchParams(window.location.search);
     const ssoErr = params.get('sso_error');
     if (ssoErr) {
+      setSsoError(ssoErr);
       showToast(`Đăng nhập tập trung MiniSSO chưa hoàn tất (${ssoErr}). Vui lòng thử lại.`);
       params.delete('sso_error');
       const clean = `${window.location.pathname}${params.toString() ? `?${params}` : ''}`;
@@ -130,8 +134,8 @@ function AppInner() {
 
     fetch('/api/auth/session', { credentials: 'include' })
       .then((r) => (r.ok ? r.json() : DEFAULT_SESSION))
-      .then((data) => setSession({ ...DEFAULT_SESSION, ...(data || {}) }))
-      .catch(() => {});
+      .then((data) => setSession({ ...DEFAULT_SESSION, ...(data || {}), checked: true }))
+      .catch(() => setSession({ ...DEFAULT_SESSION, checked: true }));
   }, [showToast]);
 
   const startSsoLogin = useCallback(() => {
@@ -139,6 +143,12 @@ function AppInner() {
     const base = session?.ssoLoginUrl || '/api/auth/sso/login';
     window.location.assign(`${base}?returnTo=${encodeURIComponent(returnTo)}`);
   }, [session?.ssoLoginUrl]);
+
+  useEffect(() => {
+    if (session.checked && !session.authenticated && !ssoError) {
+      startSsoLogin();
+    }
+  }, [session.checked, session.authenticated, ssoError, startSsoLogin]);
 
   const handleLogout = useCallback(async () => {
     let ssoLogoutUrl = null;
@@ -202,8 +212,47 @@ function AppInner() {
   const ssoPortalUrl = session?.ssoPortalUrl || 'https://minisso.onrender.com/portal';
   const ssoRegisterUrl = session?.ssoRegisterUrl || 'https://minisso.onrender.com/register';
 
+  if (!session.checked || (!session.authenticated && !ssoError)) {
+    return (
+      <div style={{ minHeight: '100dvh', display: 'grid', placeItems: 'center', background: '#0f172a', padding: 20 }}>
+        <div style={{ maxWidth: 420, width: '100%', textAlign: 'center', padding: 28, background: '#1e293b', color: '#f8fafc', borderRadius: 16, border: '1px solid rgba(148,163,184,0.25)' }}>
+          <div className="dh-brand-mark" style={{ margin: '0 auto 12px', width: 44, height: 44, fontSize: 15 }}>MD</div>
+          <h2 style={{ margin: '0 0 8px', fontSize: 18, fontWeight: 800 }}>MiniDevHub · Đang chuyển tới MiniSSO</h2>
+          <p style={{ margin: 0, color: '#94a3b8', fontSize: 14 }}>Đang đồng bộ phiên đăng nhập tập trung MiniSSO...</p>
+        </div>
+      </div>
+    );
+  }
+
+  if (!session.authenticated) {
+    return (
+      <div style={{ minHeight: '100dvh', display: 'grid', placeItems: 'center', background: '#0f172a', padding: 20 }}>
+        <div style={{ maxWidth: 460, width: '100%', textAlign: 'center', padding: 28, background: '#1e293b', color: '#f8fafc', borderRadius: 16, border: '1px solid rgba(148,163,184,0.25)' }}>
+          <div className="dh-brand-mark" style={{ margin: '0 auto 12px', width: 44, height: 44, fontSize: 15 }}>MD</div>
+          <h2 style={{ margin: '0 0 8px', fontSize: 19, fontWeight: 800 }}>Đăng nhập tập trung MiniSSO</h2>
+          <p style={{ margin: '0 0 18px', color: '#cbd5e1', fontSize: 14, lineHeight: 1.5 }}>
+            Phiên đăng nhập chưa hoàn tất ({ssoError}). Vui lòng xác thực tập trung qua MiniSSO.
+          </p>
+          <div style={{ display: 'flex', gap: 10, justifyContent: 'center', flexWrap: 'wrap' }}>
+            <button type="button" className="vc-btn vc-btn-primary" onClick={startSsoLogin}>
+              Đăng nhập tập trung qua MiniSSO
+            </button>
+            <a href={ssoRegisterUrl} className="vc-btn" style={{ textDecoration: 'none' }}>
+              Đăng ký tài khoản mới
+            </a>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  const hasSidebarFilter = Boolean(sidebarSearch.trim());
+  const isCoreOpen = hasSidebarFilter || Boolean(openGroups.core);
+  const isDocsOpen = hasSidebarFilter || Boolean(openGroups.docs);
+  const showPageExport = Boolean(exportConfig?.onExportExcel || exportConfig?.onExportPdf);
+
   return (
-    <div className="vc-shell">
+    <div className={`vc-shell ${sidebarCollapsed ? 'sidebar-collapsed' : ''}`}>
       {mobileNavOpen ? (
         <div
           className="vc-mobile-backdrop mobile-nav-backdrop"
@@ -251,8 +300,16 @@ function AppInner() {
             />
           </div>
 
-          <div className="dh-nav-group-label">Cổng Kỹ thuật VinaCore</div>
-          {filteredNav.map((item) => (
+          <button
+            type="button"
+            className="dh-nav-group-btn"
+            aria-expanded={isCoreOpen}
+            onClick={() => setOpenGroups((prev) => ({ ...prev, core: !prev.core }))}
+          >
+            <span>Cổng Kỹ thuật VinaCore</span>
+            <span>{isCoreOpen ? '▾' : '▸'}</span>
+          </button>
+          {isCoreOpen && filteredNav.map((item) => (
             <button
               key={item.key}
               type="button"
@@ -273,10 +330,16 @@ function AppInner() {
           ))}
 
           <div className="dh-sidebar-docs-block">
-            <div className="dh-nav-group-label">
-              {sidebarSearch.trim() ? 'Kết quả lọc Tài liệu' : 'Tài liệu Lõi Truy cập nhanh'}
-            </div>
-            {filteredSidebarDocs.map((doc) => (
+            <button
+              type="button"
+              className="dh-nav-group-btn"
+              aria-expanded={isDocsOpen}
+              onClick={() => setOpenGroups((prev) => ({ ...prev, docs: !prev.docs }))}
+            >
+              <span>{hasSidebarFilter ? 'Kết quả lọc Tài liệu' : 'Tài liệu Lõi Truy cập nhanh'}</span>
+              <span>{isDocsOpen ? '▾' : '▸'}</span>
+            </button>
+            {isDocsOpen && filteredSidebarDocs.map((doc) => (
               <button
                 key={doc.slug}
                 type="button"
@@ -305,7 +368,7 @@ function AppInner() {
                 setAccessModalOpen(true);
               }}
             >
-              {session?.authenticated ? 'Hồ sơ MiniSSO & NĐ 13' : 'Cổng Tài khoản / Đăng ký'}
+              Hồ sơ MiniSSO & NĐ 13
             </button>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '11.5px', color: '#94a3b8', gap: '6px' }}>
               <a href={ssoPortalUrl} target="_blank" rel="noreferrer" style={{ color: '#93c5fd', textDecoration: 'none', fontWeight: 600 }}>
@@ -331,6 +394,15 @@ function AppInner() {
             </button>
             <button
               type="button"
+              className="vc-btn dh-desktop-toggle"
+              onClick={() => setSidebarCollapsed((c) => !c)}
+              title={sidebarCollapsed ? 'Mở menu trái' : 'Thu gọn menu trái'}
+              aria-label={sidebarCollapsed ? 'Mở menu trái' : 'Thu gọn menu trái'}
+            >
+              {sidebarCollapsed ? '☰' : '⇄'}
+            </button>
+            <button
+              type="button"
               className="dh-brand-btn"
               onClick={() => navigate('/')}
               title="Trang chủ MiniDevHub"
@@ -346,64 +418,43 @@ function AppInner() {
           </div>
 
           <div className="dh-topbar-sub">
-            <VinaExportBar
-              onExportExcel={exportConfig?.onExportExcel}
-              onExportPdf={exportConfig?.onExportPdf}
-              excelLabel={exportConfig?.excelLabel || 'Xuất Excel (.xlsx)'}
-              pdfLabel={exportConfig?.pdfLabel || 'In / Tải PDF'}
-              extraActions={
-                <>
-                  <button
-                    type="button"
-                    className="vc-btn"
-                    onClick={() => setCmdOpen(true)}
-                    title="Tìm nhanh (Ctrl+K)"
-                  >
-                    Ctrl+K
-                  </button>
-                  {session?.authenticated ? (
-                    <>
-                      <button
-                        type="button"
-                        className="vc-btn vc-btn-primary"
-                        onClick={() => {
-                          setAccessModalTab('login');
-                          setAccessModalOpen(true);
-                        }}
-                        title="Thông tin Tài khoản & Tổ chức MiniSSO"
-                      >
-                        {userDisplayText}
-                      </button>
-                      <button type="button" className="vc-btn" onClick={handleLogout}>
-                        Đăng xuất
-                      </button>
-                    </>
-                  ) : (
-                    <>
-                      <button
-                        type="button"
-                        className="vc-btn vc-btn-primary"
-                        onClick={startSsoLogin}
-                        title="Đăng nhập tập trung qua MiniSSO"
-                      >
-                        Đăng nhập MiniSSO
-                      </button>
-                      <a
-                        href={ssoRegisterUrl}
-                        className="vc-btn"
-                        title="Đăng ký tài khoản mới trên MiniSSO"
-                      >
-                        Đăng ký
-                      </a>
-                    </>
-                  )}
-                </>
-              }
-            />
+            <button
+              type="button"
+              className="vc-btn"
+              onClick={() => setCmdOpen(true)}
+              title="Tìm nhanh (Ctrl+K)"
+            >
+              Ctrl+K
+            </button>
+            <button
+              type="button"
+              className="vc-btn vc-btn-primary"
+              onClick={() => {
+                setAccessModalTab('login');
+                setAccessModalOpen(true);
+              }}
+              title="Thông tin Tài khoản & Tổ chức MiniSSO"
+            >
+              {userDisplayText}
+            </button>
+            <button type="button" className="vc-btn" onClick={handleLogout}>
+              Đăng xuất
+            </button>
           </div>
         </header>
 
         <main className="vc-main-content">
+          {showPageExport ? (
+            <div className="dh-page-subbar" role="toolbar" aria-label="Xuất dữ liệu màn hình hiện tại">
+              <span className="dh-subbar-title">{exportConfig?.title || currentBreadcrumbLabel}</span>
+              <VinaExportBar
+                onExportExcel={exportConfig?.onExportExcel}
+                onExportPdf={exportConfig?.onExportPdf}
+                excelLabel={exportConfig?.excelLabel || 'Xuất Excel (.xlsx)'}
+                pdfLabel={exportConfig?.pdfLabel || 'In / Tải PDF'}
+              />
+            </div>
+          ) : null}
           {route.view === 'overview' ? <OverviewPage overview={overview} onNavigate={navigate} onToast={showToast} /> : null}
           {route.view === 'docs' ? <DocsCatalogPage slug={route.slug} onNavigate={navigate} onToast={showToast} /> : null}
           {route.view === 'git-history' ? <GitHistoryPage onToast={showToast} /> : null}
