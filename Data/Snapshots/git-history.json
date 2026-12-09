@@ -1,7 +1,7 @@
 {
-    "generatedAtUtc":  "2026-12-08T17:26:22.9634863+00:00",
+    "generatedAtUtc":  "2026-12-09T04:25:56.5794716+00:00",
     "repoCount":  44,
-    "totalCommits":  1061,
+    "totalCommits":  1093,
     "repos":  [
                   {
                       "app":  "_audit",
@@ -16,12 +16,12 @@
                   {
                       "app":  "cloudflare-edge-kit",
                       "branch":  "main",
-                      "commits":  5
+                      "commits":  6
                   },
                   {
                       "app":  "DropshipOpsVN",
                       "branch":  "master",
-                      "commits":  15
+                      "commits":  16
                   },
                   {
                       "app":  "labs-audit",
@@ -31,17 +31,17 @@
                   {
                       "app":  "MacroFlowAtlas",
                       "branch":  "master",
-                      "commits":  20
+                      "commits":  21
                   },
                   {
                       "app":  "MiniAccounting",
                       "branch":  "master",
-                      "commits":  18
+                      "commits":  19
                   },
                   {
                       "app":  "MiniBooking",
                       "branch":  "master",
-                      "commits":  15
+                      "commits":  16
                   },
                   {
                       "app":  "MiniContract",
@@ -56,7 +56,7 @@
                   {
                       "app":  "MiniDevHub",
                       "branch":  "master",
-                      "commits":  3
+                      "commits":  5
                   },
                   {
                       "app":  "MiniDMS",
@@ -66,7 +66,7 @@
                   {
                       "app":  "MiniForm",
                       "branch":  "master",
-                      "commits":  13
+                      "commits":  14
                   },
                   {
                       "app":  "MiniGate",
@@ -76,17 +76,17 @@
                   {
                       "app":  "MiniGeo",
                       "branch":  "master",
-                      "commits":  14
+                      "commits":  16
                   },
                   {
                       "app":  "MiniHCC",
                       "branch":  "master",
-                      "commits":  7
+                      "commits":  8
                   },
                   {
                       "app":  "MiniHR",
                       "branch":  "master",
-                      "commits":  17
+                      "commits":  18
                   },
                   {
                       "app":  "MiniHTC",
@@ -101,7 +101,7 @@
                   {
                       "app":  "MiniInsurance",
                       "branch":  "master",
-                      "commits":  23
+                      "commits":  24
                   },
                   {
                       "app":  "MiniLoyalty",
@@ -111,57 +111,57 @@
                   {
                       "app":  "MiniMobile",
                       "branch":  "master",
-                      "commits":  24
+                      "commits":  25
                   },
                   {
                       "app":  "MiniNotify",
                       "branch":  "master",
-                      "commits":  18
+                      "commits":  19
                   },
                   {
                       "app":  "MiniOrigin",
                       "branch":  "master",
-                      "commits":  15
+                      "commits":  16
                   },
                   {
                       "app":  "MiniParts",
                       "branch":  "master",
-                      "commits":  13
+                      "commits":  14
                   },
                   {
                       "app":  "MiniPay",
                       "branch":  "master",
-                      "commits":  17
+                      "commits":  18
                   },
                   {
                       "app":  "MiniPIM",
                       "branch":  "master",
-                      "commits":  27
+                      "commits":  28
                   },
                   {
                       "app":  "MiniPricing",
                       "branch":  "master",
-                      "commits":  16
+                      "commits":  17
                   },
                   {
                       "app":  "MiniPromo",
                       "branch":  "master",
-                      "commits":  15
+                      "commits":  16
                   },
                   {
                       "app":  "MiniRBAC",
                       "branch":  "master",
-                      "commits":  15
+                      "commits":  16
                   },
                   {
                       "app":  "MiniReconcile",
                       "branch":  "master",
-                      "commits":  18
+                      "commits":  19
                   },
                   {
                       "app":  "MiniSales",
                       "branch":  "master",
-                      "commits":  16
+                      "commits":  17
                   },
                   {
                       "app":  "MiniService",
@@ -171,17 +171,17 @@
                   {
                       "app":  "MiniShowroom",
                       "branch":  "master",
-                      "commits":  24
+                      "commits":  25
                   },
                   {
                       "app":  "MiniSign",
                       "branch":  "master",
-                      "commits":  16
+                      "commits":  17
                   },
                   {
                       "app":  "MiniSSO",
                       "branch":  "master",
-                      "commits":  29
+                      "commits":  31
                   },
                   {
                       "app":  "MiniStamp",
@@ -191,7 +191,7 @@
                   {
                       "app":  "MiniTrace",
                       "branch":  "master",
-                      "commits":  34
+                      "commits":  35
                   },
                   {
                       "app":  "MiniTVAN",
@@ -201,12 +201,12 @@
                   {
                       "app":  "MiniVehicle",
                       "branch":  "master",
-                      "commits":  22
+                      "commits":  23
                   },
                   {
                       "app":  "MiniVeloca",
                       "branch":  "master",
-                      "commits":  5
+                      "commits":  6
                   },
                   {
                       "app":  "MiniWMS",
@@ -216,7 +216,7 @@
                   {
                       "app":  "PersonalOpsHub",
                       "branch":  "master",
-                      "commits":  21
+                      "commits":  22
                   },
                   {
                       "app":  "QinvoiceLite",
@@ -227,26 +227,628 @@
     "waves":  [
                   {
                       "wave":  "wave-0-foundation",
-                      "count":  563
+                      "count":  558
                   },
                   {
                       "wave":  "wave-1-export-auth",
-                      "count":  225
+                      "count":  252
                   },
                   {
                       "wave":  "wave-2-react-spa",
-                      "count":  136
+                      "count":  135
                   },
                   {
                       "wave":  "wave-3-enterprise",
-                      "count":  84
+                      "count":  86
                   },
                   {
                       "wave":  "wave-4-platform",
-                      "count":  53
+                      "count":  62
                   }
               ],
     "commits":  [
+                    {
+                        "id":  "MiniSSO-716fe80",
+                        "app":  "MiniSSO",
+                        "branch":  "master",
+                        "sha":  "716fe80a0db2f80ffa6850eb45d576923a821552",
+                        "shortSha":  "716fe80",
+                        "dateIso":  "2026-12-09T11:24:56+07:00",
+                        "author":  "kientran1705",
+                        "subject":  "fix(sso): clear stale 429/404 badges on portal probe, fast 5-worker batching, 39/39 copilot list",
+                        "filesChanged":  6,
+                        "insertions":  60,
+                        "deletions":  34,
+                        "waveTag":  "wave-4-platform"
+                    },
+                    {
+                        "id":  "DropshipOpsVN-d76c936",
+                        "app":  "DropshipOpsVN",
+                        "branch":  "master",
+                        "sha":  "d76c936a0cac077691e1625e76181212f0f48242",
+                        "shortSha":  "d76c936",
+                        "dateIso":  "2026-12-09T11:23:11+07:00",
+                        "author":  "kientran1705",
+                        "subject":  "fix(ux,export,pdf): unify sidebar menu, context-aware Excel/PDF/TT78 exports, PdfSharpCore FontResolver and modal backdrops (1-way isolated)",
+                        "filesChanged":  44,
+                        "insertions":  2338,
+                        "deletions":  1170,
+                        "waveTag":  "wave-3-enterprise"
+                    },
+                    {
+                        "id":  "MiniHTC-6b366b9",
+                        "app":  "MiniHTC",
+                        "branch":  "master",
+                        "sha":  "6b366b9d421a0f13bbb047e12397aacf13929a07",
+                        "shortSha":  "6b366b9",
+                        "dateIso":  "2026-12-09T11:14:34+07:00",
+                        "author":  "kientran1705",
+                        "subject":  "fix(ux,auth,export): single-menu layout, per-screen Excel/PDF, consent register-only \u0026 MiniSSO OIDC",
+                        "filesChanged":  34,
+                        "insertions":  1850,
+                        "deletions":  1156,
+                        "waveTag":  "wave-4-platform"
+                    },
+                    {
+                        "id":  "MacroFlowAtlas-d1bb179",
+                        "app":  "MacroFlowAtlas",
+                        "branch":  "master",
+                        "sha":  "d1bb179da057e2266df10b5017a0e84bb0a1005c",
+                        "shortSha":  "d1bb179",
+                        "dateIso":  "2026-12-09T11:13:04+07:00",
+                        "author":  "kientran1705",
+                        "subject":  "Fix single navigation, per-screen Excel/PDF exports, MiniSSO OIDC, modal backdrop clicks, and PdfSharpCore FontResolver",
+                        "filesChanged":  24,
+                        "insertions":  1572,
+                        "deletions":  252,
+                        "waveTag":  "wave-3-enterprise"
+                    },
+                    {
+                        "id":  "MiniTrace-3d5a669",
+                        "app":  "MiniTrace",
+                        "branch":  "master",
+                        "sha":  "3d5a6696a84412941bc2e88fda27e660ef0ebc18",
+                        "shortSha":  "3d5a669",
+                        "dateIso":  "2026-12-09T11:12:07+07:00",
+                        "author":  "kientran1705",
+                        "subject":  "fix(ux,auth,export): single clean menu, per-screen export, MiniSSO OIDC, remove ND13 from login",
+                        "filesChanged":  27,
+                        "insertions":  1293,
+                        "deletions":  449,
+                        "waveTag":  "wave-1-export-auth"
+                    },
+                    {
+                        "id":  "MiniTVAN-3b557bb",
+                        "app":  "MiniTVAN",
+                        "branch":  "master",
+                        "sha":  "3b557bb21f78594be48293bc8b3f7265389c5dca",
+                        "shortSha":  "3b557bb",
+                        "dateIso":  "2026-12-09T11:11:13+07:00",
+                        "author":  "kientran1705",
+                        "subject":  "fix(ux,auth,export): single collapsible sidebar, per-screen Excel/PDF export, MiniSSO OIDC, remove ND13 on login",
+                        "filesChanged":  36,
+                        "insertions":  1317,
+                        "deletions":  589,
+                        "waveTag":  "wave-1-export-auth"
+                    },
+                    {
+                        "id":  "MiniStamp-a64e94c",
+                        "app":  "MiniStamp",
+                        "branch":  "master",
+                        "sha":  "a64e94c0f125215cdf7807db0e43768fcfbcd8ff",
+                        "shortSha":  "a64e94c",
+                        "dateIso":  "2026-12-09T11:10:40+07:00",
+                        "author":  "kientran1705",
+                        "subject":  "fix(ux,auth,export): single clean menu, per-screen export, MiniSSO OIDC, remove ND13 from login",
+                        "filesChanged":  35,
+                        "insertions":  2033,
+                        "deletions":  416,
+                        "waveTag":  "wave-1-export-auth"
+                    },
+                    {
+                        "id":  "QinvoiceLite-d07b74b",
+                        "app":  "QinvoiceLite",
+                        "branch":  "master",
+                        "sha":  "d07b74bd63ed30bec3bb9808ad8c80970128b082",
+                        "shortSha":  "d07b74b",
+                        "dateIso":  "2026-12-09T11:10:12+07:00",
+                        "author":  "kientran1705",
+                        "subject":  "feat(ux,auth,export): single sidebar menu, per-screen exports, MiniSSO OIDC \u0026 platform v1.3.0",
+                        "filesChanged":  29,
+                        "insertions":  1765,
+                        "deletions":  1025,
+                        "waveTag":  "wave-4-platform"
+                    },
+                    {
+                        "id":  "MiniPromo-2559e52",
+                        "app":  "MiniPromo",
+                        "branch":  "master",
+                        "sha":  "2559e52d7ecfbbf7d839d4fa7d8182c880b82f7e",
+                        "shortSha":  "2559e52",
+                        "dateIso":  "2026-12-09T11:07:11+07:00",
+                        "author":  "kientran1705",
+                        "subject":  "feat(MiniPromo): single sidebar menu, per-screen Excel/PDF export, MiniSSO OIDC, ND13 registration-only \u0026 backdrop fix",
+                        "filesChanged":  22,
+                        "insertions":  1451,
+                        "deletions":  469,
+                        "waveTag":  "wave-1-export-auth"
+                    },
+                    {
+                        "id":  "MiniPIM-a64845b",
+                        "app":  "MiniPIM",
+                        "branch":  "master",
+                        "sha":  "a64845b00086e9690f879c622f4f2ae7468c3e04",
+                        "shortSha":  "a64845b",
+                        "dateIso":  "2026-12-09T11:07:03+07:00",
+                        "author":  "kientran1705",
+                        "subject":  "feat(MiniPIM): single sidebar menu, per-screen Excel/PDF export, MiniSSO OIDC, ND13 registration-only \u0026 backdrop fix",
+                        "filesChanged":  29,
+                        "insertions":  1302,
+                        "deletions":  453,
+                        "waveTag":  "wave-1-export-auth"
+                    },
+                    {
+                        "id":  "MiniOrigin-06b0a84",
+                        "app":  "MiniOrigin",
+                        "branch":  "master",
+                        "sha":  "06b0a843c5c0070e553a61fdc6bca5cd8a7f1b4c",
+                        "shortSha":  "06b0a84",
+                        "dateIso":  "2026-12-09T11:06:57+07:00",
+                        "author":  "kientran1705",
+                        "subject":  "feat(MiniOrigin): single sidebar menu, per-screen Excel/PDF export, MiniSSO OIDC, ND13 registration-only \u0026 backdrop fix",
+                        "filesChanged":  20,
+                        "insertions":  1156,
+                        "deletions":  358,
+                        "waveTag":  "wave-1-export-auth"
+                    },
+                    {
+                        "id":  "MiniNotify-5fb4a18",
+                        "app":  "MiniNotify",
+                        "branch":  "master",
+                        "sha":  "5fb4a18a84e304018017aec4bedbbf7d25cc1d1c",
+                        "shortSha":  "5fb4a18",
+                        "dateIso":  "2026-12-09T11:06:46+07:00",
+                        "author":  "kientran1705",
+                        "subject":  "feat(MiniNotify): single sidebar menu, per-screen Excel/PDF export, MiniSSO OIDC, ND13 registration-only \u0026 backdrop fix",
+                        "filesChanged":  21,
+                        "insertions":  1354,
+                        "deletions":  458,
+                        "waveTag":  "wave-1-export-auth"
+                    },
+                    {
+                        "id":  "MiniInsurance-d5b97ba",
+                        "app":  "MiniInsurance",
+                        "branch":  "master",
+                        "sha":  "d5b97ba4e869f30c015a996dbf72989660c9ae28",
+                        "shortSha":  "d5b97ba",
+                        "dateIso":  "2026-12-09T11:06:13+07:00",
+                        "author":  "kientran1705",
+                        "subject":  "feat(miniinsurance): single clean menu, per-screen exports, MiniSSO OIDC, modal backdrop fix",
+                        "filesChanged":  25,
+                        "insertions":  1027,
+                        "deletions":  150,
+                        "waveTag":  "wave-1-export-auth"
+                    },
+                    {
+                        "id":  "MiniMobile-82f4d9e",
+                        "app":  "MiniMobile",
+                        "branch":  "master",
+                        "sha":  "82f4d9e6f82f9f3d383386c52ddf31708219eff9",
+                        "shortSha":  "82f4d9e",
+                        "dateIso":  "2026-12-09T11:06:10+07:00",
+                        "author":  "kientran1705",
+                        "subject":  "feat: single clean nav, per-screen export, MiniSSO OIDC \u0026 modal backdrop",
+                        "filesChanged":  31,
+                        "insertions":  2082,
+                        "deletions":  555,
+                        "waveTag":  "wave-1-export-auth"
+                    },
+                    {
+                        "id":  "MiniBooking-bd1c669",
+                        "app":  "MiniBooking",
+                        "branch":  "master",
+                        "sha":  "bd1c669c2bbb117a80aa433b73aa6cb19b603a26",
+                        "shortSha":  "bd1c669",
+                        "dateIso":  "2026-12-09T11:06:10+07:00",
+                        "author":  "kientran1705",
+                        "subject":  "fix(booking): single sidebar menu, per-screen Excel/PDF export, MiniSSO OIDC, remove ND13 from login \u0026 portal, fix modal backdrop",
+                        "filesChanged":  27,
+                        "insertions":  1112,
+                        "deletions":  587,
+                        "waveTag":  "wave-1-export-auth"
+                    },
+                    {
+                        "id":  "PersonalOpsHub-e8e1b11",
+                        "app":  "PersonalOpsHub",
+                        "branch":  "master",
+                        "sha":  "e8e1b11846647d256e9a07fe85ebb568febd1a16",
+                        "shortSha":  "e8e1b11",
+                        "dateIso":  "2026-12-09T11:06:09+07:00",
+                        "author":  "kientran1705",
+                        "subject":  "Fix single navigation, per-screen Excel/PDF/TT78 exports, NĐ 13 register-only consent, MiniSSO OIDC, modal backdrop clicks, and PdfSharpCore FontResolver",
+                        "filesChanged":  38,
+                        "insertions":  2079,
+                        "deletions":  896,
+                        "waveTag":  "wave-4-platform"
+                    },
+                    {
+                        "id":  "MiniLoyalty-66a042e",
+                        "app":  "MiniLoyalty",
+                        "branch":  "master",
+                        "sha":  "66a042ef215792c162723bdb64ff798482b441df",
+                        "shortSha":  "66a042e",
+                        "dateIso":  "2026-12-09T11:06:04+07:00",
+                        "author":  "kientran1705",
+                        "subject":  "fix(ux,auth,export): single collapsible sidebar, per-screen Excel/PDF export, MiniSSO OIDC, remove ND13 on login",
+                        "filesChanged":  31,
+                        "insertions":  1670,
+                        "deletions":  563,
+                        "waveTag":  "wave-1-export-auth"
+                    },
+                    {
+                        "id":  "MiniService-b27e258",
+                        "app":  "MiniService",
+                        "branch":  "master",
+                        "sha":  "b27e258021201aa30276e6433d43109c499e3606",
+                        "shortSha":  "b27e258",
+                        "dateIso":  "2026-12-09T11:05:13+07:00",
+                        "author":  "kientran1705",
+                        "subject":  "feat(ux,auth,export): single sidebar menu, per-screen exports, MiniSSO OIDC \u0026 platform v1.3.0",
+                        "filesChanged":  26,
+                        "insertions":  1175,
+                        "deletions":  765,
+                        "waveTag":  "wave-4-platform"
+                    },
+                    {
+                        "id":  "MiniContract-78fc328",
+                        "app":  "MiniContract",
+                        "branch":  "master",
+                        "sha":  "78fc32869a3987f2f08c226949e4d2685a5d34b1",
+                        "shortSha":  "78fc328",
+                        "dateIso":  "2026-12-09T11:04:36+07:00",
+                        "author":  "kientran1705",
+                        "subject":  "fix(ui,auth,export): single left sidebar, per-screen Excel/PDF export, MiniSSO OIDC, remove ND13 from login",
+                        "filesChanged":  40,
+                        "insertions":  1565,
+                        "deletions":  397,
+                        "waveTag":  "wave-1-export-auth"
+                    },
+                    {
+                        "id":  "MiniHCC-f97a69e",
+                        "app":  "MiniHCC",
+                        "branch":  "master",
+                        "sha":  "f97a69e7e6a599edb0363bc0756100f56bf7fedd",
+                        "shortSha":  "f97a69e",
+                        "dateIso":  "2026-12-09T11:03:02+07:00",
+                        "author":  "kientran1705",
+                        "subject":  "feat(ux,sso,export): add MiniSSO OIDC, per-screen Excel/PDF export, single sidebar \u0026 ND 13 register-only consent",
+                        "filesChanged":  28,
+                        "insertions":  2905,
+                        "deletions":  739,
+                        "waveTag":  "wave-4-platform"
+                    },
+                    {
+                        "id":  "MiniCSKH-a92fc6c",
+                        "app":  "MiniCSKH",
+                        "branch":  "master",
+                        "sha":  "a92fc6c94d04f8f080f2a1ea5967aa6906ac586e",
+                        "shortSha":  "a92fc6c",
+                        "dateIso":  "2026-12-09T11:02:55+07:00",
+                        "author":  "kientran1705",
+                        "subject":  "feat: unify single sidebar, per-screen Excel/PDF exports, MiniSSO OIDC, remove ND13 on login",
+                        "filesChanged":  28,
+                        "insertions":  1377,
+                        "deletions":  571,
+                        "waveTag":  "wave-1-export-auth"
+                    },
+                    {
+                        "id":  "MiniGeo-4beda31",
+                        "app":  "MiniGeo",
+                        "branch":  "master",
+                        "sha":  "4beda313c718e78496a5687c5f3c63ab6f27f054",
+                        "shortSha":  "4beda31",
+                        "dateIso":  "2026-12-09T11:02:49+07:00",
+                        "author":  "kientran1705",
+                        "subject":  "fix(minigeo): stabilize VinaPageExportContext closure updates without re-render loops",
+                        "filesChanged":  4,
+                        "insertions":  164,
+                        "deletions":  88,
+                        "waveTag":  "wave-1-export-auth"
+                    },
+                    {
+                        "id":  "MiniPay-7bd506a",
+                        "app":  "MiniPay",
+                        "branch":  "master",
+                        "sha":  "7bd506afab87ed1245f6fc93c3542e84db18927e",
+                        "shortSha":  "7bd506a",
+                        "dateIso":  "2026-12-09T11:02:42+07:00",
+                        "author":  "kientran1705",
+                        "subject":  "fix(pay): single sidebar menu, per-screen Excel/PDF export, MiniSSO OIDC, remove ND13 from login \u0026 fix modal backdrop",
+                        "filesChanged":  31,
+                        "insertions":  1203,
+                        "deletions":  657,
+                        "waveTag":  "wave-1-export-auth"
+                    },
+                    {
+                        "id":  "MiniDevHub-bc83bfc",
+                        "app":  "MiniDevHub",
+                        "branch":  "master",
+                        "sha":  "bc83bfcab0cf07357665e3c478654bd97a290ec8",
+                        "shortSha":  "bc83bfc",
+                        "dateIso":  "2026-12-09T11:02:37+07:00",
+                        "author":  "kientran1705",
+                        "subject":  "fix(ux,auth,export): single collapsible nav, per-screen Excel/PDF context, ND13 register-only, MiniSSO OIDC \u0026 modal backdrop fixes",
+                        "filesChanged":  25,
+                        "insertions":  1987,
+                        "deletions":  447,
+                        "waveTag":  "wave-1-export-auth"
+                    },
+                    {
+                        "id":  "MiniVeloca-6d7f02e",
+                        "app":  "MiniVeloca",
+                        "branch":  "master",
+                        "sha":  "6d7f02ed2082a9dfc383ed90c3b8c5963a451fce",
+                        "shortSha":  "6d7f02e",
+                        "dateIso":  "2026-12-09T11:02:11+07:00",
+                        "author":  "kientran1705",
+                        "subject":  "fix(ux,auth,export): single sidebar menu, per-screen Excel/PDF, ND13 register-only, MiniSSO OIDC \u0026 backdrop fix",
+                        "filesChanged":  27,
+                        "insertions":  1476,
+                        "deletions":  295,
+                        "waveTag":  "wave-1-export-auth"
+                    },
+                    {
+                        "id":  "MiniGate-9463edf",
+                        "app":  "MiniGate",
+                        "branch":  "master",
+                        "sha":  "9463edf761e1a80a25cb4513ceb26c9b08da9a72",
+                        "shortSha":  "9463edf",
+                        "dateIso":  "2026-12-09T11:01:17+07:00",
+                        "author":  "kientran1705",
+                        "subject":  "feat(minigate): single clean menu, per-screen exports, MiniSSO OIDC, modal backdrop fix",
+                        "filesChanged":  30,
+                        "insertions":  1342,
+                        "deletions":  241,
+                        "waveTag":  "wave-1-export-auth"
+                    },
+                    {
+                        "id":  "MiniDMS-3876b3e",
+                        "app":  "MiniDMS",
+                        "branch":  "main",
+                        "sha":  "3876b3e01b45c26f1fde1680fc92d929b543fe4d",
+                        "shortSha":  "3876b3e",
+                        "dateIso":  "2026-12-09T11:00:55+07:00",
+                        "author":  "kientran1705",
+                        "subject":  "feat: unify single sidebar, per-screen Excel/PDF exports, MiniSSO OIDC, remove ND13 on login",
+                        "filesChanged":  33,
+                        "insertions":  1228,
+                        "deletions":  818,
+                        "waveTag":  "wave-1-export-auth"
+                    },
+                    {
+                        "id":  "MiniHR-d648c82",
+                        "app":  "MiniHR",
+                        "branch":  "master",
+                        "sha":  "d648c82c21c29a61823e0982b87414cd0995461e",
+                        "shortSha":  "d648c82",
+                        "dateIso":  "2026-12-09T11:00:06+07:00",
+                        "author":  "kientran1705",
+                        "subject":  "feat(minihr): single clean menu, per-screen exports, MiniSSO OIDC, modal backdrop fix",
+                        "filesChanged":  24,
+                        "insertions":  1394,
+                        "deletions":  185,
+                        "waveTag":  "wave-1-export-auth"
+                    },
+                    {
+                        "id":  "MiniWMS-9626a2c",
+                        "app":  "MiniWMS",
+                        "branch":  "master",
+                        "sha":  "9626a2ca212d2a6628a2614abf0a972e90c97c2e",
+                        "shortSha":  "9626a2c",
+                        "dateIso":  "2026-12-09T10:56:35+07:00",
+                        "author":  "kientran1705",
+                        "subject":  "fix(ui,auth,export): single left sidebar, per-screen Excel/PDF export, MiniSSO OIDC, remove ND13 from login",
+                        "filesChanged":  29,
+                        "insertions":  1188,
+                        "deletions":  522,
+                        "waveTag":  "wave-1-export-auth"
+                    },
+                    {
+                        "id":  "MiniRBAC-68a711e",
+                        "app":  "MiniRBAC",
+                        "branch":  "master",
+                        "sha":  "68a711ec905b8990273f094e8b230e452ce4003f",
+                        "shortSha":  "68a711e",
+                        "dateIso":  "2026-12-09T10:56:15+07:00",
+                        "author":  "kientran1705",
+                        "subject":  "feat: wire MiniSSO OIDC, per-screen export, clean nav \u0026 modal backdrop",
+                        "filesChanged":  27,
+                        "insertions":  1287,
+                        "deletions":  444,
+                        "waveTag":  "wave-1-export-auth"
+                    },
+                    {
+                        "id":  "MiniReconcile-f1cfd45",
+                        "app":  "MiniReconcile",
+                        "branch":  "master",
+                        "sha":  "f1cfd45e765a78191a6d98758c08fca2c11e07f5",
+                        "shortSha":  "f1cfd45",
+                        "dateIso":  "2026-12-09T10:55:31+07:00",
+                        "author":  "kientran1705",
+                        "subject":  "feat(ux,auth,export): single sidebar menu, per-screen exports, MiniSSO OIDC \u0026 platform v1.3.0",
+                        "filesChanged":  20,
+                        "insertions":  1006,
+                        "deletions":  283,
+                        "waveTag":  "wave-4-platform"
+                    },
+                    {
+                        "id":  "MiniShowroom-78abce3",
+                        "app":  "MiniShowroom",
+                        "branch":  "master",
+                        "sha":  "78abce3c46abbe9d426fd253555791768d3689e5",
+                        "shortSha":  "78abce3",
+                        "dateIso":  "2026-12-09T10:54:09+07:00",
+                        "author":  "kientran1705",
+                        "subject":  "Fix single clean menu, per-screen exports, FontResolver, modal backdrop and MiniSSO OIDC",
+                        "filesChanged":  35,
+                        "insertions":  1359,
+                        "deletions":  245,
+                        "waveTag":  "wave-1-export-auth"
+                    },
+                    {
+                        "id":  "MiniGeo-47f5075",
+                        "app":  "MiniGeo",
+                        "branch":  "master",
+                        "sha":  "47f5075ffd560edfe6faa32e6c4edf9c9d23d698",
+                        "shortSha":  "47f5075",
+                        "dateIso":  "2026-12-09T10:53:19+07:00",
+                        "author":  "kientran1705",
+                        "subject":  "feat(minigeo): single clean menu, context-aware exports, MiniSSO OIDC, modal backdrop fix",
+                        "filesChanged":  22,
+                        "insertions":  1085,
+                        "deletions":  187,
+                        "waveTag":  "wave-1-export-auth"
+                    },
+                    {
+                        "id":  "MiniPricing-8046aad",
+                        "app":  "MiniPricing",
+                        "branch":  "master",
+                        "sha":  "8046aad356f9c93acdd762584dfe1aafe84b05e0",
+                        "shortSha":  "8046aad",
+                        "dateIso":  "2026-12-09T10:51:48+07:00",
+                        "author":  "kientran1705",
+                        "subject":  "feat: wire MiniSSO OIDC, per-screen export, clean nav \u0026 modal backdrop",
+                        "filesChanged":  26,
+                        "insertions":  1562,
+                        "deletions":  636,
+                        "waveTag":  "wave-1-export-auth"
+                    },
+                    {
+                        "id":  "MiniVehicle-d2ed638",
+                        "app":  "MiniVehicle",
+                        "branch":  "master",
+                        "sha":  "d2ed638a63ea8d1bebd7736262864cb5af95c311",
+                        "shortSha":  "d2ed638",
+                        "dateIso":  "2026-12-09T10:51:44+07:00",
+                        "author":  "kientran1705",
+                        "subject":  "fix(vehicle): single sidebar menu, per-screen Excel/PDF export, MiniSSO OIDC, remove ND13 from login \u0026 fix modal backdrop",
+                        "filesChanged":  25,
+                        "insertions":  1198,
+                        "deletions":  912,
+                        "waveTag":  "wave-1-export-auth"
+                    },
+                    {
+                        "id":  "MiniAccounting-0d37db8",
+                        "app":  "MiniAccounting",
+                        "branch":  "master",
+                        "sha":  "0d37db8f1a249f509d4b6b9c5666792686ffb7b7",
+                        "shortSha":  "0d37db8",
+                        "dateIso":  "2026-12-09T10:47:06+07:00",
+                        "author":  "kientran1705",
+                        "subject":  "feat(ux,auth,export): single sidebar menu, per-screen exports, MiniSSO OIDC \u0026 platform v1.3.0",
+                        "filesChanged":  26,
+                        "insertions":  1331,
+                        "deletions":  243,
+                        "waveTag":  "wave-4-platform"
+                    },
+                    {
+                        "id":  "MiniSign-ea19a1b",
+                        "app":  "MiniSign",
+                        "branch":  "master",
+                        "sha":  "ea19a1b2d1d16f169329fa4d9103fd1ab974c6e9",
+                        "shortSha":  "ea19a1b",
+                        "dateIso":  "2026-12-09T10:45:37+07:00",
+                        "author":  "kientran1705",
+                        "subject":  "Fix single clean menu, per-screen exports, FontResolver, modal backdrop and MiniSSO OIDC",
+                        "filesChanged":  22,
+                        "insertions":  1086,
+                        "deletions":  208,
+                        "waveTag":  "wave-1-export-auth"
+                    },
+                    {
+                        "id":  "MiniSales-deed1a5",
+                        "app":  "MiniSales",
+                        "branch":  "master",
+                        "sha":  "deed1a5fa57ca37a9c0ffd446358e3b0dae02e51",
+                        "shortSha":  "deed1a5",
+                        "dateIso":  "2026-12-09T10:45:31+07:00",
+                        "author":  "kientran1705",
+                        "subject":  "fix(sales): single sidebar menu, per-screen Excel/PDF export, MiniSSO OIDC, remove ND13 from login \u0026 fix modal backdrop",
+                        "filesChanged":  39,
+                        "insertions":  1691,
+                        "deletions":  947,
+                        "waveTag":  "wave-1-export-auth"
+                    },
+                    {
+                        "id":  "MiniForm-ec5a4a7",
+                        "app":  "MiniForm",
+                        "branch":  "master",
+                        "sha":  "ec5a4a713a9390ce235660c044ba1f1dfc43f491",
+                        "shortSha":  "ec5a4a7",
+                        "dateIso":  "2026-12-09T10:44:49+07:00",
+                        "author":  "kientran1705",
+                        "subject":  "feat: wire MiniSSO OIDC, per-screen export, clean nav \u0026 modal backdrop",
+                        "filesChanged":  26,
+                        "insertions":  1413,
+                        "deletions":  828,
+                        "waveTag":  "wave-1-export-auth"
+                    },
+                    {
+                        "id":  "MiniParts-8780f8b",
+                        "app":  "MiniParts",
+                        "branch":  "master",
+                        "sha":  "8780f8b086188a4495d724d4a115848781548377",
+                        "shortSha":  "8780f8b",
+                        "dateIso":  "2026-12-09T10:35:42+07:00",
+                        "author":  "kientran1705",
+                        "subject":  "fix(parts): single sidebar menu, per-screen Excel/PDF export, centralized MiniSSO OIDC SSO, remove ND13 from login \u0026 fix modal backdrop",
+                        "filesChanged":  16,
+                        "insertions":  867,
+                        "deletions":  557,
+                        "waveTag":  "wave-1-export-auth"
+                    },
+                    {
+                        "id":  "MiniSSO-2c20e2c",
+                        "app":  "MiniSSO",
+                        "branch":  "master",
+                        "sha":  "2c20e2c9416b9c6a19582ac4dc9ff43e7008e14a",
+                        "shortSha":  "2c20e2c",
+                        "dateIso":  "2026-12-09T10:33:07+07:00",
+                        "author":  "kientran1705",
+                        "subject":  "fix(sso): batch portal health checks (0x429), add vinacore-fleet-sso OIDC, screen-scoped exports, fix SsoAdminCopilot \u0026 Veloca/HCC descriptions",
+                        "filesChanged":  18,
+                        "insertions":  1178,
+                        "deletions":  308,
+                        "waveTag":  "wave-4-platform"
+                    },
+                    {
+                        "id":  "cloudflare-edge-kit-e676d1f",
+                        "app":  "cloudflare-edge-kit",
+                        "branch":  "main",
+                        "sha":  "e676d1ff1ded3226f18f1263f869cb6bbd3536d8",
+                        "shortSha":  "e676d1f",
+                        "dateIso":  "2026-12-09T09:33:14+07:00",
+                        "author":  "kientran1705",
+                        "subject":  "feat(edge): fast-first gemini-3-flash-preview cascade (5.5s cap) + Cloudflare Workers AI resilient fallback",
+                        "filesChanged":  2,
+                        "insertions":  42,
+                        "deletions":  3,
+                        "waveTag":  "wave-0-foundation"
+                    },
+                    {
+                        "id":  "MiniDevHub-c3adbf4",
+                        "app":  "MiniDevHub",
+                        "branch":  "master",
+                        "sha":  "c3adbf4f31f7891cf02ae8a10f86e9f5d947b26e",
+                        "shortSha":  "c3adbf4",
+                        "dateIso":  "2026-12-09T00:26:52+07:00",
+                        "author":  "kientran1705",
+                        "subject":  "feat(ux,ai): add VinaWorkflowMap release governance pipeline, refresh 39-repo v1.2.0 snapshot \u0026 Gemini 3.5 Flash AI",
+                        "filesChanged":  14,
+                        "insertions":  1983,
+                        "deletions":  666,
+                        "waveTag":  "wave-0-foundation"
+                    },
                     {
                         "id":  "MiniHTC-4e45520",
                         "app":  "MiniHTC",
@@ -584,20 +1186,6 @@
                         "waveTag":  "wave-0-foundation"
                     },
                     {
-                        "id":  "MiniInsurance-da14e70",
-                        "app":  "MiniInsurance",
-                        "branch":  "master",
-                        "sha":  "da14e70e9eb08e361ac49a7ce5f1c92b00e3808d",
-                        "shortSha":  "da14e70",
-                        "dateIso":  "2026-12-09T00:15:48+07:00",
-                        "author":  "kientran1705",
-                        "subject":  "feat(ux,ai): add visual VinaWorkflowMap pipeline, 4-tier sidebar \u0026 Gemini 3.5 Flash AI v1.2.0",
-                        "filesChanged":  16,
-                        "insertions":  893,
-                        "deletions":  164,
-                        "waveTag":  "wave-0-foundation"
-                    },
-                    {
                         "id":  "MiniNotify-d5eed67",
                         "app":  "MiniNotify",
                         "branch":  "master",
@@ -609,6 +1197,20 @@
                         "filesChanged":  19,
                         "insertions":  1265,
                         "deletions":  180,
+                        "waveTag":  "wave-0-foundation"
+                    },
+                    {
+                        "id":  "MiniInsurance-da14e70",
+                        "app":  "MiniInsurance",
+                        "branch":  "master",
+                        "sha":  "da14e70e9eb08e361ac49a7ce5f1c92b00e3808d",
+                        "shortSha":  "da14e70",
+                        "dateIso":  "2026-12-09T00:15:48+07:00",
+                        "author":  "kientran1705",
+                        "subject":  "feat(ux,ai): add visual VinaWorkflowMap pipeline, 4-tier sidebar \u0026 Gemini 3.5 Flash AI v1.2.0",
+                        "filesChanged":  16,
+                        "insertions":  893,
+                        "deletions":  164,
                         "waveTag":  "wave-0-foundation"
                     },
                     {
@@ -1704,48 +2306,6 @@
                         "waveTag":  "wave-1-export-auth"
                     },
                     {
-                        "id":  "MiniGate-9334080",
-                        "app":  "MiniGate",
-                        "branch":  "master",
-                        "sha":  "933408026c16b1c11cd0b9068264281254bf1279",
-                        "shortSha":  "9334080",
-                        "dateIso":  "2026-12-08T16:59:49+07:00",
-                        "author":  "kientran1705",
-                        "subject":  "feat(auth): idempotently seed 3 global admin accounts (precomputed hashes) and disable Vite sourcemaps",
-                        "filesChanged":  10,
-                        "insertions":  220,
-                        "deletions":  23,
-                        "waveTag":  "wave-1-export-auth"
-                    },
-                    {
-                        "id":  "MiniContract-09476fa",
-                        "app":  "MiniContract",
-                        "branch":  "master",
-                        "sha":  "09476fadeecb97ceac2584078eef860bc9e2133a",
-                        "shortSha":  "09476fa",
-                        "dateIso":  "2026-12-08T16:59:49+07:00",
-                        "author":  "kientran1705",
-                        "subject":  "feat(auth): idempotently seed 3 global admin accounts (precomputed hashes) and disable Vite sourcemaps",
-                        "filesChanged":  2,
-                        "insertions":  54,
-                        "deletions":  1,
-                        "waveTag":  "wave-1-export-auth"
-                    },
-                    {
-                        "id":  "QinvoiceLite-7640c9c",
-                        "app":  "QinvoiceLite",
-                        "branch":  "master",
-                        "sha":  "7640c9cf6a61ef031fec8a6d97f1220fd06d18d6",
-                        "shortSha":  "7640c9c",
-                        "dateIso":  "2026-12-08T16:59:49+07:00",
-                        "author":  "kientran1705",
-                        "subject":  "feat(auth): idempotently seed 3 global admin accounts (precomputed hashes) and disable Vite sourcemaps",
-                        "filesChanged":  5,
-                        "insertions":  143,
-                        "deletions":  4,
-                        "waveTag":  "wave-1-export-auth"
-                    },
-                    {
                         "id":  "MiniStamp-8724d93",
                         "app":  "MiniStamp",
                         "branch":  "master",
@@ -1770,6 +2330,48 @@
                         "subject":  "feat(auth): idempotently seed 3 global admin accounts (precomputed hashes) and disable Vite sourcemaps",
                         "filesChanged":  2,
                         "insertions":  64,
+                        "deletions":  1,
+                        "waveTag":  "wave-1-export-auth"
+                    },
+                    {
+                        "id":  "QinvoiceLite-7640c9c",
+                        "app":  "QinvoiceLite",
+                        "branch":  "master",
+                        "sha":  "7640c9cf6a61ef031fec8a6d97f1220fd06d18d6",
+                        "shortSha":  "7640c9c",
+                        "dateIso":  "2026-12-08T16:59:49+07:00",
+                        "author":  "kientran1705",
+                        "subject":  "feat(auth): idempotently seed 3 global admin accounts (precomputed hashes) and disable Vite sourcemaps",
+                        "filesChanged":  5,
+                        "insertions":  143,
+                        "deletions":  4,
+                        "waveTag":  "wave-1-export-auth"
+                    },
+                    {
+                        "id":  "MiniGate-9334080",
+                        "app":  "MiniGate",
+                        "branch":  "master",
+                        "sha":  "933408026c16b1c11cd0b9068264281254bf1279",
+                        "shortSha":  "9334080",
+                        "dateIso":  "2026-12-08T16:59:49+07:00",
+                        "author":  "kientran1705",
+                        "subject":  "feat(auth): idempotently seed 3 global admin accounts (precomputed hashes) and disable Vite sourcemaps",
+                        "filesChanged":  10,
+                        "insertions":  220,
+                        "deletions":  23,
+                        "waveTag":  "wave-1-export-auth"
+                    },
+                    {
+                        "id":  "MiniContract-09476fa",
+                        "app":  "MiniContract",
+                        "branch":  "master",
+                        "sha":  "09476fadeecb97ceac2584078eef860bc9e2133a",
+                        "shortSha":  "09476fa",
+                        "dateIso":  "2026-12-08T16:59:49+07:00",
+                        "author":  "kientran1705",
+                        "subject":  "feat(auth): idempotently seed 3 global admin accounts (precomputed hashes) and disable Vite sourcemaps",
+                        "filesChanged":  2,
+                        "insertions":  54,
                         "deletions":  1,
                         "waveTag":  "wave-1-export-auth"
                     },
@@ -3566,20 +4168,6 @@
                         "waveTag":  "wave-3-enterprise"
                     },
                     {
-                        "id":  "MiniRBAC-6a39c85",
-                        "app":  "MiniRBAC",
-                        "branch":  "master",
-                        "sha":  "6a39c8589cc9ae9e0cae8762f43f24903229f397",
-                        "shortSha":  "6a39c85",
-                        "dateIso":  "2026-12-08T12:49:05+07:00",
-                        "author":  "kientran1705",
-                        "subject":  "feat(minirbac): rewrite to 100% pure React 18 SPA, secure /api/orgs/register, add JIT/SoD/ABAC/recertification \u0026 PdfSharpCore",
-                        "filesChanged":  37,
-                        "insertions":  8642,
-                        "deletions":  1870,
-                        "waveTag":  "wave-3-enterprise"
-                    },
-                    {
                         "id":  "MiniForm-a9f474b",
                         "app":  "MiniForm",
                         "branch":  "master",
@@ -3592,6 +4180,20 @@
                         "insertions":  9209,
                         "deletions":  1803,
                         "waveTag":  "wave-2-react-spa"
+                    },
+                    {
+                        "id":  "MiniRBAC-6a39c85",
+                        "app":  "MiniRBAC",
+                        "branch":  "master",
+                        "sha":  "6a39c8589cc9ae9e0cae8762f43f24903229f397",
+                        "shortSha":  "6a39c85",
+                        "dateIso":  "2026-12-08T12:49:05+07:00",
+                        "author":  "kientran1705",
+                        "subject":  "feat(minirbac): rewrite to 100% pure React 18 SPA, secure /api/orgs/register, add JIT/SoD/ABAC/recertification \u0026 PdfSharpCore",
+                        "filesChanged":  37,
+                        "insertions":  8642,
+                        "deletions":  1870,
+                        "waveTag":  "wave-3-enterprise"
                     },
                     {
                         "id":  "DropshipOpsVN-0e0c41b",
@@ -8172,20 +8774,6 @@
                         "waveTag":  "wave-0-foundation"
                     },
                     {
-                        "id":  "MiniHTC-0493ac2",
-                        "app":  "MiniHTC",
-                        "branch":  "master",
-                        "sha":  "0493ac2d16bea67b0fa0e0c50e32ae8af80ff735",
-                        "shortSha":  "0493ac2",
-                        "dateIso":  "2026-12-06T02:06:30+07:00",
-                        "author":  "kientran1705",
-                        "subject":  "feat(mod-service): Wave 6 FINAL — audit fixes W3-W5 + 18 Service screens (0 touch Program.cs)",
-                        "filesChanged":  36,
-                        "insertions":  7938,
-                        "deletions":  136,
-                        "waveTag":  "wave-0-foundation"
-                    },
-                    {
                         "id":  "MiniDMS-fb9f10e",
                         "app":  "MiniDMS",
                         "branch":  "main",
@@ -8785,20 +9373,6 @@
                         "filesChanged":  28,
                         "insertions":  6144,
                         "deletions":  0,
-                        "waveTag":  "wave-0-foundation"
-                    },
-                    {
-                        "id":  "MiniDMS-8c758d8",
-                        "app":  "MiniDMS",
-                        "branch":  "main",
-                        "sha":  "8c758d8db4d99a991ebac29b7440da34d3c971bf",
-                        "shortSha":  "8c758d8",
-                        "dateIso":  "2026-12-05T21:57:43+07:00",
-                        "author":  "kientran1705",
-                        "subject":  "feat(1to1): port Wave 11 (8 controllers, 15 tables) + fix audit queue W9/W10",
-                        "filesChanged":  95,
-                        "insertions":  10253,
-                        "deletions":  7470,
                         "waveTag":  "wave-0-foundation"
                     },
                     {
@@ -10272,20 +10846,6 @@
                         "waveTag":  "wave-0-foundation"
                     },
                     {
-                        "id":  "MiniStamp-7275f54",
-                        "app":  "MiniStamp",
-                        "branch":  "master",
-                        "sha":  "7275f544ea173864d81f16db019cc67fb47d8440",
-                        "shortSha":  "7275f54",
-                        "dateIso":  "2026-12-05T00:21:46+07:00",
-                        "author":  "kientran1705",
-                        "subject":  "feat(1to1): port 10 man Turbo-B Wave 1 (Mst_Customer/AdditionalInformation, Mst_TplViewEvent, Mst_UserMapInventory, Mst_ColumnConfigGroup, Mst_InvInType, Mst_InvOutType, Mst_TemplateNWType, Reports Balance/ProductionAndBroken DAY+MONTH)",
-                        "filesChanged":  20,
-                        "insertions":  4485,
-                        "deletions":  1,
-                        "waveTag":  "wave-0-foundation"
-                    },
-                    {
                         "id":  "MiniTrace-cc97025",
                         "app":  "MiniTrace",
                         "branch":  "master",
@@ -10790,34 +11350,6 @@
                         "waveTag":  "wave-0-foundation"
                     },
                     {
-                        "id":  "QinvoiceLite-289d0f9",
-                        "app":  "QinvoiceLite",
-                        "branch":  "master",
-                        "sha":  "289d0f935dc327c8e06a41163c37b9f192d7a86f",
-                        "shortSha":  "289d0f9",
-                        "dateIso":  "2026-12-04T23:13:54+07:00",
-                        "author":  "kientran1705",
-                        "subject":  "feat(1to1): port MstNNTController (18 WA, 59 cot) + InvInventoryVerifiedIDController (39 WA, 75+35 cot)",
-                        "filesChanged":  20,
-                        "insertions":  5080,
-                        "deletions":  5,
-                        "waveTag":  "wave-0-foundation"
-                    },
-                    {
-                        "id":  "MiniService-aa41388",
-                        "app":  "MiniService",
-                        "branch":  "master",
-                        "sha":  "aa413888f9876679cf9737d24f1b55254edc8560",
-                        "shortSha":  "aa41388",
-                        "dateIso":  "2026-12-04T23:13:53+07:00",
-                        "author":  "kientran1705",
-                        "subject":  "feat(1to1): port SerROController + SerCustomerController (225 cot, 97 actions)",
-                        "filesChanged":  16,
-                        "insertions":  4533,
-                        "deletions":  83,
-                        "waveTag":  "wave-0-foundation"
-                    },
-                    {
                         "id":  "MiniLoyalty-76b7b49",
                         "app":  "MiniLoyalty",
                         "branch":  "master",
@@ -10916,8 +11448,8 @@
                         "waveTag":  "wave-0-foundation"
                     },
                     {
-                        "id":  "labs-audit-6dc6a7a",
-                        "app":  "labs-audit",
+                        "id":  "_audit-6dc6a7a",
+                        "app":  "_audit",
                         "branch":  "master",
                         "sha":  "6dc6a7a0d98899243d379fcff52f6ca73cf87df6",
                         "shortSha":  "6dc6a7a",
@@ -10930,8 +11462,8 @@
                         "waveTag":  "wave-2-react-spa"
                     },
                     {
-                        "id":  "_audit-6dc6a7a",
-                        "app":  "_audit",
+                        "id":  "labs-audit-6dc6a7a",
+                        "app":  "labs-audit",
                         "branch":  "master",
                         "sha":  "6dc6a7a0d98899243d379fcff52f6ca73cf87df6",
                         "shortSha":  "6dc6a7a",
@@ -10972,8 +11504,8 @@
                         "waveTag":  "wave-2-react-spa"
                     },
                     {
-                        "id":  "labs-audit-851fc37",
-                        "app":  "labs-audit",
+                        "id":  "_audit-851fc37",
+                        "app":  "_audit",
                         "branch":  "master",
                         "sha":  "851fc37c6c51788693513961f6bbe02362ee0995",
                         "shortSha":  "851fc37",
@@ -10986,8 +11518,8 @@
                         "waveTag":  "wave-0-foundation"
                     },
                     {
-                        "id":  "_audit-851fc37",
-                        "app":  "_audit",
+                        "id":  "labs-audit-851fc37",
+                        "app":  "labs-audit",
                         "branch":  "master",
                         "sha":  "851fc37c6c51788693513961f6bbe02362ee0995",
                         "shortSha":  "851fc37",
@@ -11056,20 +11588,6 @@
                         "waveTag":  "wave-2-react-spa"
                     },
                     {
-                        "id":  "labs-audit-a358e6b",
-                        "app":  "labs-audit",
-                        "branch":  "master",
-                        "sha":  "a358e6b3c6b59636f4a3f8e107afc21ae75b5939",
-                        "shortSha":  "a358e6b",
-                        "dateIso":  "2026-10-12T06:02:16+07:00",
-                        "author":  "kientran1705",
-                        "subject":  "Round 156: 1:1 error codes \u0026 guards ServiceModels, SerMstLocations, SerPartTypes; verify 100% PASS",
-                        "filesChanged":  2,
-                        "insertions":  302,
-                        "deletions":  0,
-                        "waveTag":  "wave-2-react-spa"
-                    },
-                    {
                         "id":  "_audit-a358e6b",
                         "app":  "_audit",
                         "branch":  "master",
@@ -11084,8 +11602,22 @@
                         "waveTag":  "wave-2-react-spa"
                     },
                     {
-                        "id":  "labs-audit-56367d1",
+                        "id":  "labs-audit-a358e6b",
                         "app":  "labs-audit",
+                        "branch":  "master",
+                        "sha":  "a358e6b3c6b59636f4a3f8e107afc21ae75b5939",
+                        "shortSha":  "a358e6b",
+                        "dateIso":  "2026-10-12T06:02:16+07:00",
+                        "author":  "kientran1705",
+                        "subject":  "Round 156: 1:1 error codes \u0026 guards ServiceModels, SerMstLocations, SerPartTypes; verify 100% PASS",
+                        "filesChanged":  2,
+                        "insertions":  302,
+                        "deletions":  0,
+                        "waveTag":  "wave-2-react-spa"
+                    },
+                    {
+                        "id":  "_audit-56367d1",
+                        "app":  "_audit",
                         "branch":  "master",
                         "sha":  "56367d19513d3a0bd35fe2c85969acab5509fbb2",
                         "shortSha":  "56367d1",
@@ -11098,8 +11630,8 @@
                         "waveTag":  "wave-0-foundation"
                     },
                     {
-                        "id":  "_audit-56367d1",
-                        "app":  "_audit",
+                        "id":  "labs-audit-56367d1",
+                        "app":  "labs-audit",
                         "branch":  "master",
                         "sha":  "56367d19513d3a0bd35fe2c85969acab5509fbb2",
                         "shortSha":  "56367d1",
@@ -11280,8 +11812,8 @@
                         "waveTag":  "wave-2-react-spa"
                     },
                     {
-                        "id":  "labs-audit-ff82d6f",
-                        "app":  "labs-audit",
+                        "id":  "_audit-ff82d6f",
+                        "app":  "_audit",
                         "branch":  "master",
                         "sha":  "ff82d6f6ba2e32faec4a8ee172da6b89d8f3fedb",
                         "shortSha":  "ff82d6f",
@@ -11294,8 +11826,8 @@
                         "waveTag":  "wave-0-foundation"
                     },
                     {
-                        "id":  "_audit-ff82d6f",
-                        "app":  "_audit",
+                        "id":  "labs-audit-ff82d6f",
+                        "app":  "labs-audit",
                         "branch":  "master",
                         "sha":  "ff82d6f6ba2e32faec4a8ee172da6b89d8f3fedb",
                         "shortSha":  "ff82d6f",
@@ -11420,20 +11952,6 @@
                         "waveTag":  "wave-2-react-spa"
                     },
                     {
-                        "id":  "labs-audit-2bf62cd",
-                        "app":  "labs-audit",
-                        "branch":  "master",
-                        "sha":  "2bf62cda43f835908c7a9002a63b6b6c934b137c",
-                        "shortSha":  "2bf62cd",
-                        "dateIso":  "2026-10-11T23:49:41+07:00",
-                        "author":  "kientran1705",
-                        "subject":  "docs: round 143 progress log 1:1 error codes \u0026 guards MstMinInventories, MstMaintainTypes, CustomerTypes",
-                        "filesChanged":  2,
-                        "insertions":  427,
-                        "deletions":  1,
-                        "waveTag":  "wave-2-react-spa"
-                    },
-                    {
                         "id":  "_audit-2bf62cd",
                         "app":  "_audit",
                         "branch":  "master",
@@ -11448,8 +11966,22 @@
                         "waveTag":  "wave-2-react-spa"
                     },
                     {
-                        "id":  "_audit-3ec00a8",
-                        "app":  "_audit",
+                        "id":  "labs-audit-2bf62cd",
+                        "app":  "labs-audit",
+                        "branch":  "master",
+                        "sha":  "2bf62cda43f835908c7a9002a63b6b6c934b137c",
+                        "shortSha":  "2bf62cd",
+                        "dateIso":  "2026-10-11T23:49:41+07:00",
+                        "author":  "kientran1705",
+                        "subject":  "docs: round 143 progress log 1:1 error codes \u0026 guards MstMinInventories, MstMaintainTypes, CustomerTypes",
+                        "filesChanged":  2,
+                        "insertions":  427,
+                        "deletions":  1,
+                        "waveTag":  "wave-2-react-spa"
+                    },
+                    {
+                        "id":  "labs-audit-3ec00a8",
+                        "app":  "labs-audit",
                         "branch":  "master",
                         "sha":  "3ec00a8eb375feeab24c203f588923d5efa02f04",
                         "shortSha":  "3ec00a8",
@@ -11462,8 +11994,8 @@
                         "waveTag":  "wave-2-react-spa"
                     },
                     {
-                        "id":  "labs-audit-3ec00a8",
-                        "app":  "labs-audit",
+                        "id":  "_audit-3ec00a8",
+                        "app":  "_audit",
                         "branch":  "master",
                         "sha":  "3ec00a8eb375feeab24c203f588923d5efa02f04",
                         "shortSha":  "3ec00a8",
@@ -11532,8 +12064,8 @@
                         "waveTag":  "wave-0-foundation"
                     },
                     {
-                        "id":  "_audit-0894f01",
-                        "app":  "_audit",
+                        "id":  "labs-audit-0894f01",
+                        "app":  "labs-audit",
                         "branch":  "master",
                         "sha":  "0894f0101adaa322ea09357c6391f5c3085b8f3b",
                         "shortSha":  "0894f01",
@@ -11546,8 +12078,8 @@
                         "waveTag":  "wave-2-react-spa"
                     },
                     {
-                        "id":  "labs-audit-0894f01",
-                        "app":  "labs-audit",
+                        "id":  "_audit-0894f01",
+                        "app":  "_audit",
                         "branch":  "master",
                         "sha":  "0894f0101adaa322ea09357c6391f5c3085b8f3b",
                         "shortSha":  "0894f01",
@@ -11616,8 +12148,8 @@
                         "waveTag":  "wave-0-foundation"
                     },
                     {
-                        "id":  "labs-audit-95d913d",
-                        "app":  "labs-audit",
+                        "id":  "_audit-95d913d",
+                        "app":  "_audit",
                         "branch":  "master",
                         "sha":  "95d913d3d1593d230f41553ea2e253f76efb58dd",
                         "shortSha":  "95d913d",
@@ -11630,8 +12162,8 @@
                         "waveTag":  "wave-0-foundation"
                     },
                     {
-                        "id":  "_audit-95d913d",
-                        "app":  "_audit",
+                        "id":  "labs-audit-95d913d",
+                        "app":  "labs-audit",
                         "branch":  "master",
                         "sha":  "95d913d3d1593d230f41553ea2e253f76efb58dd",
                         "shortSha":  "95d913d",
@@ -12582,20 +13114,6 @@
                         "waveTag":  "wave-0-foundation"
                     },
                     {
-                        "id":  "MiniWMS-628fba5",
-                        "app":  "MiniWMS",
-                        "branch":  "master",
-                        "sha":  "628fba599a15fea16fdc46478f14278561c918ec",
-                        "shortSha":  "628fba5",
-                        "dateIso":  "2026-09-05T09:09:41+07:00",
-                        "author":  "kientran1705",
-                        "subject":  "fix: CreateDocAsync cho phep Quantity AM tren dong hang - phieu Xuat/Chuyen voi qty am BYPASS het kiem tra ton kho VA con lam TANG ton kho gia (exploit that: verify song 50-\u003e1050 don vi tu 1 phieu Xuat -1000). Chan Quantity phai \u003e0 ca service+controller",
-                        "filesChanged":  2,
-                        "insertions":  2,
-                        "deletions":  2,
-                        "waveTag":  "wave-0-foundation"
-                    },
-                    {
                         "id":  "MiniHR-40aedab",
                         "app":  "MiniHR",
                         "branch":  "master",
@@ -13212,20 +13730,6 @@
                         "waveTag":  "wave-1-export-auth"
                     },
                     {
-                        "id":  "MiniOrigin-314cc6f",
-                        "app":  "MiniOrigin",
-                        "branch":  "master",
-                        "sha":  "314cc6f379008c2be795f56123f82ef591d1cca4",
-                        "shortSha":  "314cc6f",
-                        "dateIso":  "2026-09-04T03:23:16+07:00",
-                        "author":  "kientran1705",
-                        "subject":  "feat: add import/glns + import/products + import/lots endpoints",
-                        "filesChanged":  1,
-                        "insertions":  70,
-                        "deletions":  0,
-                        "waveTag":  "wave-0-foundation"
-                    },
-                    {
                         "id":  "MiniNotify-29c6e66",
                         "app":  "MiniNotify",
                         "branch":  "master",
@@ -13252,6 +13756,20 @@
                         "insertions":  19,
                         "deletions":  0,
                         "waveTag":  "wave-1-export-auth"
+                    },
+                    {
+                        "id":  "MiniOrigin-314cc6f",
+                        "app":  "MiniOrigin",
+                        "branch":  "master",
+                        "sha":  "314cc6f379008c2be795f56123f82ef591d1cca4",
+                        "shortSha":  "314cc6f",
+                        "dateIso":  "2026-09-04T03:23:16+07:00",
+                        "author":  "kientran1705",
+                        "subject":  "feat: add import/glns + import/products + import/lots endpoints",
+                        "filesChanged":  1,
+                        "insertions":  70,
+                        "deletions":  0,
+                        "waveTag":  "wave-0-foundation"
                     },
                     {
                         "id":  "MiniTrace-abcda18",
@@ -13772,20 +14290,6 @@
                         "waveTag":  "wave-0-foundation"
                     },
                     {
-                        "id":  "MiniGate-adf8001",
-                        "app":  "MiniGate",
-                        "branch":  "master",
-                        "sha":  "adf80018ac2c2136b6f0fddb8cc8ea8a46b63367",
-                        "shortSha":  "adf8001",
-                        "dateIso":  "2026-08-31T09:11:51+07:00",
-                        "author":  "Tranletrungkien1705",
-                        "subject":  "gateway: seed routes idempotent (upsert by prefix) + them pay/vehicle/loyalty/cskh + fix tvan-\u003etk",
-                        "filesChanged":  1,
-                        "insertions":  40,
-                        "deletions":  22,
-                        "waveTag":  "wave-1-export-auth"
-                    },
-                    {
                         "id":  "MiniVehicle-dbaf47b",
                         "app":  "MiniVehicle",
                         "branch":  "master",
@@ -14010,20 +14514,6 @@
                         "waveTag":  "wave-0-foundation"
                     },
                     {
-                        "id":  "MiniLoyalty-90f11cf",
-                        "app":  "MiniLoyalty",
-                        "branch":  "master",
-                        "sha":  "90f11cf1e20e0f53536ec5096085b50dded21dd9",
-                        "shortSha":  "90f11cf",
-                        "dateIso":  "2026-08-29T22:14:03+07:00",
-                        "author":  "kientran1705",
-                        "subject":  "Add /api/ext/auto-earn: enroll member by phone + earn points (fleet integration)",
-                        "filesChanged":  1,
-                        "insertions":  18,
-                        "deletions":  0,
-                        "waveTag":  "wave-0-foundation"
-                    },
-                    {
                         "id":  "MiniInsurance-d4138e6",
                         "app":  "MiniInsurance",
                         "branch":  "master",
@@ -14240,20 +14730,6 @@
                         "sha":  "469cdcc74cb8bcf6bd69c3b44427ae99c60a74d5",
                         "shortSha":  "469cdcc",
                         "dateIso":  "2026-08-29T21:27:29+07:00",
-                        "author":  "kientran1705",
-                        "subject":  "Cut log volume: drop /healthz + Microsoft framework request logs (Bonsai 35k-doc overage)",
-                        "filesChanged":  1,
-                        "insertions":  3,
-                        "deletions":  2,
-                        "waveTag":  "wave-1-export-auth"
-                    },
-                    {
-                        "id":  "MiniCSKH-e298179",
-                        "app":  "MiniCSKH",
-                        "branch":  "master",
-                        "sha":  "e2981797d0af8f120295fd076342bcb5890fa981",
-                        "shortSha":  "e298179",
-                        "dateIso":  "2026-08-29T21:27:26+07:00",
                         "author":  "kientran1705",
                         "subject":  "Cut log volume: drop /healthz + Microsoft framework request logs (Bonsai 35k-doc overage)",
                         "filesChanged":  1,
@@ -14539,20 +15015,6 @@
                         "filesChanged":  18,
                         "insertions":  2473,
                         "deletions":  3,
-                        "waveTag":  "wave-2-react-spa"
-                    },
-                    {
-                        "id":  "MiniContract-219db19",
-                        "app":  "MiniContract",
-                        "branch":  "master",
-                        "sha":  "219db193fa2611ecc14ed03f08322ae3ac21514f",
-                        "shortSha":  "219db19",
-                        "dateIso":  "2026-08-28T20:00:05+07:00",
-                        "author":  "toannh",
-                        "subject":  "Production template: React SPA + api/v1 (vòng đời HĐ + ký CKS/OTP) + 9 tests",
-                        "filesChanged":  17,
-                        "insertions":  2471,
-                        "deletions":  2,
                         "waveTag":  "wave-2-react-spa"
                     },
                     {
@@ -14862,20 +15324,6 @@
                         "insertions":  791,
                         "deletions":  0,
                         "waveTag":  "wave-0-foundation"
-                    },
-                    {
-                        "id":  "MiniTVAN-8f6d81e",
-                        "app":  "MiniTVAN",
-                        "branch":  "master",
-                        "sha":  "8f6d81e95d6ba28c3afa6b11f5dcba218b7f9efb",
-                        "shortSha":  "8f6d81e",
-                        "dateIso":  "2026-08-28T09:27:21+07:00",
-                        "author":  "toannh",
-                        "subject":  "MiniTVAN — T-VAN e-invoice transmission hub to tax authority (NNT register, transmit 202/204 state machine, message log, public lookup, multi-tenant)",
-                        "filesChanged":  23,
-                        "insertions":  958,
-                        "deletions":  0,
-                        "waveTag":  "wave-1-export-auth"
                     },
                     {
                         "id":  "MiniOrigin-2a059e8",

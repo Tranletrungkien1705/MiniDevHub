@@ -1,5 +1,5 @@
 {
-    "generatedAtUtc":  "2026-12-08T17:25:57.1396000+00:00",
+    "generatedAtUtc":  "2026-12-09T04:25:26.8755481+00:00",
     "totalDocs":  45,
     "coreDocCount":  9,
     "blueprintCount":  36,
@@ -1098,60 +1098,20 @@
                       "category":  "Quy trình Chuẩn",
                       "docType":  "core",
                       "appName":  "Global Rules",
-                      "summary":  "Mọi phiên chat làm việc trên hệ sinh thái 36 ứng dụng (DropshipOpsVN, PersonalOpsHub, MacroFlowAtlas, QinvoiceLite, MiniHTC và toàn bộ 31 app Mini* tại D:\\VinaCore\\_labs\\) BẮT BUỘC tuân thủ tuyệt đối các nguyên tắc dư...",
+                      "summary":  "Áp dụng Progressive Disclosure — chỉ đọc đúng file quy tắc của dự án đang làm việc trong lượt hiện tại:",
                       "fileName":  "docs/gemini-standard-workflow.md",
                       "headings":  [
                                        {
                                            "level":  1,
-                                           "text":  "QUY TRÌNH CHUẨN BẮT BUỘC — HỆ SINH THÁI WEB MINI (ALL CHATS MUST FOLLOW)",
-                                           "anchor":  "quy-trình-chuẩn-bắt-buộc-hệ-sinh-thái-web-mini-all-chats-must-follow"
-                                       },
-                                       {
-                                           "level":  2,
-                                           "text":  "1. BẮT BUỘC 100% REACT SPA — CẤM HTML TĨNH, CẤM RAZOR UI, CẤM IFRAME HTML",
-                                           "anchor":  "1-bắt-buộc-100-react-spa-cấm-html-tĩnh-cấm-razor-ui-cấm-iframe-html"
-                                       },
-                                       {
-                                           "level":  2,
-                                           "text":  "2. ĐẦY ĐỦ MÀN HÌNH MASTER TRỰC QUAN — KHÔNG GIẤU, KHÔNG RÚT GỌN",
-                                           "anchor":  "2-đầy-đủ-màn-hình-master-trực-quan-không-giấu-không-rút-gọn"
-                                       },
-                                       {
-                                           "level":  2,
-                                           "text":  "3. XUẤT EXCEL (`.xlsx`), PDF TIẾNG VIỆT (`.pdf`) \u0026 XML TT78 / HILO HIỆN NGAY TRANG CHỦ",
-                                           "anchor":  "3-xuất-excel-xlsx-pdf-tiếng-việt-pdf-xml-tt78-hilo-hiện-ngay-trang-chủ"
-                                       },
-                                       {
-                                           "level":  2,
-                                           "text":  "4. CHẤT LƯỢNG DỮ LIỆU, GÓC NHÌN ĐA CHIỀU \u0026 UI/UX HOÀN HẢO (`1440×900`)",
-                                           "anchor":  "4-chất-lượng-dữ-liệu-góc-nhìn-đa-chiều-uiux-hoàn-hảo-1440900"
-                                       },
-                                       {
-                                           "level":  2,
-                                           "text":  "5. QUY TRÌNH QUÉT 10 LUỒNG SONG SONG (MULTI-STREAM AUDIT)",
-                                           "anchor":  "5-quy-trình-quét-10-luồng-song-song-multi-stream-audit"
-                                       },
-                                       {
-                                           "level":  2,
-                                           "text":  "6. CỔNG KIỂM ĐỊNH BẮT BUỘC TRƯỚC KHI BÁO \"DONE\"",
-                                           "anchor":  "6-cổng-kiểm-định-bắt-buộc-trước-khi-báo-done"
-                                       },
-                                       {
-                                           "level":  2,
-                                           "text":  "7. THƯ VIỆN CHUẨN DÙNG CHUNG (`VinaCore.Core` .NET 10 + `@vinacore/ui-kit` React 19), CHATBOT AI THEO VAI TRÒ \u0026 ĐỒNG THUẬN NĐ 13/2023",
-                                           "anchor":  "7-thư-viện-chuẩn-dùng-chung-vinacorecore-net-10-vinacoreui-kit-react-19-chatbot-ai-theo-vai-trò-đồng-thuận-nđ-132023"
-                                       },
-                                       {
-                                           "level":  2,
-                                           "text":  "8. NGUYÊN TẮC BẢO MẬT \u0026 TRUNG THỰC",
-                                           "anchor":  "8-nguyên-tắc-bảo-mật-trung-thực"
+                                           "text":  "WORKSPACE ROUTER (`C:\\Users\\PC`)",
+                                           "anchor":  "workspace-router-cuserspc"
                                        }
                                    ],
-                      "headingCount":  9,
-                      "wordCount":  1893,
-                      "lineCount":  101,
-                      "sizeBytes":  12803,
-                      "updatedAtUtc":  "2026-12-08T08:02:36.4059107Z",
+                      "headingCount":  1,
+                      "wordCount":  206,
+                      "lineCount":  21,
+                      "sizeBytes":  1597,
+                      "updatedAtUtc":  "2026-12-09T04:21:26.0505866Z",
                       "tags":  [
                                    "standards",
                                    "react-spa",
