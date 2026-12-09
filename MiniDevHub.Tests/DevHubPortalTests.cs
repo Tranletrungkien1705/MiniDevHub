@@ -490,6 +490,93 @@ public sealed class DevHubPortalTests : IClassFixture<DevHubWebFactory>
         Assert.True(historyResp.GetArrayLength() >= 2);
     }
 
+    [Fact]
+    public async Task Exports_PerScreenAndTabEndpoints_ReturnValidExcelAndPdf()
+    {
+        using var client = _factory.CreateClient();
+
+        // Single-doc Excel (.xlsx)
+        var docXlsx = await client.GetAsync("/api/v1/export/docs/blueprint-minisales.xlsx");
+        Assert.Equal(HttpStatusCode.OK, docXlsx.StatusCode);
+        var docBytes = await docXlsx.Content.ReadAsByteArrayAsync();
+        Assert.Equal((byte)'P', docBytes[0]);
+        Assert.Equal((byte)'K', docBytes[1]);
+        using (var ms = new MemoryStream(docBytes))
+        using (var wb = new XLWorkbook(ms))
+        {
+            Assert.True(wb.Worksheets.Count >= 2);
+        }
+
+        // Platform tabs (matrix, files, commits) Excel & PDF
+        foreach (var tab in new[] { "matrix", "files", "commits" })
+        {
+            var xResp = await client.GetAsync($"/api/v1/export/platform.xlsx?tab={tab}");
+            Assert.Equal(HttpStatusCode.OK, xResp.StatusCode);
+            var xBytes = await xResp.Content.ReadAsByteArrayAsync();
+            Assert.Equal((byte)'P', xBytes[0]);
+            Assert.Equal((byte)'K', xBytes[1]);
+
+            var pResp = await client.GetAsync($"/api/v1/export/platform.pdf?tab={tab}");
+            Assert.Equal(HttpStatusCode.OK, pResp.StatusCode);
+            var pBytes = await pResp.Content.ReadAsByteArrayAsync();
+            Assert.Equal("%PDF-", Encoding.ASCII.GetString(pBytes, 0, 5));
+        }
+    }
+
+    [Fact]
+    public async Task MiniSso_AuthEndpoints_SupportSessionLoginRedirectRegisterAndLogout()
+    {
+        using var client = _factory.CreateClient(new WebApplicationFactoryClientOptions { AllowAutoRedirect = false });
+
+        // Unauthenticated session includes MiniSSO URLs
+        var anonSession = await client.GetFromJsonAsync<JsonElement>("/api/auth/session");
+        Assert.False(anonSession.GetProperty("authenticated").GetBoolean());
+        Assert.Equal("/api/auth/sso/login", anonSession.GetProperty("ssoLoginUrl").GetString());
+        Assert.EndsWith("/register", anonSession.GetProperty("ssoRegisterUrl").GetString());
+
+        // Centralized MiniSSO OAuth2 PKCE redirect
+        var ssoResp = await client.GetAsync("/api/auth/sso/login?returnTo=%2Fplatform-lib");
+        Assert.Equal(HttpStatusCode.Redirect, ssoResp.StatusCode);
+        var loc = ssoResp.Headers.Location?.ToString() ?? "";
+        Assert.Contains("/oauth/authorize", loc);
+        Assert.Contains("client_id=vinacore-fleet-sso", loc);
+        Assert.Contains("code_challenge_method=S256", loc);
+
+        // Register enforces ND 13 Tier 1
+        var badReg = await client.PostAsJsonAsync("/api/auth/register", new
+        {
+            email = "badreg@vinacore.vn",
+            fullName = "Missing Consent",
+            consentProfileAndLogin = false
+        });
+        Assert.Equal(HttpStatusCode.BadRequest, badReg.StatusCode);
+
+        var okReg = await client.PostAsJsonAsync("/api/auth/register", new
+        {
+            email = "reguser@vinacore.vn",
+            fullName = "Kỹ Sư Đăng Ký",
+            role = "Developer",
+            consentProfileAndLogin = true,
+            consentPreferencesAndAiHistory = true
+        });
+        Assert.Equal(HttpStatusCode.OK, okReg.StatusCode);
+        var regToken = JsonDocument.Parse(await okReg.Content.ReadAsStringAsync())
+            .RootElement.GetProperty("accessToken").GetString()!;
+
+        using var authedClient = _factory.CreateClient();
+        authedClient.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", regToken);
+        var authedSession = await authedClient.GetFromJsonAsync<JsonElement>("/api/auth/session");
+        Assert.True(authedSession.GetProperty("authenticated").GetBoolean());
+        Assert.Equal("reguser@vinacore.vn", authedSession.GetProperty("email").GetString());
+        Assert.Equal("VinaCore", authedSession.GetProperty("tenant").GetString());
+
+        var logoutResp = await client.PostAsync("/api/auth/logout", null);
+        Assert.Equal(HttpStatusCode.OK, logoutResp.StatusCode);
+        var logoutJson = await logoutResp.Content.ReadFromJsonAsync<JsonElement>();
+        Assert.True(logoutJson.GetProperty("ok").GetBoolean());
+        Assert.Contains("/oauth/logout", logoutJson.GetProperty("ssoLogoutUrl").GetString());
+    }
+
     private static string FindRepoRoot()
     {
         var dir = new DirectoryInfo(AppContext.BaseDirectory);

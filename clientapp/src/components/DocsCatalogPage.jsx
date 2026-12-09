@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import { VinaExportBar } from '../vinacore-ui/index.js';
+import { useVinaPageExport } from '../vinacore-ui/index.js';
+import { downloadExportFile } from '../utils/exportDownload.js';
 import { MarkdownViewer } from './MarkdownViewer.jsx';
 
 const CATEGORIES = [
@@ -48,6 +49,45 @@ export function DocsCatalogPage({ slug, onNavigate, onToast }) {
       .finally(() => setLoading(false));
   }, [slug, category, query, page, pageSize]);
 
+  const activeDocSlug = detail?.meta?.slug || null;
+  const activeDocTitle = detail?.meta?.title || null;
+  useVinaPageExport(
+    slug
+      ? activeDocSlug
+        ? {
+            title: activeDocTitle || activeDocSlug,
+            excelLabel: 'Xuất Excel (.xlsx)',
+            pdfLabel: 'In / Tải PDF',
+            onExportExcel: () =>
+              downloadExportFile(
+                `/api/v1/export/docs/${encodeURIComponent(activeDocSlug)}.xlsx`,
+                `${activeDocSlug}.xlsx`,
+                onToast
+              ),
+            onExportPdf: () =>
+              downloadExportFile(
+                `/api/v1/export/docs/${encodeURIComponent(activeDocSlug)}.pdf`,
+                `${activeDocSlug}.pdf`,
+                onToast
+              )
+          }
+        : null
+      : {
+          title: 'Kho Tài liệu Kiến trúc & 36 Blueprint Nghiệp vụ',
+          excelLabel: 'Xuất Excel (.xlsx)',
+          pdfLabel: 'In / Tải PDF',
+          onExportExcel: () => {
+            const qs = new URLSearchParams({ category, query }).toString();
+            return downloadExportFile(`/api/v1/export/docs.xlsx?${qs}`, 'MiniDevHub-TaiLieu-Blueprints.xlsx', onToast);
+          },
+          onExportPdf: () => {
+            const qs = new URLSearchParams({ category, query }).toString();
+            return downloadExportFile(`/api/v1/export/docs.pdf?${qs}`, 'MiniDevHub-TaiLieu-Blueprints.pdf', onToast);
+          }
+        },
+    [slug, activeDocSlug, activeDocTitle, category, query, onToast]
+  );
+
   if (slug) {
     if (loading) return <div className="vc-card">Đang tải nội dung Markdown...</div>;
     if (!detail) {
@@ -75,19 +115,13 @@ export function DocsCatalogPage({ slug, onNavigate, onToast }) {
               {meta.wordCount.toLocaleString('vi-VN')} từ · {meta.lineCount.toLocaleString('vi-VN')} dòng · {meta.headingCount} đề mục
             </span>
           </div>
-          <VinaExportBar
-            pdfUrl={`/api/v1/export/docs/${encodeURIComponent(meta.slug)}.pdf`}
-            pdfLabel="Xuất PDF Tài liệu"
-            extraActions={
-              <a
-                href={`/api/v1/export/docs/${encodeURIComponent(meta.slug)}.md`}
-                className="vc-btn vc-btn-xml"
-                download={`${meta.slug}.md`}
-              >
-                Tải Markdown (.md)
-              </a>
-            }
-          />
+          <a
+            href={`/api/v1/export/docs/${encodeURIComponent(meta.slug)}.md`}
+            className="vc-btn vc-btn-xml"
+            download={`${meta.slug}.md`}
+          >
+            Tải Markdown (.md)
+          </a>
         </div>
 
         <div className="dh-doc-layout">
@@ -146,10 +180,6 @@ export function DocsCatalogPage({ slug, onNavigate, onToast }) {
               Tìm kiếm toàn văn (Full-Text Search) trên {catalog?.coreDocCount ?? 9} tài liệu lõi & {catalog?.blueprintCount ?? 36} bản thiết kế Ultra Pro
             </div>
           </div>
-          <VinaExportBar
-            excelUrl={`/api/v1/export/docs.xlsx?category=${encodeURIComponent(category)}&query=${encodeURIComponent(query)}`}
-            pdfUrl={`/api/v1/export/docs.pdf?category=${encodeURIComponent(category)}&query=${encodeURIComponent(query)}`}
-          />
         </div>
 
         <div className="dh-tabs">

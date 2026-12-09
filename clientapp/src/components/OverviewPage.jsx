@@ -1,7 +1,19 @@
 import React from 'react';
-import { VinaExportBar, VinaWorkflowMap } from '../vinacore-ui/index.js';
+import { VinaWorkflowMap, useVinaPageExport } from '../vinacore-ui/index.js';
+import { downloadExportFile } from '../utils/exportDownload.js';
 
-export function OverviewPage({ overview, onNavigate }) {
+export function OverviewPage({ overview, onNavigate, onToast }) {
+  useVinaPageExport(
+    {
+      title: 'Tổng quan Lịch sử Phát triển & Hệ sinh thái VinaCore',
+      excelLabel: 'Xuất Excel (.xlsx)',
+      pdfLabel: 'In / Tải PDF',
+      onExportExcel: () => downloadExportFile('/api/v1/export/overview.xlsx', 'MiniDevHub-TongQuan.xlsx', onToast),
+      onExportPdf: () => downloadExportFile('/api/v1/export/overview.pdf', 'MiniDevHub-TongQuan.pdf', onToast)
+    },
+    [onToast]
+  );
+
   if (!overview) {
     return <div className="vc-card">Đang tải tổng quan hệ sinh thái VinaCore...</div>;
   }
@@ -100,12 +112,6 @@ export function OverviewPage({ overview, onNavigate }) {
             <code>@vinacore/ui-kit v{overview.uiKitVersion}</code> (React {overview.reactVersion})
           </div>
         </div>
-        <VinaExportBar
-          excelUrl="/api/v1/export/overview.xlsx"
-          pdfUrl="/api/v1/export/overview.pdf"
-          excelLabel="Xuất Excel Tổng quan"
-          pdfLabel="In PDF Tổng quan"
-        />
       </div>
 
       {/* KPI Strip */}

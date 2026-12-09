@@ -257,4 +257,5 @@ public sealed record DevHubSessionInfo(
     IReadOnlyList<string> Roles,
     bool ConsentTier1,
     bool ConsentTier2,
-    string PolicyVersion);
+    string PolicyVersion,
+    string? Tenant = null);

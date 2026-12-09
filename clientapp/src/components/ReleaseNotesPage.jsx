@@ -1,5 +1,6 @@
-import React, { useEffect, useState } from 'react';
-import { VinaExportBar } from '../vinacore-ui/index.js';
+import React, { useEffect, useRef, useState } from 'react';
+import { useVinaPageExport } from '../vinacore-ui/index.js';
+import { downloadExportFile } from '../utils/exportDownload.js';
 import { MarkdownViewer } from './MarkdownViewer.jsx';
 
 const EMPTY_FORM = {
@@ -25,6 +26,8 @@ export function ReleaseNotesPage({ refreshSignal, onToast }) {
   const [form, setForm] = useState(EMPTY_FORM);
   const [viewing, setViewing] = useState(null);
   const [busy, setBusy] = useState(false);
+  const formBackdropDown = useRef(false);
+  const viewBackdropDown = useRef(false);
 
   const loadData = () => {
     const params = new URLSearchParams({
@@ -104,6 +107,27 @@ export function ReleaseNotesPage({ refreshSignal, onToast }) {
 
   const exportParams = new URLSearchParams({ query, wave, status }).toString();
 
+  useVinaPageExport(
+    {
+      title: 'Nhật ký Phát hành & Ghi chú Dev (Release Notes)',
+      excelLabel: 'Xuất Excel (.xlsx)',
+      pdfLabel: 'In / Tải PDF',
+      onExportExcel: () =>
+        downloadExportFile(
+          `/api/v1/export/release-notes.xlsx?${exportParams}`,
+          'MiniDevHub-ReleaseNotes.xlsx',
+          onToast
+        ),
+      onExportPdf: () =>
+        downloadExportFile(
+          `/api/v1/export/release-notes.pdf?${exportParams}`,
+          'MiniDevHub-ReleaseNotes.pdf',
+          onToast
+        )
+    },
+    [exportParams, onToast]
+  );
+
   return (
     <div style={{ display: 'grid', gap: '14px' }}>
       <div className="vc-card">
@@ -116,15 +140,9 @@ export function ReleaseNotesPage({ refreshSignal, onToast }) {
               Quản trị lịch sử nâng cấp các Wave bằng ADO.NET DbCommand (SQLite / PostgreSQL)
             </div>
           </div>
-          <VinaExportBar
-            excelUrl={`/api/v1/export/release-notes.xlsx?${exportParams}`}
-            pdfUrl={`/api/v1/export/release-notes.pdf?${exportParams}`}
-            extraActions={
-              <button type="button" className="vc-btn vc-btn-primary" onClick={openCreate}>
-                + Thêm Release Note
-              </button>
-            }
-          />
+          <button type="button" className="vc-btn vc-btn-primary" onClick={openCreate}>
+            + Thêm Release Note
+          </button>
         </div>
 
         <div className="vc-datagrid-filters">
@@ -265,8 +283,21 @@ export function ReleaseNotesPage({ refreshSignal, onToast }) {
 
       {/* Create/Edit Modal */}
       {modalOpen ? (
-        <div className="vc-modal-backdrop" role="dialog" aria-modal="true" onClick={() => setModalOpen(false)}>
-          <div className="vc-modal" onClick={(e) => e.stopPropagation()}>
+        <div
+          className="vc-modal-backdrop"
+          role="dialog"
+          aria-modal="true"
+          onMouseDown={(e) => {
+            formBackdropDown.current = e.target === e.currentTarget;
+          }}
+          onClick={(e) => {
+            if (formBackdropDown.current && e.target === e.currentTarget) {
+              setModalOpen(false);
+            }
+            formBackdropDown.current = false;
+          }}
+        >
+          <div className="vc-modal">
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px' }}>
               <h3 style={{ margin: 0, fontSize: '17px' }}>
                 {form.id ? 'Cập nhật Release Note' : 'Tạo Release Note Mới'}
@@ -355,8 +386,21 @@ export function ReleaseNotesPage({ refreshSignal, onToast }) {
 
       {/* Detail Modal */}
       {viewing ? (
-        <div className="vc-modal-backdrop" role="dialog" aria-modal="true" onClick={() => setViewing(null)}>
-          <div className="vc-modal" onClick={(e) => e.stopPropagation()}>
+        <div
+          className="vc-modal-backdrop"
+          role="dialog"
+          aria-modal="true"
+          onMouseDown={(e) => {
+            viewBackdropDown.current = e.target === e.currentTarget;
+          }}
+          onClick={(e) => {
+            if (viewBackdropDown.current && e.target === e.currentTarget) {
+              setViewing(null);
+            }
+            viewBackdropDown.current = false;
+          }}
+        >
+          <div className="vc-modal">
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px' }}>
               <span className="dh-sha">{viewing.releaseCode}</span>
               <button type="button" className="vc-btn" onClick={() => setViewing(null)}>Đóng</button>

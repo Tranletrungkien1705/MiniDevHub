@@ -47,6 +47,162 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
+  max-width: 100%;
+}
+
+.dh-brand-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  color: var(--vc-navy);
+  flex-shrink: 0;
+}
+
+.dh-brand-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: var(--vc-navy);
+  color: #38bdf8;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.dh-brand-name {
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.dh-topbar-crumb {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  padding-left: 8px;
+  border-left: 1px solid var(--vc-border);
+  font-size: 13px;
+}
+
+.dh-crumb-group {
+  color: var(--vc-muted);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.dh-crumb-sep {
+  color: #cbd5e1;
+}
+
+.dh-crumb-label {
+  color: var(--vc-navy);
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dh-collapse-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.08);
+  color: #e2e8f0;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.dh-collapse-btn:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.dh-nav-code {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #93c5fd;
+  font-size: 10.5px;
+  font-weight: 800;
+  flex: 0 0 24px;
+}
+
+.dh-nav-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dh-sidebar-footer {
+  padding: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.vc-sidebar.collapsed {
+  width: 68px;
+  flex: 0 0 68px;
+}
+
+.vc-sidebar.collapsed .dh-sidebar-brand-text,
+.vc-sidebar.collapsed .dh-sidebar-search-wrap,
+.vc-sidebar.collapsed .dh-nav-group-label,
+.vc-sidebar.collapsed .dh-nav-label,
+.vc-sidebar.collapsed .dh-nav-badge,
+.vc-sidebar.collapsed .dh-sidebar-docs-block,
+.vc-sidebar.collapsed .dh-sidebar-footer {
+  display: none;
+}
+
+.vc-sidebar.collapsed .vc-sidebar-header {
+  justify-content: center;
+  padding: 14px 8px;
+}
+
+.vc-sidebar.collapsed .vc-nav-item {
+  justify-content: center;
+  padding: 10px 6px;
+}
+
+.dh-profile-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.dh-profile-item {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 10px 12px;
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+
+.dh-profile-k {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #64748b;
+}
+
+.dh-profile-v {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #0f172a;
+  overflow-wrap: anywhere;
 }
 
 .dh-kpi-card {
@@ -341,6 +497,32 @@
 }
 
 @media (max-width: 1024px) {
+  .dh-collapse-btn {
+    display: none;
+  }
+  .vc-sidebar.collapsed {
+    width: min(290px, 84vw);
+    flex: 0 0 auto;
+  }
+  .vc-sidebar.collapsed .vc-sidebar-header {
+    justify-content: space-between;
+    padding: 16px;
+  }
+  .vc-sidebar.collapsed .vc-nav-item {
+    justify-content: flex-start;
+    padding: 10px 12px;
+  }
+  .vc-sidebar.collapsed .dh-sidebar-brand-text,
+  .vc-sidebar.collapsed .dh-sidebar-search-wrap,
+  .vc-sidebar.collapsed .dh-nav-group-label,
+  .vc-sidebar.collapsed .dh-nav-label,
+  .vc-sidebar.collapsed .dh-sidebar-docs-block,
+  .vc-sidebar.collapsed .dh-sidebar-footer {
+    display: block;
+  }
+  .vc-sidebar.collapsed .dh-nav-badge {
+    display: inline-block;
+  }
   .dh-doc-layout {
     grid-template-columns: 1fr;
   }
@@ -352,6 +534,16 @@
 }
 
 @media (max-width: 768px) {
+  .dh-crumb-group,
+  .dh-crumb-sep {
+    display: none;
+  }
+  .dh-topbar-crumb {
+    padding-left: 6px;
+  }
+  .dh-profile-grid {
+    grid-template-columns: 1fr;
+  }
   .dh-doc-article {
     padding: 14px;
   }

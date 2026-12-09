@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import { VinaExportBar } from '../vinacore-ui/index.js';
+import { useVinaPageExport } from '../vinacore-ui/index.js';
+import { downloadExportFile } from '../utils/exportDownload.js';
 
 export function GitHistoryPage({ onToast }) {
   const [appName, setAppName] = useState('all');
@@ -33,6 +34,27 @@ export function GitHistoryPage({ onToast }) {
 
   const exportParams = new URLSearchParams({ appName, wave, from: fromDate, to: toDate, query }).toString();
 
+  useVinaPageExport(
+    {
+      title: 'Lịch sử Commit Git Toàn hệ thống',
+      excelLabel: 'Xuất Excel (.xlsx)',
+      pdfLabel: 'In / Tải PDF',
+      onExportExcel: () =>
+        downloadExportFile(
+          `/api/v1/export/git-history.xlsx?${exportParams}`,
+          'MiniDevHub-GitHistory.xlsx',
+          onToast
+        ),
+      onExportPdf: () =>
+        downloadExportFile(
+          `/api/v1/export/git-history.pdf?${exportParams}`,
+          'MiniDevHub-GitHistory.pdf',
+          onToast
+        )
+    },
+    [exportParams, onToast]
+  );
+
   return (
     <div style={{ display: 'grid', gap: '14px' }}>
       <div className="vc-card">
@@ -45,19 +67,13 @@ export function GitHistoryPage({ onToast }) {
               Theo dõi biến động mã nguồn theo App, Wave triển khai, khoảng ngày và mã SHA
             </div>
           </div>
-          <VinaExportBar
-            excelUrl={`/api/v1/export/git-history.xlsx?${exportParams}`}
-            pdfUrl={`/api/v1/export/git-history.pdf?${exportParams}`}
-            extraActions={
-              <button
-                type="button"
-                className="vc-btn"
-                onClick={() => setViewMode((v) => (v === 'table' ? 'timeline' : 'table'))}
-              >
-                {viewMode === 'table' ? 'Chế độ Timeline' : 'Chế độ Bảng'}
-              </button>
-            }
-          />
+          <button
+            type="button"
+            className="vc-btn"
+            onClick={() => setViewMode((v) => (v === 'table' ? 'timeline' : 'table'))}
+          >
+            {viewMode === 'table' ? 'Chế độ Timeline' : 'Chế độ Bảng'}
+          </button>
         </div>
 
         <div className="vc-datagrid-filters">

@@ -1,8 +1,11 @@
 using System.Security.Claims;
 using System.Security.Cryptography;
 using System.Text;
+using System.Text.Encodings.Web;
 using System.Text.Json;
+using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Http;
+using Microsoft.Extensions.Options;
 using MiniDevHub.Models;
 using VinaCore.Core.Consent;
 using VinaCore.Core.Copilot;
@@ -12,7 +15,7 @@ namespace MiniDevHub.Services;
 
 public sealed class DevHubAuthService
 {
-    private const string CookieName = "devhub_auth";
+    public const string CookieName = "devhub_auth";
     private static readonly string[] AllowedRoles = ["Viewer", "Developer", "ReleaseManager", "Admin"];
     private static readonly VinaGlobalAdminRoster GlobalAdmins = new([
         new VinaGlobalAdminSeed("kientlt59@mmail.com", "Kien Global Admin", "Admin", "$vc-pbkdf2$100000$dmt3FRiboRNLqInIf3DoQA==$9iK5MFY5fVp5ijxPSMGfmzbCkmu4T6NnndvYyV2fAsY="),
@@ -70,7 +73,39 @@ public sealed class DevHubAuthService
 
     public void ClearCookie(HttpContext http)
     {
-        http.Response.Cookies.Delete(CookieName, new CookieOptions { Path = "/" });
+        http.Response.Cookies.Delete(CookieName, new CookieOptions
+        {
+            HttpOnly = true,
+            SameSite = SameSiteMode.Lax,
+            Secure = http.Request.IsHttps,
+            Path = "/"
+        });
+    }
+
+    public ClaimsPrincipal? TryBuildLocalPrincipal(string? token, string schemeName = "DevHubLocal")
+    {
+        if (string.IsNullOrWhiteSpace(token) || !TryValidateToken(token, out var payload) || payload is null)
+        {
+            return null;
+        }
+
+        var claims = new List<Claim>
+        {
+            new("sub", payload.UserId),
+            new(ClaimTypes.NameIdentifier, payload.UserId),
+            new("email", payload.Email),
+            new(ClaimTypes.Email, payload.Email),
+            new("name", payload.FullName),
+            new(ClaimTypes.Name, payload.FullName),
+            new("role", payload.Role),
+            new(ClaimTypes.Role, payload.Role),
+            new("tenant", "VinaCore"),
+            new("vc_tier1", payload.Tier1 ? "true" : "false"),
+            new("vc_tier2", payload.Tier2 ? "true" : "false")
+        };
+
+        var identity = new ClaimsIdentity(claims, schemeName, "name", "role");
+        return new ClaimsPrincipal(identity);
     }
 
     public DevHubSessionInfo ResolveSession(HttpContext http)
@@ -79,18 +114,31 @@ public sealed class DevHubAuthService
         {
             var uid = http.User.FindFirstValue("sub")
                 ?? http.User.FindFirstValue(ClaimTypes.NameIdentifier)
+                ?? http.User.FindFirstValue("email")
                 ?? http.User.Identity.Name
                 ?? "authenticated-user";
-            var email = http.User.FindFirstValue("email") ?? http.User.FindFirstValue(ClaimTypes.Email) ?? $"{uid}@vinacore.vn";
-            var name = http.User.FindFirstValue("name") ?? http.User.FindFirstValue(ClaimTypes.Name) ?? email;
+            var email = http.User.FindFirstValue("email")
+                ?? http.User.FindFirstValue(ClaimTypes.Email)
+                ?? $"{uid}@vinacore.vn";
+            var name = http.User.FindFirstValue("name")
+                ?? http.User.FindFirstValue(ClaimTypes.Name)
+                ?? http.User.Identity.Name
+                ?? email;
+            var tenant = http.User.FindFirstValue("tenant")
+                ?? http.User.FindFirstValue("tenant_id")
+                ?? "VinaCore";
             var roles = http.User.FindAll(ClaimTypes.Role)
                 .Concat(http.User.FindAll("role"))
-                .Select(c => c.Value)
+                .Concat(http.User.FindAll("roles"))
+                .SelectMany(c => c.Value.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
                 .Distinct(StringComparer.OrdinalIgnoreCase)
                 .ToList();
             if (roles.Count == 0) roles.Add("Developer");
 
-            return new DevHubSessionInfo(true, uid, email, name, roles, true, true, VinaConsentPolicy.Default.PolicyVersion);
+            var tier1 = !string.Equals(http.User.FindFirstValue("vc_tier1"), "false", StringComparison.OrdinalIgnoreCase);
+            var tier2 = !string.Equals(http.User.FindFirstValue("vc_tier2"), "false", StringComparison.OrdinalIgnoreCase);
+
+            return new DevHubSessionInfo(true, uid, email, name, roles, tier1, tier2, VinaConsentPolicy.Default.PolicyVersion, tenant);
         }
 
         var token = ExtractRawToken(http);
@@ -104,7 +152,8 @@ public sealed class DevHubAuthService
                 Roles: [payload.Role],
                 ConsentTier1: payload.Tier1,
                 ConsentTier2: payload.Tier2,
-                PolicyVersion: VinaConsentPolicy.Default.PolicyVersion);
+                PolicyVersion: VinaConsentPolicy.Default.PolicyVersion,
+                Tenant: "VinaCore");
         }
 
         return new DevHubSessionInfo(
@@ -115,7 +164,8 @@ public sealed class DevHubAuthService
             Roles: ["Guest"],
             ConsentTier1: false,
             ConsentTier2: false,
-            PolicyVersion: VinaConsentPolicy.Default.PolicyVersion);
+            PolicyVersion: VinaConsentPolicy.Default.PolicyVersion,
+            Tenant: null);
     }
 
     public static string? ExtractClientIp(HttpContext http)
@@ -132,15 +182,17 @@ public sealed class DevHubAuthService
     public CopilotActorContext ResolveCopilotActor(HttpContext http)
     {
         var session = ResolveSession(http);
+        var tenantId = http.User.FindFirstValue("tenant_id") ?? http.User.FindFirstValue("tenant") ?? session.Tenant;
         return new CopilotActorContext(
             UserId: session.UserId,
             Email: string.IsNullOrWhiteSpace(session.Email) ? null : session.Email,
             FullName: session.FullName,
             Roles: session.Roles,
+            TenantId: tenantId,
             IpAddress: ExtractClientIp(http));
     }
 
-    private static string? ExtractRawToken(HttpContext http)
+    public static string? ExtractRawToken(HttpContext http)
     {
         var authHeader = http.Request.Headers.Authorization.FirstOrDefault();
         if (!string.IsNullOrWhiteSpace(authHeader) && authHeader.StartsWith("Bearer ", StringComparison.OrdinalIgnoreCase))
@@ -148,6 +200,14 @@ public sealed class DevHubAuthService
             return authHeader["Bearer ".Length..].Trim();
         }
         return http.Request.Cookies.TryGetValue(CookieName, out var cookieVal) ? cookieVal : null;
+    }
+
+    public static bool IsLocalHmacTokenFormat(string? token)
+    {
+        if (string.IsNullOrWhiteSpace(token)) return false;
+        var firstDot = token.IndexOf('.');
+        if (firstDot <= 0) return false;
+        return token.IndexOf('.', firstDot + 1) < 0;
     }
 
     private bool TryValidateToken(string token, out SessionTokenPayload? payload)
@@ -204,4 +264,28 @@ public sealed class DevHubAuthService
         bool Tier1,
         bool Tier2,
         long ExpiresUnix);
+}
+
+public sealed class DevHubLocalAuthHandler(
+    IOptionsMonitor<AuthenticationSchemeOptions> options,
+    ILoggerFactory logger,
+    UrlEncoder encoder,
+    DevHubAuthService authService) : AuthenticationHandler<AuthenticationSchemeOptions>(options, logger, encoder)
+{
+    protected override Task<AuthenticateResult> HandleAuthenticateAsync()
+    {
+        var token = DevHubAuthService.ExtractRawToken(Context);
+        if (string.IsNullOrWhiteSpace(token) || !DevHubAuthService.IsLocalHmacTokenFormat(token))
+        {
+            return Task.FromResult(AuthenticateResult.NoResult());
+        }
+
+        var principal = authService.TryBuildLocalPrincipal(token, Scheme.Name);
+        if (principal is null)
+        {
+            return Task.FromResult(AuthenticateResult.Fail("Invalid DevHub session token."));
+        }
+
+        return Task.FromResult(AuthenticateResult.Success(new AuthenticationTicket(principal, Scheme.Name)));
+    }
 }

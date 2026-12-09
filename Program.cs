@@ -1,12 +1,19 @@
+using System.IdentityModel.Tokens.Jwt;
+using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.HttpOverrides;
+using Microsoft.IdentityModel.Tokens;
 using MiniDevHub.Copilot;
 using MiniDevHub.Data;
 using MiniDevHub.Models;
 using MiniDevHub.Services;
 using VinaCore.Core;
+using VinaCore.Core.Auth;
 using VinaCore.Core.Consent;
 using VinaCore.Core.Copilot;
 using VinaCore.Core.Data;
+
+JwtSecurityTokenHandler.DefaultMapInboundClaims = false;
 
 var builder = WebApplication.CreateBuilder(args);
 builder.WebHost.UseUrls($"http://0.0.0.0:{Environment.GetEnvironmentVariable("PORT") ?? "8080"}");
@@ -20,6 +27,78 @@ builder.Services.AddSingleton<SnapshotCatalogService>();
 builder.Services.AddSingleton(new ReleaseNoteStore(connStr));
 builder.Services.AddSingleton<DevHubExportService>();
 builder.Services.AddSingleton<DevHubAuthService>();
+builder.Services.AddHttpClient();
+
+var ssoAuthority = Environment.GetEnvironmentVariable("SSO_AUTHORITY") ?? "https://minisso.onrender.com";
+var ssoClientSecret = Environment.GetEnvironmentVariable("SSO_CLIENT_SECRET") ?? "service-secret-demo";
+
+static string? ExtractBearerOrSsoCookieToken(HttpContext ctx)
+{
+    var authHeader = ctx.Request.Headers.Authorization.ToString();
+    if (!string.IsNullOrWhiteSpace(authHeader) && authHeader.StartsWith("Bearer ", StringComparison.OrdinalIgnoreCase))
+    {
+        return authHeader["Bearer ".Length..].Trim();
+    }
+    if (ctx.Request.Cookies.TryGetValue("vc_access_token", out var ssoCookie) && !string.IsNullOrWhiteSpace(ssoCookie))
+    {
+        return ssoCookie.Trim();
+    }
+    return null;
+}
+
+builder.Services.AddAuthentication(options =>
+{
+    options.DefaultScheme = "MultiJwt";
+    options.DefaultChallengeScheme = "MultiJwt";
+})
+.AddPolicyScheme("MultiJwt", "MiniSSO OIDC JWT or DevHub Local Session", options =>
+{
+    options.ForwardDefaultSelector = ctx =>
+    {
+        var bearerOrSso = ExtractBearerOrSsoCookieToken(ctx);
+        if (!string.IsNullOrWhiteSpace(bearerOrSso))
+        {
+            return DevHubAuthService.IsLocalHmacTokenFormat(bearerOrSso) ? "DevHubLocal" : "MiniSsoJwt";
+        }
+        if (ctx.Request.Cookies.TryGetValue(DevHubAuthService.CookieName, out var localCookie) &&
+            !string.IsNullOrWhiteSpace(localCookie))
+        {
+            return "DevHubLocal";
+        }
+        return "MiniSsoJwt";
+    };
+})
+.AddScheme<AuthenticationSchemeOptions, DevHubLocalAuthHandler>("DevHubLocal", _ => { })
+.AddJwtBearer("MiniSsoJwt", o =>
+{
+    o.Authority = ssoAuthority;
+    o.RequireHttpsMetadata = ssoAuthority.StartsWith("https", StringComparison.OrdinalIgnoreCase);
+    o.TokenValidationParameters = new TokenValidationParameters
+    {
+        ValidateIssuer = true,
+        ValidIssuer = ssoAuthority,
+        ValidateAudience = false,
+        ValidateLifetime = true,
+        NameClaimType = "name",
+        RoleClaimType = "role"
+    };
+    o.Events = new JwtBearerEvents
+    {
+        OnMessageReceived = ctx =>
+        {
+            ctx.Token ??= ExtractBearerOrSsoCookieToken(ctx.HttpContext);
+            return Task.CompletedTask;
+        }
+    };
+});
+
+builder.Services.AddAuthorization();
+builder.Services.Configure<ForwardedHeadersOptions>(options =>
+{
+    options.ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto | ForwardedHeaders.XForwardedHost;
+    options.KnownIPNetworks.Clear();
+    options.KnownProxies.Clear();
+});
 
 builder.Services.AddSingleton<IVinaCopilotTool, SearchDocsTool>();
 builder.Services.AddSingleton<IVinaCopilotTool, QueryCommitHistoryTool>();
@@ -50,14 +129,7 @@ builder.Services.AddVinaCorePlatform(opts =>
 });
 
 var app = builder.Build();
-
-var fwd = new ForwardedHeadersOptions
-{
-    ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto
-};
-fwd.KnownIPNetworks.Clear();
-fwd.KnownProxies.Clear();
-app.UseForwardedHeaders(fwd);
+app.UseForwardedHeaders();
 
 // Non-blocking background seed on PostgreSQL so /healthz responds 200 OK instantaneously; synchronous on SQLite
 var releaseStore = app.Services.GetRequiredService<ReleaseNoteStore>();
@@ -81,11 +153,18 @@ app.Use(async (ctx, next) =>
         ctx.Response.Redirect("/" + ctx.Request.QueryString.Value, permanent: true);
         return;
     }
+    if (HttpMethods.IsPost(ctx.Request.Method) &&
+        ctx.Request.Path.Equals("/api/auth/logout", StringComparison.OrdinalIgnoreCase))
+    {
+        ctx.RequestServices.GetRequiredService<DevHubAuthService>().ClearCookie(ctx);
+    }
     await next();
 });
 
 app.UseDefaultFiles();
 app.UseStaticFiles();
+app.UseAuthentication();
+app.UseAuthorization();
 
 app.MapGet("/healthz", (SnapshotCatalogService snapshots, VinaSeedCoordinator seed) =>
     Results.Ok(new
@@ -96,18 +175,23 @@ app.MapGet("/healthz", (SnapshotCatalogService snapshots, VinaSeedCoordinator se
         snapshotsLoaded = snapshots.HasSnapshots,
         seedState = seed.State.ToString(),
         timestampUtc = DateTimeOffset.UtcNow
-    }));
+    })).AllowAnonymous();
 
-// Auth & NĐ 13/2023 Consent-gated Workspace Session
-app.MapGet("/api/auth/session", (HttpContext http, DevHubAuthService auth) =>
-    Results.Ok(auth.ResolveSession(http)));
+// Centralized MiniSSO OAuth2/OIDC endpoints (/api/auth/sso/login, /auth/callback, /api/auth/session, /api/auth/logout)
+app.MapVinaSsoAuthEndpoints(o =>
+{
+    o.Authority = ssoAuthority;
+    o.LegacyPasswordClientSecret = ssoClientSecret;
+    o.EnableLegacyPasswordLoginApi = false;
+});
 
-app.MapPost("/api/auth/login", async (
+// Local registration & consent-gated workspace token endpoint (used by Register tab & xUnit tests)
+static async Task<IResult> HandleLocalConsentAuthAsync(
     HttpContext http,
     DevHubLoginRequest req,
     DevHubAuthService auth,
     VinaConsentStore consentStore,
-    CancellationToken ct) =>
+    CancellationToken ct)
 {
     var check = VinaConsentValidator.ValidateRegistration(req.ConsentProfileAndLogin, req.Email, req.FullName);
     if (!check.IsValid)
@@ -161,15 +245,13 @@ app.MapPost("/api/auth/login", async (
             Roles: [role],
             ConsentTier1: true,
             ConsentTier2: req.ConsentPreferencesAndAiHistory,
-            PolicyVersion: VinaConsentPolicy.Default.PolicyVersion)
+            PolicyVersion: VinaConsentPolicy.Default.PolicyVersion,
+            Tenant: "VinaCore")
     });
-});
+}
 
-app.MapPost("/api/auth/logout", (HttpContext http, DevHubAuthService auth) =>
-{
-    auth.ClearCookie(http);
-    return Results.Ok(new { ok = true });
-});
+app.MapPost("/api/auth/login", HandleLocalConsentAuthAsync).AllowAnonymous();
+app.MapPost("/api/auth/register", HandleLocalConsentAuthAsync).AllowAnonymous();
 
 // Core Portal APIs
 app.MapGet("/api/overview", (SnapshotCatalogService snapshots) =>
@@ -278,6 +360,12 @@ app.MapGet("/api/v1/export/docs.xlsx", (DevHubExportService exp, string? categor
 app.MapGet("/api/v1/export/docs.pdf", (DevHubExportService exp, string? category, string? query) =>
     Results.File(exp.ExportDocsPdf(category, query), PdfMime, $"MiniDevHub-TaiLieu-{DateTime.UtcNow.AddHours(7):yyyyMMdd}.pdf"));
 
+app.MapGet("/api/v1/export/docs/{slug}.xlsx", (DevHubExportService exp, string slug) =>
+{
+    var res = exp.ExportSingleDocExcel(slug);
+    return res is null ? Results.NotFound() : Results.File(res.Value.Bytes, ExcelMime, res.Value.FileName);
+});
+
 app.MapGet("/api/v1/export/docs/{slug}.pdf", (DevHubExportService exp, string slug) =>
 {
     var res = exp.ExportSingleDocPdf(slug);
@@ -297,11 +385,29 @@ app.MapGet("/api/v1/export/git-history.xlsx", (DevHubExportService exp, string? 
 app.MapGet("/api/v1/export/git-history.pdf", (DevHubExportService exp, string? appName, string? wave, string? from, string? to, string? query) =>
     Results.File(exp.ExportGitHistoryPdf(appName, wave, from, to, query), PdfMime, $"MiniDevHub-GitHistory-{DateTime.UtcNow.AddHours(7):yyyyMMdd}.pdf"));
 
-app.MapGet("/api/v1/export/platform.xlsx", (DevHubExportService exp, string? group, string? gap, string? query) =>
-    Results.File(exp.ExportPlatformExcel(group, gap, query), ExcelMime, $"MiniDevHub-PlatformMatrix-{DateTime.UtcNow.AddHours(7):yyyyMMdd}.xlsx"));
+app.MapGet("/api/v1/export/platform.xlsx", (DevHubExportService exp, string? group, string? gap, string? query, string? tab) =>
+{
+    var prefix = tab?.Trim().ToLowerInvariant() switch
+    {
+        "matrix" => "MiniDevHub-MaTranDongBo",
+        "files" => "MiniDevHub-ThuVienPlatform-SHA256",
+        "commits" => "MiniDevHub-PlatformCommits",
+        _ => "MiniDevHub-PlatformMatrix"
+    };
+    return Results.File(exp.ExportPlatformExcel(group, gap, query, tab), ExcelMime, $"{prefix}-{DateTime.UtcNow.AddHours(7):yyyyMMdd}.xlsx");
+});
 
-app.MapGet("/api/v1/export/platform.pdf", (DevHubExportService exp, string? group, string? gap, string? query) =>
-    Results.File(exp.ExportPlatformPdf(group, gap, query), PdfMime, $"MiniDevHub-PlatformMatrix-{DateTime.UtcNow.AddHours(7):yyyyMMdd}.pdf"));
+app.MapGet("/api/v1/export/platform.pdf", (DevHubExportService exp, string? group, string? gap, string? query, string? tab) =>
+{
+    var prefix = tab?.Trim().ToLowerInvariant() switch
+    {
+        "matrix" => "MiniDevHub-MaTranDongBo",
+        "files" => "MiniDevHub-ThuVienPlatform-SHA256",
+        "commits" => "MiniDevHub-PlatformCommits",
+        _ => "MiniDevHub-PlatformMatrix"
+    };
+    return Results.File(exp.ExportPlatformPdf(group, gap, query, tab), PdfMime, $"{prefix}-{DateTime.UtcNow.AddHours(7):yyyyMMdd}.pdf");
+});
 
 app.MapGet("/api/v1/export/release-notes.xlsx", async (DevHubExportService exp, string? query, string? wave, string? status, CancellationToken ct) =>
     Results.File(await exp.ExportReleaseNotesExcelAsync(query, wave, status, ct), ExcelMime, $"MiniDevHub-ReleaseNotes-{DateTime.UtcNow.AddHours(7):yyyyMMdd}.xlsx"));

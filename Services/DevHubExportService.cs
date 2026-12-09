@@ -11,10 +11,16 @@ public sealed class DevHubExportService
     private readonly SnapshotCatalogService _snapshots;
     private readonly ReleaseNoteStore _releaseNotes;
 
+    static DevHubExportService()
+    {
+        VinaUnicodeFontResolver.EnsureRegistered();
+    }
+
     public DevHubExportService(SnapshotCatalogService snapshots, ReleaseNoteStore releaseNotes)
     {
         _snapshots = snapshots;
         _releaseNotes = releaseNotes;
+        VinaUnicodeFontResolver.EnsureRegistered();
     }
 
     public async Task<(byte[] Bytes, string FileName)> ExportOverviewExcelAsync(CancellationToken ct = default)
@@ -285,6 +291,54 @@ public sealed class DevHubExportService
         return (pdf, $"{detail.Meta.Slug}.pdf");
     }
 
+    public (byte[] Bytes, string FileName)? ExportSingleDocExcel(string slug)
+    {
+        var detail = _snapshots.GetDocBySlug(slug);
+        if (detail is null) return null;
+
+        var tocRows = detail.Meta.Headings.Select((h, idx) => (IReadOnlyList<object?>)
+        [
+            idx + 1,
+            $"H{h.Level}",
+            h.Text,
+            h.Anchor
+        ]).ToList();
+
+        var lineRows = detail.MarkdownContent
+            .Replace("\r\n", "\n")
+            .Split('\n')
+            .Select((l, idx) => (IReadOnlyList<object?>)[idx + 1, l])
+            .ToList();
+
+        var bytes = VinaExcelWriter.GenerateMultiSheet(
+        [
+            new VinaExcelSheet(
+                Name: "MucLucTaiLieu",
+                Title: $"TÀI LIỆU: {detail.Meta.Title}",
+                Subtitle: $"Phân nhóm: {detail.Meta.Category} • Phạm vi: {detail.Meta.AppName} • {detail.Meta.WordCount:N0} từ • {detail.Meta.LineCount:N0} dòng",
+                Columns:
+                [
+                    new VinaExcelColumn("STT", VinaExcelFormat.Integer, 8),
+                    new VinaExcelColumn("Cấp", VinaExcelFormat.Text, 8),
+                    new VinaExcelColumn("Đề mục Mục lục", VinaExcelFormat.Text, 52),
+                    new VinaExcelColumn("Anchor", VinaExcelFormat.Text, 36)
+                ],
+                Rows: tocRows),
+            new VinaExcelSheet(
+                Name: "NoiDungMarkdown",
+                Title: $"NỘI DUNG CHI TIẾT: {detail.Meta.Title}",
+                Subtitle: $"Tệp nguồn: {detail.Meta.FileName}",
+                Columns:
+                [
+                    new VinaExcelColumn("Dòng", VinaExcelFormat.Integer, 10),
+                    new VinaExcelColumn("Nội dung Markdown", VinaExcelFormat.Text, 100)
+                ],
+                Rows: lineRows)
+        ]);
+
+        return (bytes, $"{detail.Meta.Slug}.xlsx");
+    }
+
     public byte[] ExportGitHistoryExcel(string? app, string? wave, string? fromDate, string? toDate, string? query)
     {
         var res = _snapshots.QueryCommits(app, wave, fromDate, toDate, query, 1, 200);
@@ -361,9 +415,10 @@ public sealed class DevHubExportService
         });
     }
 
-    public byte[] ExportPlatformExcel(string? group, string? gap, string? query)
+    public byte[] ExportPlatformExcel(string? group, string? gap, string? query, string? tab = null)
     {
         var plat = _snapshots.GetPlatformChangelog(group, gap, query);
+        var normalizedTab = tab?.Trim().ToLowerInvariant();
 
         var coreRows = plat.CoreFiles.Select(f => (IReadOnlyList<object?>)
         [
@@ -382,48 +437,168 @@ public sealed class DevHubExportService
             m.HtmlResidueCount, m.CshtmlCount, m.LastCommitSha
         ]).ToList();
 
-        return VinaExcelWriter.GenerateMultiSheet(
+        var commitRows = plat.PlatformCommits.Select(c => (IReadOnlyList<object?>)
         [
-            new VinaExcelSheet(
-                Name: "MaTranUngDung",
-                Title: "MA TRẬN ĐỒNG BỘ THƯ VIỆN CHUẨN _PLATFORM",
-                Columns:
-                [
-                    new VinaExcelColumn("Ứng dụng", VinaExcelFormat.Text, 18),
-                    new VinaExcelColumn("Phân hệ", VinaExcelFormat.Text, 24),
-                    new VinaExcelColumn(".NET", VinaExcelFormat.Text, 12),
-                    new VinaExcelColumn("React", VinaExcelFormat.Text, 12),
-                    new VinaExcelColumn("VinaCore", VinaExcelFormat.Text, 10),
-                    new VinaExcelColumn("UI-Kit", VinaExcelFormat.Text, 10),
-                    new VinaExcelColumn("Copilot", VinaExcelFormat.Text, 10),
-                    new VinaExcelColumn("Consent", VinaExcelFormat.Text, 10),
-                    new VinaExcelColumn("PdfSharpCore", VinaExcelFormat.Text, 13),
-                    new VinaExcelColumn("Mobile", VinaExcelFormat.Text, 10),
-                    new VinaExcelColumn("HTML dư", VinaExcelFormat.Integer, 10),
-                    new VinaExcelColumn("CSHTML", VinaExcelFormat.Integer, 10),
-                    new VinaExcelColumn("Commit", VinaExcelFormat.Text, 12)
-                ],
-                Rows: matrixRows),
-            new VinaExcelSheet(
-                Name: "TepThuVienSha256",
-                Title: $"KIỂM KÊ SHA-256 THƯ VIỆN CHUẨN (VinaCore.Core {plat.PlatformVersion} & @vinacore/ui-kit {plat.UiKitVersion})",
-                Columns:
-                [
-                    new VinaExcelColumn("Gói", VinaExcelFormat.Text, 18),
-                    new VinaExcelColumn("Module / Loại", VinaExcelFormat.Text, 16),
-                    new VinaExcelColumn("Đường dẫn tệp", VinaExcelFormat.Text, 40),
-                    new VinaExcelColumn("Số dòng", VinaExcelFormat.Integer, 10),
-                    new VinaExcelColumn("Kích thước (B)", VinaExcelFormat.Integer, 14),
-                    new VinaExcelColumn("SHA-256", VinaExcelFormat.Text, 66),
-                    new VinaExcelColumn("Cập nhật UTC", VinaExcelFormat.Text, 24)
-                ],
-                Rows: coreRows)
-        ]);
+            c.ShortSha,
+            c.DateIso,
+            c.Author,
+            c.Subject,
+            c.Files.Count,
+            string.Join(", ", c.Files.Select(f => $"{f.Status}:{f.Path}"))
+        ]).ToList();
+
+        var matrixSheet = new VinaExcelSheet(
+            Name: "MaTranUngDung",
+            Title: "MA TRẬN ĐỒNG BỘ THƯ VIỆN CHUẨN _PLATFORM",
+            Subtitle: $"Tổng số khớp bộ lọc: {matrixRows.Count} ứng dụng",
+            Columns:
+            [
+                new VinaExcelColumn("Ứng dụng", VinaExcelFormat.Text, 18),
+                new VinaExcelColumn("Phân hệ", VinaExcelFormat.Text, 24),
+                new VinaExcelColumn(".NET", VinaExcelFormat.Text, 12),
+                new VinaExcelColumn("React", VinaExcelFormat.Text, 12),
+                new VinaExcelColumn("VinaCore", VinaExcelFormat.Text, 10),
+                new VinaExcelColumn("UI-Kit", VinaExcelFormat.Text, 10),
+                new VinaExcelColumn("Copilot", VinaExcelFormat.Text, 10),
+                new VinaExcelColumn("Consent", VinaExcelFormat.Text, 10),
+                new VinaExcelColumn("PdfSharpCore", VinaExcelFormat.Text, 13),
+                new VinaExcelColumn("Mobile", VinaExcelFormat.Text, 10),
+                new VinaExcelColumn("HTML dư", VinaExcelFormat.Integer, 10),
+                new VinaExcelColumn("CSHTML", VinaExcelFormat.Integer, 10),
+                new VinaExcelColumn("Commit", VinaExcelFormat.Text, 12)
+            ],
+            Rows: matrixRows);
+
+        var filesSheet = new VinaExcelSheet(
+            Name: "TepThuVienSha256",
+            Title: $"KIỂM KÊ SHA-256 THƯ VIỆN CHUẨN (VinaCore.Core {plat.PlatformVersion} & @vinacore/ui-kit {plat.UiKitVersion})",
+            Columns:
+            [
+                new VinaExcelColumn("Gói", VinaExcelFormat.Text, 18),
+                new VinaExcelColumn("Module / Loại", VinaExcelFormat.Text, 16),
+                new VinaExcelColumn("Đường dẫn tệp", VinaExcelFormat.Text, 40),
+                new VinaExcelColumn("Số dòng", VinaExcelFormat.Integer, 10),
+                new VinaExcelColumn("Kích thước (B)", VinaExcelFormat.Integer, 14),
+                new VinaExcelColumn("SHA-256", VinaExcelFormat.Text, 66),
+                new VinaExcelColumn("Cập nhật UTC", VinaExcelFormat.Text, 24)
+            ],
+            Rows: coreRows);
+
+        var commitsSheet = new VinaExcelSheet(
+            Name: "LichSuCommitPlatform",
+            Title: "LỊCH SỬ COMMIT THƯ VIỆN CHUẨN _PLATFORM",
+            Subtitle: $"Tổng {commitRows.Count} commit gần nhất trên _platform",
+            Columns:
+            [
+                new VinaExcelColumn("SHA", VinaExcelFormat.Text, 12),
+                new VinaExcelColumn("Thời gian UTC", VinaExcelFormat.Text, 22),
+                new VinaExcelColumn("Tác giả", VinaExcelFormat.Text, 18),
+                new VinaExcelColumn("Thông điệp Commit", VinaExcelFormat.Text, 48),
+                new VinaExcelColumn("Số tệp", VinaExcelFormat.Integer, 10),
+                new VinaExcelColumn("Chi tiết tệp thay đổi", VinaExcelFormat.Text, 60)
+            ],
+            Rows: commitRows);
+
+        return normalizedTab switch
+        {
+            "files" => VinaExcelWriter.GenerateSingleSheet(filesSheet.Name, filesSheet.Columns, filesSheet.Rows, filesSheet.Title, filesSheet.Subtitle),
+            "commits" => VinaExcelWriter.GenerateSingleSheet(commitsSheet.Name, commitsSheet.Columns, commitsSheet.Rows, commitsSheet.Title, commitsSheet.Subtitle),
+            "matrix" => VinaExcelWriter.GenerateSingleSheet(matrixSheet.Name, matrixSheet.Columns, matrixSheet.Rows, matrixSheet.Title, matrixSheet.Subtitle),
+            _ => VinaExcelWriter.GenerateMultiSheet([matrixSheet, filesSheet, commitsSheet])
+        };
     }
 
-    public byte[] ExportPlatformPdf(string? group, string? gap, string? query)
+    public byte[] ExportPlatformPdf(string? group, string? gap, string? query, string? tab = null)
     {
         var plat = _snapshots.GetPlatformChangelog(group, gap, query);
+        var normalizedTab = tab?.Trim().ToLowerInvariant();
+
+        if (normalizedTab == "matrix")
+        {
+            var matrixRows = plat.EcosystemMatrix.Select(m => (IReadOnlyList<string>)
+            [
+                m.App,
+                m.Group,
+                string.IsNullOrWhiteSpace(m.CsprojTfm) ? "—" : m.CsprojTfm,
+                string.IsNullOrWhiteSpace(m.ReactVersion) ? "—" : m.ReactVersion,
+                m.HasVinaCore ? "✓" : "—",
+                m.HasUiKit ? "✓" : "—",
+                m.HasCopilot ? "✓" : "—",
+                m.HasConsent ? "✓" : "—",
+                m.HasPdfSharpCore ? "✓" : "—",
+                m.HasMobileResponsive ? "✓" : "—",
+                string.IsNullOrWhiteSpace(m.LastCommitSha) ? "—" : m.LastCommitSha
+            ]).ToList();
+
+            return VinaPdfWriter.Generate(new VinaPdfDocumentRequest
+            {
+                Title = "MA TRẬN ĐỒNG BỘ THƯ VIỆN CHUẨN TOÀN HỆ SINH THÁI",
+                Subtitle = $"Bộ lọc: Phân hệ={(string.IsNullOrWhiteSpace(group) || group == "all" ? "Tất cả" : group)} • Trạng thái={(string.IsNullOrWhiteSpace(gap) || gap == "all" ? "Tất cả" : gap)}",
+                SystemName = "MiniDevHub Ecosystem Matrix",
+                DocumentCode = $"MTX-{matrixRows.Count}",
+                Landscape = true,
+                Kpis =
+                [
+                    new VinaPdfKpi("Số ứng dụng khớp", $"{matrixRows.Count}"),
+                    new VinaPdfKpi("Gắn VinaCore.Core", $"{plat.EcosystemMatrix.Count(x => x.HasVinaCore)}"),
+                    new VinaPdfKpi("Actionable Copilot", $"{plat.EcosystemMatrix.Count(x => x.HasCopilot)}"),
+                    new VinaPdfKpi("PdfSharpCore & Mobile", $"{plat.EcosystemMatrix.Count(x => x.HasPdfSharpCore)} / {plat.EcosystemMatrix.Count(x => x.HasMobileResponsive)}")
+                ],
+                Columns =
+                [
+                    new VinaPdfColumn("Ứng dụng", 1.5),
+                    new VinaPdfColumn("Phân hệ", 1.5),
+                    new VinaPdfColumn(".NET", 0.9),
+                    new VinaPdfColumn("React", 0.9),
+                    new VinaPdfColumn("Core", 0.6),
+                    new VinaPdfColumn("UI-Kit", 0.7),
+                    new VinaPdfColumn("Copilot", 0.7),
+                    new VinaPdfColumn("Consent", 0.7),
+                    new VinaPdfColumn("PdfSharp", 0.8),
+                    new VinaPdfColumn("Mobile", 0.7),
+                    new VinaPdfColumn("Commit", 0.8)
+                ],
+                Rows = matrixRows,
+                SignOff = new VinaPdfSignOff("Người kiểm tra", "Platform Engineering", "Phê duyệt", "Kiến trúc sư Hệ thống")
+            });
+        }
+
+        if (normalizedTab == "commits")
+        {
+            var commitRows = plat.PlatformCommits.Select(c => (IReadOnlyList<string>)
+            [
+                c.ShortSha,
+                c.DateIso.Length >= 16 ? c.DateIso[..16].Replace('T', ' ') : c.DateIso,
+                c.Author,
+                c.Subject,
+                $"{c.Files.Count} tệp"
+            ]).ToList();
+
+            return VinaPdfWriter.Generate(new VinaPdfDocumentRequest
+            {
+                Title = "LỊCH SỬ COMMIT THƯ VIỆN CHUẨN _PLATFORM",
+                Subtitle = $"VinaCore.Core v{plat.PlatformVersion} & @vinacore/ui-kit v{plat.UiKitVersion}",
+                SystemName = "MiniDevHub Platform Changelog",
+                DocumentCode = $"PLC-{commitRows.Count}",
+                Landscape = true,
+                Kpis =
+                [
+                    new VinaPdfKpi("Số commit _platform", $"{commitRows.Count}"),
+                    new VinaPdfKpi("VinaCore.Core", $"v{plat.PlatformVersion}"),
+                    new VinaPdfKpi("@vinacore/ui-kit", $"v{plat.UiKitVersion}")
+                ],
+                Columns =
+                [
+                    new VinaPdfColumn("SHA", 0.8),
+                    new VinaPdfColumn("Thời gian UTC", 1.3),
+                    new VinaPdfColumn("Tác giả", 1.3),
+                    new VinaPdfColumn("Thông điệp Commit", 3.6),
+                    new VinaPdfColumn("Tệp đổi", 0.8, AlignRight: true)
+                ],
+                Rows = commitRows
+            });
+        }
+
         var rows = plat.CoreFiles.Select(f => (IReadOnlyList<string>)
         [
             "VinaCore.Core",

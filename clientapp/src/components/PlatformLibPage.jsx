@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { VinaDataGrid, VinaExportBar } from '../vinacore-ui/index.js';
+import { VinaDataGrid, useVinaPageExport } from '../vinacore-ui/index.js';
+import { downloadExportFile } from '../utils/exportDownload.js';
 
 export function PlatformLibPage({ onToast }) {
   const [group, setGroup] = useState('all');
@@ -21,7 +22,42 @@ export function PlatformLibPage({ onToast }) {
     return Array.from(set);
   }, [data]);
 
-  const exportParams = new URLSearchParams({ group, gap, query }).toString();
+  const exportParams = new URLSearchParams({ group, gap, query, tab }).toString();
+
+  const tabExportMeta = useMemo(() => {
+    if (tab === 'files') {
+      return {
+        title: 'Kiểm kê SHA-256 Thư viện Chuẩn _platform',
+        xlsx: 'MiniDevHub-ThuVienPlatform-SHA256.xlsx',
+        pdf: 'MiniDevHub-ThuVienPlatform-SHA256.pdf'
+      };
+    }
+    if (tab === 'commits') {
+      return {
+        title: 'Lịch sử Commit Thư viện Chuẩn _platform',
+        xlsx: 'MiniDevHub-PlatformCommits.xlsx',
+        pdf: 'MiniDevHub-PlatformCommits.pdf'
+      };
+    }
+    return {
+      title: 'Ma trận Đồng bộ Thư viện Chuẩn Hệ sinh thái',
+      xlsx: 'MiniDevHub-MaTranDongBo.xlsx',
+      pdf: 'MiniDevHub-MaTranDongBo.pdf'
+    };
+  }, [tab]);
+
+  useVinaPageExport(
+    {
+      title: tabExportMeta.title,
+      excelLabel: 'Xuất Excel (.xlsx)',
+      pdfLabel: 'In / Tải PDF',
+      onExportExcel: () =>
+        downloadExportFile(`/api/v1/export/platform.xlsx?${exportParams}`, tabExportMeta.xlsx, onToast),
+      onExportPdf: () =>
+        downloadExportFile(`/api/v1/export/platform.pdf?${exportParams}`, tabExportMeta.pdf, onToast)
+    },
+    [exportParams, tabExportMeta, onToast]
+  );
 
   const matrixColumns = [
     { key: 'app', header: 'Ứng dụng', nowrap: true, render: (v) => <strong>{v}</strong> },
@@ -117,10 +153,6 @@ export function PlatformLibPage({ onToast }) {
               <code>@vinacore/ui-kit v{data?.uiKitVersion || '1.0.0'}</code> (React {data?.reactVersion || '19.3.1'} · Vite {data?.viteVersion || '8.4.1'} · {data?.uiKitFileCount ?? 0} tệp)
             </div>
           </div>
-          <VinaExportBar
-            excelUrl={`/api/v1/export/platform.xlsx?${exportParams}`}
-            pdfUrl={`/api/v1/export/platform.pdf?${exportParams}`}
-          />
         </div>
 
         <div className="vc-grid-4" style={{ marginBottom: '12px' }}>
@@ -161,8 +193,6 @@ export function PlatformLibPage({ onToast }) {
           rows={data?.ecosystemMatrix || []}
           rowKey={(r) => r.app}
           searchPlaceholder="Lọc nhanh tên app, TFM, commit cuối..."
-          excelUrl={`/api/v1/export/platform.xlsx?${exportParams}`}
-          pdfUrl={`/api/v1/export/platform.pdf?${exportParams}`}
           filterSlot={
             <>
               <select className="vc-select" value={group} onChange={(e) => setGroup(e.target.value)} aria-label="Lọc phân hệ">
@@ -192,8 +222,6 @@ export function PlatformLibPage({ onToast }) {
           rows={allPlatformFiles}
           rowKey={(r) => `${r.package}-${r.relativePath}`}
           searchPlaceholder="Tìm theo đường dẫn tệp, module hoặc SHA-256..."
-          excelUrl={`/api/v1/export/platform.xlsx?${exportParams}`}
-          pdfUrl={`/api/v1/export/platform.pdf?${exportParams}`}
         />
       ) : null}
 

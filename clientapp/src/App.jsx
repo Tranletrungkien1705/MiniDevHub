@@ -1,8 +1,9 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   VinaCopilotDrawer,
   VinaExportBar,
-  VinaMobileDrawer
+  VinaPageExportProvider,
+  useVinaPageExportContext
 } from './vinacore-ui/index.js';
 import { OverviewPage } from './components/OverviewPage.jsx';
 import { DocsCatalogPage } from './components/DocsCatalogPage.jsx';
@@ -24,49 +25,81 @@ function parseRoute(pathname) {
 }
 
 const NAV_ITEMS = [
-  { key: 'overview', path: '/', label: 'Tổng quan Lịch sử Dev', group: 'Điều hành' },
-  { key: 'docs', path: '/docs', label: 'Kho Tài liệu & 36 Blueprints', group: 'Tri thức' },
-  { key: 'git-history', path: '/git-history', label: 'Lịch sử Commit Git', group: 'Mã nguồn' },
-  { key: 'platform-lib', path: '/platform-lib', label: 'Thư viện Chuẩn _platform', group: 'Nền tảng' },
-  { key: 'release-notes', path: '/release-notes', label: 'Nhật ký Phát hành (DB)', group: 'Phát hành' }
+  { key: 'overview', code: 'TQ', path: '/', label: 'Tổng quan Lịch sử Dev', group: 'Điều hành' },
+  { key: 'docs', code: 'TL', path: '/docs', label: 'Kho Tài liệu & 36 Blueprints', group: 'Tri thức' },
+  { key: 'git-history', code: 'GT', path: '/git-history', label: 'Lịch sử Commit Git', group: 'Mã nguồn' },
+  { key: 'platform-lib', code: 'PF', path: '/platform-lib', label: 'Thư viện Chuẩn _platform', group: 'Nền tảng' },
+  { key: 'release-notes', code: 'RN', path: '/release-notes', label: 'Nhật ký Phát hành (DB)', group: 'Phát hành' }
 ];
 
-export default function App() {
+const DEFAULT_SESSION = {
+  authenticated: false,
+  name: null,
+  email: null,
+  tenant: null,
+  roles: [],
+  ssoAuthority: 'https://minisso.onrender.com',
+  ssoLoginUrl: '/api/auth/sso/login',
+  ssoRegisterUrl: 'https://minisso.onrender.com/register',
+  ssoPortalUrl: 'https://minisso.onrender.com/portal'
+};
+
+function AppInner() {
   const [route, setRoute] = useState(() => parseRoute(window.location.pathname));
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [sidebarSearch, setSidebarSearch] = useState('');
   const [overview, setOverview] = useState(null);
   const [quickDocs, setQuickDocs] = useState([]);
-  const [session, setSession] = useState(null);
+  const [session, setSession] = useState(DEFAULT_SESSION);
   const [accessModalOpen, setAccessModalOpen] = useState(false);
+  const [accessModalTab, setAccessModalTab] = useState('login');
   const [cmdOpen, setCmdOpen] = useState(false);
   const [cmdQuery, setCmdQuery] = useState('');
   const [releaseRefresh, setReleaseRefresh] = useState(0);
   const [toast, setToast] = useState(null);
+  const cmdBackdropDownRef = useRef(false);
 
-  const showToast = (msg) => {
+  const { exportConfig, setExportConfig } = useVinaPageExportContext();
+
+  const showToast = useCallback((msg) => {
     setToast(msg);
-  };
+  }, []);
 
   useEffect(() => {
     if (!toast) return undefined;
-    const t = setTimeout(() => setToast(null), 3600);
+    const t = setTimeout(() => setToast(null), 3800);
     return () => clearTimeout(t);
   }, [toast]);
 
-  const navigate = (path) => {
+  const navigate = useCallback((path) => {
     if (window.location.pathname !== path) {
       window.history.pushState(null, '', path);
     }
     setRoute(parseRoute(path));
     setMobileNavOpen(false);
-  };
+  }, []);
 
   useEffect(() => {
     const onPop = () => setRoute(parseRoute(window.location.pathname));
     window.addEventListener('popstate', onPop);
     return () => window.removeEventListener('popstate', onPop);
   }, []);
+
+  useEffect(() => {
+    setExportConfig(null);
+  }, [route.view, route.slug, setExportConfig]);
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const ssoErr = params.get('sso_error');
+    if (ssoErr) {
+      showToast(`Đăng nhập tập trung MiniSSO chưa hoàn tất (${ssoErr}). Vui lòng thử lại.`);
+      params.delete('sso_error');
+      const clean = `${window.location.pathname}${params.toString() ? `?${params}` : ''}`;
+      window.history.replaceState({}, '', clean);
+    }
+  }, [showToast]);
 
   useEffect(() => {
     const onKeyDown = (e) => {
@@ -76,6 +109,8 @@ export default function App() {
       }
       if (e.key === 'Escape') {
         setCmdOpen(false);
+        setMobileNavOpen(false);
+        setAccessModalOpen(false);
       }
     };
     window.addEventListener('keydown', onKeyDown);
@@ -94,10 +129,38 @@ export default function App() {
       .catch(() => {});
 
     fetch('/api/auth/session', { credentials: 'include' })
-      .then((r) => r.json())
-      .then((data) => setSession(data))
+      .then((r) => (r.ok ? r.json() : DEFAULT_SESSION))
+      .then((data) => setSession({ ...DEFAULT_SESSION, ...(data || {}) }))
       .catch(() => {});
-  }, []);
+  }, [showToast]);
+
+  const startSsoLogin = useCallback(() => {
+    const returnTo = `${window.location.pathname}${window.location.search}`;
+    const base = session?.ssoLoginUrl || '/api/auth/sso/login';
+    window.location.assign(`${base}?returnTo=${encodeURIComponent(returnTo)}`);
+  }, [session?.ssoLoginUrl]);
+
+  const handleLogout = useCallback(async () => {
+    let ssoLogoutUrl = null;
+    try {
+      const res = await fetch('/api/auth/logout', { method: 'POST', credentials: 'include' });
+      const data = await res.json().catch(() => ({}));
+      ssoLogoutUrl = data?.ssoLogoutUrl || null;
+    } catch {}
+    setSession((prev) => ({
+      ...DEFAULT_SESSION,
+      ssoAuthority: prev.ssoAuthority,
+      ssoLoginUrl: prev.ssoLoginUrl,
+      ssoRegisterUrl: prev.ssoRegisterUrl,
+      ssoPortalUrl: prev.ssoPortalUrl
+    }));
+    setAccessModalOpen(false);
+    if (ssoLogoutUrl) {
+      window.location.assign(ssoLogoutUrl);
+    } else {
+      showToast('Đã đăng xuất phiên làm việc.');
+    }
+  }, [showToast]);
 
   const filteredNav = useMemo(() => {
     const q = sidebarSearch.trim().toLowerCase();
@@ -129,39 +192,108 @@ export default function App() {
     return all.filter((x) => x.title.toLowerCase().includes(q) || x.sub.toLowerCase().includes(q)).slice(0, 14);
   }, [cmdQuery, quickDocs]);
 
-  const pageTitleMap = {
-    overview: 'Tổng quan Lịch sử Dev & Hệ sinh thái VinaCore',
-    docs: route.slug ? 'Trình đọc Tài liệu Markdown' : 'Kho Tài liệu & 36 Blueprints',
-    'git-history': 'Lịch sử Commit Git Toàn hệ thống',
-    'platform-lib': 'Lịch sử Thư viện Chuẩn _platform & Ma trận Đồng bộ',
-    'release-notes': 'Nhật ký Phát hành & Ghi chú Dev'
-  };
+  const currentNav = NAV_ITEMS.find((n) => n.key === route.view) || NAV_ITEMS[0];
+  const currentBreadcrumbLabel = route.view === 'docs' && route.slug ? route.slug : currentNav.label;
 
-  const activeExportUrls = useMemo(() => {
-    if (route.view === 'docs' && route.slug) {
-      return {
-        excel: '/api/v1/export/docs.xlsx',
-        pdf: `/api/v1/export/docs/${encodeURIComponent(route.slug)}.pdf`
-      };
-    }
-    if (route.view === 'docs') return { excel: '/api/v1/export/docs.xlsx', pdf: '/api/v1/export/docs.pdf' };
-    if (route.view === 'git-history') return { excel: '/api/v1/export/git-history.xlsx', pdf: '/api/v1/export/git-history.pdf' };
-    if (route.view === 'platform-lib') return { excel: '/api/v1/export/platform.xlsx', pdf: '/api/v1/export/platform.pdf' };
-    if (route.view === 'release-notes') return { excel: '/api/v1/export/release-notes.xlsx', pdf: '/api/v1/export/release-notes.pdf' };
-    return { excel: '/api/v1/export/overview.xlsx', pdf: '/api/v1/export/overview.pdf' };
-  }, [route]);
+  const userDisplayText = session?.authenticated
+    ? `${session.tenant ? `[${session.tenant}] ` : ''}${session.name || session.fullName || session.email || 'Tài khoản'}`
+    : 'Đăng nhập MiniSSO';
 
-  const roleBadgeText = session?.authenticated
-    ? `${session.roles?.[0] || 'Developer'} · ${session.fullName}`
-    : 'Guest · Chưa NĐ 13';
+  const ssoPortalUrl = session?.ssoPortalUrl || 'https://minisso.onrender.com/portal';
+  const ssoRegisterUrl = session?.ssoRegisterUrl || 'https://minisso.onrender.com/register';
 
   return (
     <div className="vc-shell">
-      <VinaMobileDrawer
-        open={mobileNavOpen}
-        onClose={() => setMobileNavOpen(false)}
-        brandTitle="MiniDevHub · VinaCore"
-        footerSlot={
+      {mobileNavOpen ? (
+        <div
+          className="vc-mobile-backdrop mobile-nav-backdrop"
+          onClick={() => setMobileNavOpen(false)}
+          aria-hidden="true"
+        />
+      ) : null}
+
+      <aside
+        className={`vc-sidebar ${sidebarCollapsed ? 'collapsed' : ''} ${mobileNavOpen ? 'mobile-open' : ''}`}
+        aria-label="Thanh điều hướng chính"
+      >
+        <div className="vc-sidebar-header">
+          <span className="vc-sidebar-brand dh-sidebar-brand-text">MiniDevHub · VinaCore</span>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+            <button
+              type="button"
+              className="dh-collapse-btn"
+              onClick={() => setSidebarCollapsed((c) => !c)}
+              title={sidebarCollapsed ? 'Mở rộng menu' : 'Thu gọn menu'}
+              aria-label={sidebarCollapsed ? 'Mở rộng menu' : 'Thu gọn menu'}
+            >
+              ⇄
+            </button>
+            <button
+              type="button"
+              className="vc-sidebar-close"
+              onClick={() => setMobileNavOpen(false)}
+              aria-label="Đóng menu"
+            >
+              ✕
+            </button>
+          </div>
+        </div>
+
+        <nav className="vc-sidebar-nav">
+          <div className="dh-sidebar-search-wrap">
+            <input
+              type="search"
+              className="dh-sidebar-search"
+              value={sidebarSearch}
+              onChange={(e) => setSidebarSearch(e.target.value)}
+              placeholder="Lọc nhanh menu / 36 Blueprints..."
+              aria-label="Lọc nhanh menu bên trái"
+            />
+          </div>
+
+          <div className="dh-nav-group-label">Cổng Kỹ thuật VinaCore</div>
+          {filteredNav.map((item) => (
+            <button
+              key={item.key}
+              type="button"
+              className={`vc-nav-item ${route.view === item.key ? 'active' : ''}`}
+              onClick={() => navigate(item.path)}
+              title={item.label}
+            >
+              <span className="dh-nav-code" aria-hidden="true">{item.code}</span>
+              <span className="dh-nav-label">{item.label}</span>
+              {item.key === 'docs' && overview ? (
+                <span className="dh-nav-badge">{overview.totalDocs}</span>
+              ) : item.key === 'git-history' && overview ? (
+                <span className="dh-nav-badge">{overview.totalCommits}</span>
+              ) : item.key === 'platform-lib' && overview ? (
+                <span className="dh-nav-badge">{overview.totalApps}</span>
+              ) : null}
+            </button>
+          ))}
+
+          <div className="dh-sidebar-docs-block">
+            <div className="dh-nav-group-label">
+              {sidebarSearch.trim() ? 'Kết quả lọc Tài liệu' : 'Tài liệu Lõi Truy cập nhanh'}
+            </div>
+            {filteredSidebarDocs.map((doc) => (
+              <button
+                key={doc.slug}
+                type="button"
+                className={`vc-nav-item ${route.slug === doc.slug ? 'active' : ''}`}
+                style={{ fontSize: '12.5px', minHeight: '34px', padding: '7px 12px' }}
+                onClick={() => navigate(`/docs/${doc.slug}`)}
+                title={doc.title}
+              >
+                <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                  {doc.docType === 'blueprint' ? `[BP] ${doc.appName}` : doc.title}
+                </span>
+              </button>
+            ))}
+          </div>
+        </nav>
+
+        <div className="dh-sidebar-footer">
           <div style={{ display: 'grid', gap: '8px' }}>
             <button
               type="button"
@@ -169,65 +301,21 @@ export default function App() {
               style={{ width: '100%' }}
               onClick={() => {
                 setMobileNavOpen(false);
+                setAccessModalTab('login');
                 setAccessModalOpen(true);
               }}
             >
-              {session?.authenticated ? 'Hồ sơ & NĐ 13/2023' : 'Đăng nhập & Đồng thuận NĐ 13'}
+              {session?.authenticated ? 'Hồ sơ MiniSSO & NĐ 13' : 'Cổng Tài khoản / Đăng ký'}
             </button>
-            <div style={{ fontSize: '11.5px', color: '#94a3b8', textAlign: 'center' }}>
-              .NET 10 · React 19.3.1 · Vite 8.4.1
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '11.5px', color: '#94a3b8', gap: '6px' }}>
+              <a href={ssoPortalUrl} target="_blank" rel="noreferrer" style={{ color: '#93c5fd', textDecoration: 'none', fontWeight: 600 }}>
+                ← Cổng 39 App
+              </a>
+              <span>.NET 10 · React 19</span>
             </div>
           </div>
-        }
-      >
-        <div className="dh-sidebar-search-wrap">
-          <input
-            type="search"
-            className="dh-sidebar-search"
-            value={sidebarSearch}
-            onChange={(e) => setSidebarSearch(e.target.value)}
-            placeholder="Lọc nhanh menu / 36 Blueprints..."
-            aria-label="Lọc nhanh menu bên trái"
-          />
         </div>
-
-        <div className="dh-nav-group-label">Cổng Kỹ thuật VinaCore</div>
-        {filteredNav.map((item) => (
-          <button
-            key={item.key}
-            type="button"
-            className={`vc-nav-item ${route.view === item.key ? 'active' : ''}`}
-            onClick={() => navigate(item.path)}
-          >
-            <span>{item.label}</span>
-            {item.key === 'docs' && overview ? (
-              <span className="dh-nav-badge">{overview.totalDocs}</span>
-            ) : item.key === 'git-history' && overview ? (
-              <span className="dh-nav-badge">{overview.totalCommits}</span>
-            ) : item.key === 'platform-lib' && overview ? (
-              <span className="dh-nav-badge">{overview.totalApps}</span>
-            ) : null}
-          </button>
-        ))}
-
-        <div className="dh-nav-group-label">
-          {sidebarSearch.trim() ? 'Kết quả lọc Tài liệu' : 'Tài liệu Lõi Truy cập nhanh'}
-        </div>
-        {filteredSidebarDocs.map((doc) => (
-          <button
-            key={doc.slug}
-            type="button"
-            className={`vc-nav-item ${route.slug === doc.slug ? 'active' : ''}`}
-            style={{ fontSize: '12.5px', minHeight: '34px', padding: '7px 12px' }}
-            onClick={() => navigate(`/docs/${doc.slug}`)}
-            title={doc.title}
-          >
-            <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-              {doc.docType === 'blueprint' ? `[BP] ${doc.appName}` : doc.title}
-            </span>
-          </button>
-        ))}
-      </VinaMobileDrawer>
+      </aside>
 
       <div className="vc-main-wrap">
         <header className="vc-topbar">
@@ -241,13 +329,28 @@ export default function App() {
             >
               ☰
             </button>
-            <div className="vc-topbar-title">{pageTitleMap[route.view] || 'MiniDevHub'}</div>
+            <button
+              type="button"
+              className="dh-brand-btn"
+              onClick={() => navigate('/')}
+              title="Trang chủ MiniDevHub"
+            >
+              <span className="dh-brand-mark">MD</span>
+              <span className="dh-brand-name">MiniDevHub</span>
+            </button>
+            <div className="dh-topbar-crumb" aria-label="Vị trí hiện tại">
+              <span className="dh-crumb-group">{currentNav.group}</span>
+              <span className="dh-crumb-sep">/</span>
+              <strong className="dh-crumb-label">{currentBreadcrumbLabel}</strong>
+            </div>
           </div>
 
           <div className="dh-topbar-sub">
             <VinaExportBar
-              excelUrl={activeExportUrls.excel}
-              pdfUrl={activeExportUrls.pdf}
+              onExportExcel={exportConfig?.onExportExcel}
+              onExportPdf={exportConfig?.onExportPdf}
+              excelLabel={exportConfig?.excelLabel || 'Xuất Excel (.xlsx)'}
+              pdfLabel={exportConfig?.pdfLabel || 'In / Tải PDF'}
               extraActions={
                 <>
                   <button
@@ -258,13 +361,42 @@ export default function App() {
                   >
                     Ctrl+K
                   </button>
-                  <button
-                    type="button"
-                    className="vc-btn vc-btn-primary"
-                    onClick={() => setAccessModalOpen(true)}
-                  >
-                    {roleBadgeText}
-                  </button>
+                  {session?.authenticated ? (
+                    <>
+                      <button
+                        type="button"
+                        className="vc-btn vc-btn-primary"
+                        onClick={() => {
+                          setAccessModalTab('login');
+                          setAccessModalOpen(true);
+                        }}
+                        title="Thông tin Tài khoản & Tổ chức MiniSSO"
+                      >
+                        {userDisplayText}
+                      </button>
+                      <button type="button" className="vc-btn" onClick={handleLogout}>
+                        Đăng xuất
+                      </button>
+                    </>
+                  ) : (
+                    <>
+                      <button
+                        type="button"
+                        className="vc-btn vc-btn-primary"
+                        onClick={startSsoLogin}
+                        title="Đăng nhập tập trung qua MiniSSO"
+                      >
+                        Đăng nhập MiniSSO
+                      </button>
+                      <a
+                        href={ssoRegisterUrl}
+                        className="vc-btn"
+                        title="Đăng ký tài khoản mới trên MiniSSO"
+                      >
+                        Đăng ký
+                      </a>
+                    </>
+                  )}
                 </>
               }
             />
@@ -272,7 +404,7 @@ export default function App() {
         </header>
 
         <main className="vc-main-content">
-          {route.view === 'overview' ? <OverviewPage overview={overview} onNavigate={navigate} /> : null}
+          {route.view === 'overview' ? <OverviewPage overview={overview} onNavigate={navigate} onToast={showToast} /> : null}
           {route.view === 'docs' ? <DocsCatalogPage slug={route.slug} onNavigate={navigate} onToast={showToast} /> : null}
           {route.view === 'git-history' ? <GitHistoryPage onToast={showToast} /> : null}
           {route.view === 'platform-lib' ? <PlatformLibPage onToast={showToast} /> : null}
@@ -284,17 +416,33 @@ export default function App() {
 
       <ConsentAccessModal
         open={accessModalOpen}
+        initialTab={accessModalTab}
         onClose={() => setAccessModalOpen(false)}
         session={session}
         onSessionChanged={(next) => {
-          setSession(next || { authenticated: false, userId: 'guest', roles: ['Guest'] });
+          setSession({ ...DEFAULT_SESSION, ...(next || {}) });
         }}
+        onLogout={handleLogout}
         onToast={showToast}
       />
 
       {cmdOpen ? (
-        <div className="vc-modal-backdrop" role="dialog" aria-modal="true" aria-label="Tìm nhanh Ctrl+K" onClick={() => setCmdOpen(false)}>
-          <div className="vc-modal" onClick={(e) => e.stopPropagation()}>
+        <div
+          className="vc-modal-backdrop"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Tìm nhanh Ctrl+K"
+          onMouseDown={(e) => {
+            cmdBackdropDownRef.current = e.target === e.currentTarget;
+          }}
+          onClick={(e) => {
+            if (cmdBackdropDownRef.current && e.target === e.currentTarget) {
+              setCmdOpen(false);
+            }
+            cmdBackdropDownRef.current = false;
+          }}
+        >
+          <div className="vc-modal">
             <div style={{ display: 'flex', gap: '8px', marginBottom: '10px' }}>
               <input
                 type="search"
@@ -329,9 +477,10 @@ export default function App() {
       ) : null}
 
       <VinaCopilotDrawer
-        key={`${session?.userId || 'guest'}-${session?.roles?.[0] || 'Guest'}-${session?.consentTier2 ? 't2' : 't1'}`}
+        key={`${session?.email || session?.userId || 'guest'}-${(session?.roles || ['Guest']).join(',')}`}
         botName="DevHubCopilot"
-        roleLabel={session?.roles?.[0] || 'Guest'}
+        ssoLoginUrl="/api/auth/sso/login"
+        roleLabel={(session?.roles && session.roles.join(', ')) || 'Guest'}
         suggestedPrompts={[
           'Tìm tài liệu Mobile Responsive 390x844',
           'Tra cứu lịch sử commit MiniSales',
@@ -351,5 +500,13 @@ export default function App() {
         </div>
       ) : null}
     </div>
+  );
+}
+
+export default function App() {
+  return (
+    <VinaPageExportProvider>
+      <AppInner />
+    </VinaPageExportProvider>
   );
 }
