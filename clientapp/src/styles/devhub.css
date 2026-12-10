@@ -586,3 +586,33 @@
     font-size: 20px;
   }
 }
+
+/* Shell: App Rail 58px + shell */
+.dh-app-row {
+  display: flex;
+  width: 100%;
+  max-width: 100%;
+  min-height: 100dvh;
+  overflow-x: clip;
+}
+
+/* Topbar chuẩn SkyCS */
+.vc-topbar {
+  background: #ffffff;
+  color: #0e223d;
+  border-bottom: 1px solid #e2e8f0;
+}
+.vc-topbar .dh-brand-btn,
+.vc-topbar .dh-brand-name,
+.vc-topbar .dh-crumb-label {
+  color: #0e223d;
+}
+.vc-topbar .dh-brand-mark {
+  background: #00703c;
+  color: #ffffff;
+}
+.vc-topbar .vc-btn-primary {
+  background: #00703c;
+  border-color: #00703c;
+  color: #ffffff;
+}

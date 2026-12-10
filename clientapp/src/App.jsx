@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import {
   VinaCopilotDrawer,
   VinaExportBar,
+  VinaAppRail,
   VinaPageExportProvider,
   useVinaPageExportContext
 } from './vinacore-ui/index.js';
@@ -252,7 +253,9 @@ function AppInner() {
   const showPageExport = Boolean(exportConfig?.onExportExcel || exportConfig?.onExportPdf);
 
   return (
-    <div className={`vc-shell ${sidebarCollapsed ? 'sidebar-collapsed' : ''}`}>
+    <div className="dh-app-row">
+      <VinaAppRail activeKey="SSO" />
+      <div className={`vc-shell ${sidebarCollapsed ? 'sidebar-collapsed' : ''}`} style={{ flex: 1, minWidth: 0 }}>
       {mobileNavOpen ? (
         <div
           className="vc-mobile-backdrop mobile-nav-backdrop"
@@ -550,6 +553,7 @@ function AppInner() {
           {toast}
         </div>
       ) : null}
+      </div>
     </div>
   );
 }
