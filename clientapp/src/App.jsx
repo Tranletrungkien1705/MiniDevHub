@@ -26,11 +26,11 @@ function parseRoute(pathname) {
 }
 
 const NAV_ITEMS = [
-  { key: 'overview', code: 'TQ', path: '/', label: 'Tổng quan Lịch sử Dev', group: 'Điều hành' },
-  { key: 'docs', code: 'TL', path: '/docs', label: 'Kho Tài liệu & 36 Blueprints', group: 'Tri thức' },
-  { key: 'git-history', code: 'GT', path: '/git-history', label: 'Lịch sử Commit Git', group: 'Mã nguồn' },
-  { key: 'platform-lib', code: 'PF', path: '/platform-lib', label: 'Thư viện Chuẩn _platform', group: 'Nền tảng' },
-  { key: 'release-notes', code: 'RN', path: '/release-notes', label: 'Nhật ký Phát hành (DB)', group: 'Phát hành' }
+  { key: 'overview', code: 'TQ', path: '/', label: 'Trang tổng quan', group: 'Điều hành' },
+  { key: 'docs', code: 'TL', path: '/docs', label: 'Kho tài liệu & bản thiết kế', group: 'Tri thức' },
+  { key: 'git-history', code: 'GT', path: '/git-history', label: 'Lịch sử thay đổi mã nguồn', group: 'Mã nguồn' },
+  { key: 'platform-lib', code: 'PF', path: '/platform-lib', label: 'Thư viện dùng chung', group: 'Nền tảng' },
+  { key: 'release-notes', code: 'RN', path: '/release-notes', label: 'Nhật ký phát hành', group: 'Phát hành' }
 ];
 
 const DEFAULT_SESSION = {
@@ -49,7 +49,7 @@ const DEFAULT_SESSION = {
 function AppInner() {
   const [route, setRoute] = useState(() => parseRoute(window.location.pathname));
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
-  const [openGroups, setOpenGroups] = useState({ core: true, docs: true });
+  const [openGroups, setOpenGroups] = useState({ core: false, docs: false });
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [sidebarSearch, setSidebarSearch] = useState('');
   const [overview, setOverview] = useState(null);
@@ -208,7 +208,7 @@ function AppInner() {
 
   const userDisplayText = session?.authenticated
     ? `${session.tenant ? `[${session.tenant}] ` : ''}${session.name || session.fullName || session.email || 'Tài khoản'}`
-    : 'Đăng nhập MiniSSO';
+    : 'Đăng nhập';
 
   const ssoPortalUrl = session?.ssoPortalUrl || 'https://minisso.onrender.com/portal';
   const ssoRegisterUrl = session?.ssoRegisterUrl || 'https://minisso.onrender.com/register';
@@ -269,7 +269,7 @@ function AppInner() {
         aria-label="Thanh điều hướng chính"
       >
         <div className="vc-sidebar-header">
-          <span className="vc-sidebar-brand dh-sidebar-brand-text">MiniDevHub · VinaCore</span>
+          <span className="vc-sidebar-brand dh-sidebar-brand-text">MiniDevHub</span>
           <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
             <button
               type="button"
@@ -298,7 +298,7 @@ function AppInner() {
               className="dh-sidebar-search"
               value={sidebarSearch}
               onChange={(e) => setSidebarSearch(e.target.value)}
-              placeholder="Lọc nhanh menu / 36 Blueprints..."
+              placeholder="Tìm nhanh trong menu..."
               aria-label="Lọc nhanh menu bên trái"
             />
           </div>
@@ -309,7 +309,7 @@ function AppInner() {
             aria-expanded={isCoreOpen}
             onClick={() => setOpenGroups((prev) => ({ ...prev, core: !prev.core }))}
           >
-            <span>Cổng Kỹ thuật VinaCore</span>
+            <span>Chức năng chính</span>
             <span>{isCoreOpen ? '▾' : '▸'}</span>
           </button>
           {isCoreOpen && filteredNav.map((item) => (
@@ -339,7 +339,7 @@ function AppInner() {
               aria-expanded={isDocsOpen}
               onClick={() => setOpenGroups((prev) => ({ ...prev, docs: !prev.docs }))}
             >
-              <span>{hasSidebarFilter ? 'Kết quả lọc Tài liệu' : 'Tài liệu Lõi Truy cập nhanh'}</span>
+              <span>{hasSidebarFilter ? 'Tài liệu tìm thấy' : 'Tài liệu xem nhanh'}</span>
               <span>{isDocsOpen ? '▾' : '▸'}</span>
             </button>
             {isDocsOpen && filteredSidebarDocs.map((doc) => (
@@ -352,7 +352,7 @@ function AppInner() {
                 title={doc.title}
               >
                 <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                  {doc.docType === 'blueprint' ? `[BP] ${doc.appName}` : doc.title}
+                  {doc.docType === 'blueprint' ? `Thiết kế: ${doc.appName}` : doc.title}
                 </span>
               </button>
             ))}
@@ -371,13 +371,13 @@ function AppInner() {
                 setAccessModalOpen(true);
               }}
             >
-              Hồ sơ MiniSSO & NĐ 13
+              Tài khoản & quyền riêng tư
             </button>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '11.5px', color: '#94a3b8', gap: '6px' }}>
               <a href={ssoPortalUrl} target="_blank" rel="noreferrer" style={{ color: '#93c5fd', textDecoration: 'none', fontWeight: 600 }}>
-                ← Cổng 39 App
+                ← Cổng ứng dụng
               </a>
-              <span>.NET 10 · React 19</span>
+              
             </div>
           </div>
         </div>
@@ -427,7 +427,7 @@ function AppInner() {
               onClick={() => setCmdOpen(true)}
               title="Tìm nhanh (Ctrl+K)"
             >
-              Ctrl+K
+              Tìm nhanh
             </button>
             <button
               type="button"

@@ -186,7 +186,8 @@
   text-transform: uppercase;
   letter-spacing: 0.06em;
   color: #94a3b8;
-  padding: 10px 12px 6px;
+  padding: 8px 12px;
+  min-height: 38px;
   text-align: left;
 }
 .dh-nav-group-btn:hover {
