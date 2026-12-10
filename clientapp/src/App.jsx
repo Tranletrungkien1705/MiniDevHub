@@ -4,6 +4,8 @@ import {
   VinaExportBar,
   VinaAppRail,
   VinaPageExportProvider,
+  VinaI18nProvider,
+  VinaLanguageSwitcher,
   useVinaPageExportContext
 } from './vinacore-ui/index.js';
 import { OverviewPage } from './components/OverviewPage.jsx';
@@ -421,6 +423,7 @@ function AppInner() {
           </div>
 
           <div className="dh-topbar-sub">
+            <VinaLanguageSwitcher />
             <button
               type="button"
               className="vc-btn"
@@ -560,8 +563,10 @@ function AppInner() {
 
 export default function App() {
   return (
-    <VinaPageExportProvider>
-      <AppInner />
-    </VinaPageExportProvider>
+    <VinaI18nProvider>
+      <VinaPageExportProvider>
+        <AppInner />
+      </VinaPageExportProvider>
+    </VinaI18nProvider>
   );
 }
