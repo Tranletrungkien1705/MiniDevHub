@@ -191,7 +191,7 @@ flowchart TD
 
 #### D. Luồng 4: Event Bus, Webhook Outbox & Dead-Letter Queue (DLQ)
 - **Đảm bảo "At-least-once delivery"**:
-  - Khi các nghiệp vụ xảy ra (`qinvoice.issued`, `qcontract.signed`, `dms.order.approved`, `wms.out.approved`, `inbrand.warranty.activated`, `gateway.circuit.opened`, `gateway.quota.threshold`), sự kiện được insert vào `GwOutboxEvent` trong **cùng transaction DB** với dữ liệu gốc.
+  - Khi các nghiệp vụ xảy ra (`qinvoice.issued`, `vinacontract.signed`, `dms.order.approved`, `wms.out.approved`, `inbrand.warranty.activated`, `gateway.circuit.opened`, `gateway.quota.threshold`), sự kiện được insert vào `GwOutboxEvent` trong **cùng transaction DB** với dữ liệu gốc.
   - Background Worker đọc `GwOutboxEvent` → tạo `GwWebhookDelivery` cho từng `GwWebhookSubscription` khớp mẫu `EventPattern`.
   - Ký payload JSON bằng `HMAC-SHA256(SigningSecret, timestamp + "." + body)` gửi vào header `X-MiniGate-Signature: t=...,v1=...`.
   - Retry tối đa 5 lần theo backoff (`1m, 5m, 15m, 1h, 6h`). Thất bại lần 5 → chuyển `DEAD_LETTER`, ghi `GwIncident` và hiển thị trên màn hình `WebhooksPage` để SRE/Đối tác kiểm tra HTTP body lỗi và bấm **Replay**.
@@ -366,7 +366,7 @@ flowchart TD
   - `DlqBacklogCount = COUNT(GwWebhookDelivery WHERE Status = 'DEAD_LETTER')`
   - `AvgWebhookLatencyMs = AVG(LastDurationMs)`
 - **Biểu đồ & Drill-down**:
-  - Stacked Column: `Delivered / Retrying / DeadLetter` theo từng `EventType` (`qinvoice.issued`, `qcontract.signed`, `dms.order.approved`).
+  - Stacked Column: `Delivered / Retrying / DeadLetter` theo từng `EventType` (`qinvoice.issued`, `vinacontract.signed`, `dms.order.approved`).
   - **Drill-down**: Click vào `DEAD_LETTER` → xem `PayloadJson` + `LastResponseBody` + nút **Replay Đơn lẻ / Replay Hàng loạt**.
 
 #### Báo cáo 7: Báo cáo Thuế & Hóa đơn Điện tử Chuẩn TT78 (`BC26/AC` & Bảng kê Đầu ra/Vào) (`/reports/tax-invoices`)

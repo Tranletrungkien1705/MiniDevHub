@@ -364,6 +364,15 @@ public sealed class DevHubPortalTests : IClassFixture<DevHubWebFactory>
     public async Task Copilot_ReadOnlyTools_ExecuteImmediatelyWithTablesAndExportLinks()
     {
         using var client = _factory.CreateClient();
+        var loginResp = await client.PostAsJsonAsync("/api/auth/login", new
+        {
+            email = "viewer-read@vinacore.vn",
+            fullName = "Viewer User",
+            role = "Viewer",
+            consentProfileAndLogin = true,
+            consentPreferencesAndAiHistory = true
+        });
+        Assert.Equal(HttpStatusCode.OK, loginResp.StatusCode);
 
         var prompts = new Dictionary<string, string>
         {
@@ -389,15 +398,13 @@ public sealed class DevHubPortalTests : IClassFixture<DevHubWebFactory>
     [Fact]
     public async Task Copilot_RbacBlocksGuestAndViewer_FromRecordReleaseNote()
     {
-        // 1. Unauthenticated Guest -> 403 Forbidden
+        // 1. Unauthenticated Guest -> 401 Unauthorized
         using var guestClient = _factory.CreateClient();
         var guestResp = await guestClient.PostAsJsonAsync("/api/v1/copilot/chat", new
         {
             message = "Ghi nhận release note mới cho MiniDevHub"
         });
-        Assert.Equal(HttpStatusCode.Forbidden, guestResp.StatusCode);
-        using var guestDoc = JsonDocument.Parse(await guestResp.Content.ReadAsStringAsync());
-        Assert.True(guestDoc.RootElement.GetProperty("blockedByRbac").GetBoolean());
+        Assert.Equal(HttpStatusCode.Unauthorized, guestResp.StatusCode);
 
         // 2. Authenticated Viewer -> 403 Forbidden
         using var viewerClient = _factory.CreateClient();

@@ -348,7 +348,7 @@ Thay thế cơ chế `localStorage` giả lập bằng JWT Bearer / Cookie SSO t
 1. **Dọn sạch 100% HTML tĩnh & Razor Views:**
    - Xóa toàn bộ `wwwroot/screens/` (**110 file `.html`**) và `Views/` (**142 file `.cshtml`**); xóa `ScreensLauncherPage.jsx` hoặc biến `/screens-1-1` thành trang *Bản đồ Nghiệp vụ React* không chứa bất kỳ link `.html`/`.cshtml` nào.
    - Chuyển `/ESign/CustomerSign` và `/ESign/Success` sang React SPA routes: `/public/sign/:token` và `/public/certificate/:contractCode` (không còn nút mở trang Razor).
-   - Chuẩn hóa toàn bộ class CSS trong `App.jsx` & `styles.css` sang `mc-*` (xóa sạch tiền tố/comment shell cũ khỏi UI) và thay mã lỗi `ErridQContract.*` bằng mã lỗi chuẩn `MC_*`.
+   - Chuẩn hóa toàn bộ class CSS trong `App.jsx` & `styles.css` sang `mc-*` (xóa sạch tiền tố/comment shell cũ khỏi UI) và thay mã lỗi `ErrVinaContract.*` bằng mã lỗi chuẩn `MC_*`.
 2. **Đóng lỗ hổng Auth, RBAC, OTP & PDF:**
    - Kích hoạt Auth middleware nối `MiniSSO` (hoặc `/api/v1/auth/login` với `BCrypt/PBKDF2` + JWT HttpOnly Cookie), xóa fake `localStorage` login switcher không mật khẩu.
    - Thực thi `[RequirePermission]` qua `SysAccess` & `SysUserInGroup`.

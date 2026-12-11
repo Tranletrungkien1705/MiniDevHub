@@ -1,6 +1,6 @@
 # BẢN THIẾT KẾ KIẾN TRÚC NGHIỆP VỤ & NÂNG CẤP TOÀN DIỆN — MINIWMS (ENTERPRISE WMS)
 
-> **Phạm vi kiểm toán:** Toàn bộ mã nguồn dự án `MiniWMS` đối chiếu 1:1 với hệ thống nguồn `2020.3.Skycic.Inventory` (`Dev/V10`) và chuẩn Enterprise WMS đa kho (Multi-Warehouse / Multi-Tenant).
+> **Phạm vi kiểm toán:** Toàn bộ mã nguồn dự án `MiniWMS` đối chiếu 1:1 với hệ thống nguồn `VinaCore Inventory` (`Dev/V10`) và chuẩn Enterprise WMS đa kho (Multi-Warehouse / Multi-Tenant).
 > **Định hướng kiến trúc đích:** 100% Pure React SPA (`clientapp/` + Vite) · .NET 8 Minimal API & REST Controllers · PostgreSQL (Neon) / SQLite · Xuất Excel (`ClosedXML`) & PDF tiếng Việt thuần managed (`PdfSharpCore`, chống OOM trên Render Free 512MB).
 
 ---
@@ -50,7 +50,7 @@
 
 1. **Tồn kho tính cộng dồn thô trên `DocLines`, đứt gãy hoàn toàn Lô – Serial – Vị trí Bin – Trạng thái OK/NG**:
    - `WmsService.BalancesAsync` chỉ `GroupBy` trên `StockDocLines` ở mức `WarehouseId`. Khi duyệt **Nhập kho** (`InvOperationsService.ApproveInvInAsync`), hệ thống có cộng vào `InvBalanceLots` & `InvBalanceSerials`. Tuy nhiên, khi duyệt **Xuất kho** (`ApproveInvOutAsync`), hệ thống **chỉ gọi `wms.PostDocAsync(docId)`** — **HOÀN TOÀN KHÔNG kiểm tra hay trừ `InvBalanceLots` / `InvBalanceSerials`**, không kiểm hạn sử dụng (FEFO), không kiểm trạng thái hàng lỗi (`FlagNg`) hay hàng bị khóa/giữ (`QtyBlockOk`).
-   - Thiếu 7 thực thể lõi từ nguồn `2020.3.Skycic.Inventory`: `InvF_InventoryOutInstLot`, `InvF_InventoryOutInstSerial`, `InvF_InventoryReturnSupInstLot`, `InvF_InventoryReturnSupInstSerial`, `Inv_InventoryBalanceMonth`, `Mst_InventoryBlock`, `Mst_MoveOrdType`.
+   - Thiếu 7 thực thể lõi từ nguồn `VinaCore Inventory`: `InvF_InventoryOutInstLot`, `InvF_InventoryOutInstSerial`, `InvF_InventoryReturnSupInstLot`, `InvF_InventoryReturnSupInstSerial`, `Inv_InventoryBalanceMonth`, `Mst_InventoryBlock`, `Mst_MoveOrdType`.
    - `WmsService.CancelDocAsync` không kiểm tra trạng thái `Draft` — nếu gọi thẳng trên phiếu `Posted`, nó xóa thẳng biến động khỏi `BalancesAsync` thay vì lập **Phiếu đảo (Reversal)**, phá vỡ toàn bộ sổ kho lịch sử!
 2. **Split-Brain giữa `Warehouses` và `MstInventories`**:
    - Toàn bộ bảng giao dịch (`StockDoc`, `InvAudit`, `InvMoveOrd`, `InvReturnSup`, `InvCusReturn`, `InvCostPriceHist`) trỏ FK tới `Warehouses` (chỉ có 4 trường phẳng: `Code`, `Name`, `Address`, `Keeper`).

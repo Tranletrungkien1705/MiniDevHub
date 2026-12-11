@@ -143,7 +143,7 @@ flowchart LR
 
 1. **Đợt 1 & Đợt 2A *(đang chạy — 14 luồng `Pro`)*:** Đóng sạch P1–P3 + 9/10 P0 sub-module và mở rộng Wave 2–3 cho 23 app đầu.
 2. **Đợt 2B *(5 luồng `Pro` — bắn ngay khi Đợt 1/2A giải phóng slot)*:** Mở rộng Wave 2–3 + `PdfSharpCore` + Mobile Responsive cho 13 app còn lại (`MiniPay`, `MiniPricing`, `MiniPromo`, `MiniHR`, `MiniForm`, `MiniPIM`, `MiniOrigin`, `MiniNotify`, `MiniRBAC`, `MiniSSO`, `DropshipOpsVN`, `PersonalOpsHub`, `MacroFlowAtlas`).
-3. **Đợt 3 *(2 luồng `Pro`)*:** Dựng mới **`MiniVeloca`** (`Skycic.Veloca` + `Veloca.iDealer` + `VelocaPortal`) và **`MiniHCC`** (`2025.1.HCC` CSKH 72h & Zalo MiniApp) chuẩn 100% Pure React + `PdfSharpCore` + Mobile `390×844` + Chatbot + Consent ngay từ đầu, cập nhật `MiniSSO /portal` lên **38 ứng dụng**.
+3. **Đợt 3 *(2 luồng `Pro`)*:** Dựng mới **`MiniVeloca`** (`VinaCore Veloca` + `Veloca.iDealer` + `VelocaPortal`) và **`MiniHCC`** (`2025.1.HCC` CSKH 72h & Zalo MiniApp) chuẩn 100% Pure React + `PdfSharpCore` + Mobile `390×844` + Chatbot + Consent ngay từ đầu, cập nhật `MiniSSO /portal` lên **38 ứng dụng**.
 4. **Đợt 4 — Khởi tạo `VinaCore.Platform` & Phủ sóng Toàn Hệ sinh thái (10–12 luồng `Pro` song song):**
    - **Bước 4.1:** Dựng bộ thư viện chuẩn `_platform/VinaCore.Core` (.NET 8) + `_platform/@vinacore/ui-kit` (React 18) + script đồng bộ `_platform/sync-platform.ps1`, bao gồm đầy đủ `VinaCopilotDrawer`, `CopilotEngine` + `VietnameseIntentParser`, `VinaConsentCheckbox` + `UserConsentRecord`, `VinaAppShell` Mobile `390×844`.
    - **Bước 4.2:** Tích hợp **Registration/Login Consent Checkbox NĐ 13/2023** vào `MiniSSO`, `MiniDMS`, `MiniTVAN`, `DropshipOpsVN` và các app có auth.

@@ -5726,7 +5726,7 @@
                       "category":  "36 Blueprint Nghiệp vụ",
                       "docType":  "blueprint",
                       "appName":  "MiniWMS",
-                      "summary":  "Phạm vi kiểm toán: Toàn bộ mã nguồn dự án MiniWMS đối chiếu 1:1 với hệ thống nguồn 2020.3.Skycic.Inventory (Dev/V10) và chuẩn Enterprise WMS đa kho (Multi-Warehouse / Multi-Tenant).",
+                      "summary":  "Phạm vi kiểm toán: Toàn bộ mã nguồn dự án MiniWMS đối chiếu 1:1 với hệ thống nguồn VinaCore Inventory (Dev/V10) và chuẩn Enterprise WMS đa kho (Multi-Warehouse / Multi-Tenant).",
                       "fileName":  "docs/blueprint-miniwms.md",
                       "headings":  [
                                        {
