@@ -22,7 +22,7 @@ export function ConsentAccessModal({
   const [consentHistory, setConsentHistory] = useState(null);
   const backdropDownRef = useRef(false);
 
-  const ssoAuthority = session?.ssoAuthority || 'https://minisso.onrender.com';
+  const ssoAuthority = session?.ssoAuthority || 'https://minisso-pw2f.onrender.com';
   const ssoLoginUrl = session?.ssoLoginUrl || '/api/auth/sso/login';
   const ssoRegisterUrl = session?.ssoRegisterUrl || `${ssoAuthority}/register`;
   const ssoPortalUrl = session?.ssoPortalUrl || `${ssoAuthority}/portal`;
