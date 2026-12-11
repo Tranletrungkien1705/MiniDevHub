@@ -2,10 +2,12 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import {
   VinaCopilotDrawer,
   VinaExportBar,
-  VinaAppRail,
   VinaPageExportProvider,
   VinaI18nProvider,
   VinaLanguageSwitcher,
+  VinaAppSwitcherButton,
+  VinaNotifBell,
+  VinaRowDetailHost,
   useVinaPageExportContext
 } from './vinacore-ui/index.js';
 import { OverviewPage } from './components/OverviewPage.jsx';
@@ -14,6 +16,79 @@ import { GitHistoryPage } from './components/GitHistoryPage.jsx';
 import { PlatformLibPage } from './components/PlatformLibPage.jsx';
 import { ReleaseNotesPage } from './components/ReleaseNotesPage.jsx';
 import { ConsentAccessModal } from './components/ConsentAccessModal.jsx';
+
+const MenuIcon = () => (
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.85" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <line x1="4" x2="20" y1="12" y2="12" />
+    <line x1="4" x2="20" y1="6" y2="6" />
+    <line x1="4" x2="20" y1="18" y2="18" />
+  </svg>
+);
+
+const PanelLeftCloseIcon = () => (
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.85" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <rect width="18" height="18" x="3" y="3" rx="2" />
+    <path d="M9 3v18" />
+    <path d="m16 15-3-3 3-3" />
+  </svg>
+);
+
+const PanelLeftOpenIcon = () => (
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.85" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <rect width="18" height="18" x="3" y="3" rx="2" />
+    <path d="M9 3v18" />
+    <path d="m14 9 3 3-3 3" />
+  </svg>
+);
+
+const CloseIcon = () => (
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.85" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M18 6 6 18" />
+    <path d="m6 6 12 12" />
+  </svg>
+);
+
+const ChevronDownIcon = () => (
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="m6 9 6 6 6-6" />
+  </svg>
+);
+
+const ChevronRightIcon = () => (
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="m9 18 6-6-6-6" />
+  </svg>
+);
+
+const SearchIcon = () => (
+  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.85" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <circle cx="11" cy="11" r="8" />
+    <path d="m21 21-4.3-4.3" />
+  </svg>
+);
+
+const LogOutIcon = () => (
+  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.85" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+    <polyline points="16 17 21 12 16 7" />
+    <line x1="21" x2="9" y1="12" y2="12" />
+  </svg>
+);
+
+const LayersIcon = () => (
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.85" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <polygon points="12 2 2 7 12 12 22 7 12 2" />
+    <polyline points="2 17 12 22 22 17" />
+    <polyline points="2 12 12 17 22 12" />
+  </svg>
+);
+
+const BookOpenIcon = () => (
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.85" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+    <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+  </svg>
+);
 
 function parseRoute(pathname) {
   const path = pathname || '/';
@@ -51,7 +126,7 @@ const DEFAULT_SESSION = {
 function AppInner() {
   const [route, setRoute] = useState(() => parseRoute(window.location.pathname));
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
-  const [openGroups, setOpenGroups] = useState({ core: false, docs: false });
+  const [openGroups, setOpenGroups] = useState({});
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [sidebarSearch, setSidebarSearch] = useState('');
   const [overview, setOverview] = useState(null);
@@ -255,9 +330,8 @@ function AppInner() {
   const showPageExport = Boolean(exportConfig?.onExportExcel || exportConfig?.onExportPdf);
 
   return (
-    <div className="dh-app-row">
-      <VinaAppRail activeKey="SSO" />
-      <div className={`vc-shell ${sidebarCollapsed ? 'sidebar-collapsed' : ''}`} style={{ flex: 1, minWidth: 0 }}>
+    <div className={`vc-shell ${sidebarCollapsed ? 'sidebar-collapsed' : ''}`}>
+      <VinaRowDetailHost />
       {mobileNavOpen ? (
         <div
           className="vc-mobile-backdrop mobile-nav-backdrop"
@@ -271,26 +345,21 @@ function AppInner() {
         aria-label="Thanh điều hướng chính"
       >
         <div className="vc-sidebar-header">
-          <span className="vc-sidebar-brand dh-sidebar-brand-text">MiniDevHub</span>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-            <button
-              type="button"
-              className="dh-collapse-btn"
-              onClick={() => setSidebarCollapsed((c) => !c)}
-              title={sidebarCollapsed ? 'Mở rộng menu' : 'Thu gọn menu'}
-              aria-label={sidebarCollapsed ? 'Mở rộng menu' : 'Thu gọn menu'}
-            >
-              ⇄
-            </button>
-            <button
-              type="button"
-              className="vc-sidebar-close"
-              onClick={() => setMobileNavOpen(false)}
-              aria-label="Đóng menu"
-            >
-              ✕
-            </button>
+          <div className="dh-sidebar-brand-block">
+            <span className="dh-brand-mark" aria-hidden="true">MD</span>
+            <div style={{ minWidth: 0 }}>
+              <div className="vc-sidebar-brand dh-sidebar-brand-text">MiniDevHub</div>
+              <div className="dh-sidebar-brand-sub">Tài liệu · Mã nguồn · Nền tảng</div>
+            </div>
           </div>
+          <button
+            type="button"
+            className="vc-sidebar-close"
+            onClick={() => setMobileNavOpen(false)}
+            aria-label="Đóng menu"
+          >
+            <CloseIcon />
+          </button>
         </div>
 
         <nav className="vc-sidebar-nav">
@@ -305,51 +374,63 @@ function AppInner() {
             />
           </div>
 
-          <button
-            type="button"
-            className="dh-nav-group-btn"
-            aria-expanded={isCoreOpen}
-            onClick={() => setOpenGroups((prev) => ({ ...prev, core: !prev.core }))}
-          >
-            <span>Chức năng chính</span>
-            <span>{isCoreOpen ? '▾' : '▸'}</span>
-          </button>
-          {isCoreOpen && filteredNav.map((item) => (
+          <div className="dh-sidebar-group">
             <button
-              key={item.key}
               type="button"
-              className={`vc-nav-item ${route.view === item.key ? 'active' : ''}`}
-              onClick={() => navigate(item.path)}
-              title={item.label}
+              className="dh-nav-group-btn"
+              aria-expanded={isCoreOpen}
+              onClick={() => setOpenGroups((prev) => ({ ...prev, core: !prev.core }))}
             >
-              <span className="dh-nav-code" aria-hidden="true">{item.code}</span>
-              <span className="dh-nav-label">{item.label}</span>
-              {item.key === 'docs' && overview ? (
-                <span className="dh-nav-badge">{overview.totalDocs}</span>
-              ) : item.key === 'git-history' && overview ? (
-                <span className="dh-nav-badge">{overview.totalCommits}</span>
-              ) : item.key === 'platform-lib' && overview ? (
-                <span className="dh-nav-badge">{overview.totalApps}</span>
-              ) : null}
+              <span className="dh-nav-group-label-wrap">
+                <span className="dh-nav-group-ico" aria-hidden="true"><LayersIcon /></span>
+                <span>Chức năng chính</span>
+              </span>
+              <span className="dh-nav-group-chev" aria-hidden="true">
+                {isCoreOpen ? <ChevronDownIcon /> : <ChevronRightIcon />}
+              </span>
             </button>
-          ))}
+            {isCoreOpen && filteredNav.map((item) => (
+              <button
+                key={item.key}
+                type="button"
+                className={`vc-nav-item ${route.view === item.key ? 'active' : ''}`}
+                onClick={() => navigate(item.path)}
+                title={item.label}
+              >
+                <span className="dh-nav-code" aria-hidden="true">{item.code}</span>
+                <span className="dh-nav-label">{item.label}</span>
+                {item.key === 'docs' && overview ? (
+                  <span className="dh-nav-badge">{overview.totalDocs}</span>
+                ) : item.key === 'git-history' && overview ? (
+                  <span className="dh-nav-badge">{overview.totalCommits}</span>
+                ) : item.key === 'platform-lib' && overview ? (
+                  <span className="dh-nav-badge">{overview.totalApps}</span>
+                ) : null}
+              </button>
+            ))}
+          </div>
 
-          <div className="dh-sidebar-docs-block">
+          <div className="dh-sidebar-group dh-sidebar-docs-block">
             <button
               type="button"
               className="dh-nav-group-btn"
               aria-expanded={isDocsOpen}
               onClick={() => setOpenGroups((prev) => ({ ...prev, docs: !prev.docs }))}
             >
-              <span>{hasSidebarFilter ? 'Tài liệu tìm thấy' : 'Tài liệu xem nhanh'}</span>
-              <span>{isDocsOpen ? '▾' : '▸'}</span>
+              <span className="dh-nav-group-label-wrap">
+                <span className="dh-nav-group-ico" aria-hidden="true"><BookOpenIcon /></span>
+                <span>{hasSidebarFilter ? 'Tài liệu tìm thấy' : 'Tài liệu xem nhanh'}</span>
+              </span>
+              <span className="dh-nav-group-chev" aria-hidden="true">
+                {isDocsOpen ? <ChevronDownIcon /> : <ChevronRightIcon />}
+              </span>
             </button>
             {isDocsOpen && filteredSidebarDocs.map((doc) => (
               <button
                 key={doc.slug}
                 type="button"
                 className={`vc-nav-item ${route.slug === doc.slug ? 'active' : ''}`}
-                style={{ fontSize: '12.5px', minHeight: '34px', padding: '7px 12px' }}
+                style={{ fontSize: '13px', minHeight: '36px', padding: '7px 10px' }}
                 onClick={() => navigate(`/docs/${doc.slug}`)}
                 title={doc.title}
               >
@@ -375,11 +456,10 @@ function AppInner() {
             >
               Tài khoản & quyền riêng tư
             </button>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '11.5px', color: '#94a3b8', gap: '6px' }}>
-              <a href={ssoPortalUrl} target="_blank" rel="noreferrer" style={{ color: '#93c5fd', textDecoration: 'none', fontWeight: 600 }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '12px', gap: '6px' }}>
+              <a href={ssoPortalUrl} target="_blank" rel="noreferrer" className="dh-sidebar-portal-link">
                 ← Cổng ứng dụng
               </a>
-              
             </div>
           </div>
         </div>
@@ -395,17 +475,18 @@ function AppInner() {
               aria-label="Mở menu"
               aria-expanded={mobileNavOpen}
             >
-              ☰
+              <MenuIcon />
             </button>
             <button
               type="button"
-              className="vc-btn dh-desktop-toggle"
+              className="vc-sidebar-toggle-btn dh-desktop-toggle"
               onClick={() => setSidebarCollapsed((c) => !c)}
-              title={sidebarCollapsed ? 'Mở menu trái' : 'Thu gọn menu trái'}
-              aria-label={sidebarCollapsed ? 'Mở menu trái' : 'Thu gọn menu trái'}
+              title={sidebarCollapsed ? 'Mở rộng menu trái' : 'Thu gọn menu trái'}
+              aria-label={sidebarCollapsed ? 'Mở rộng menu trái' : 'Thu gọn menu trái'}
             >
-              {sidebarCollapsed ? '☰' : '⇄'}
+              {sidebarCollapsed ? <PanelLeftOpenIcon /> : <PanelLeftCloseIcon />}
             </button>
+            <VinaAppSwitcherButton />
             <button
               type="button"
               className="dh-brand-btn"
@@ -422,29 +503,32 @@ function AppInner() {
             </div>
           </div>
 
-          <div className="dh-topbar-sub">
-            <VinaLanguageSwitcher />
+          <div className="vc-topbar-actions dh-topbar-sub">
             <button
               type="button"
-              className="vc-btn"
+              className="vc-tb-btn"
               onClick={() => setCmdOpen(true)}
               title="Tìm nhanh (Ctrl+K)"
             >
-              Tìm nhanh
+              <SearchIcon />
+              <span className="dh-tb-label">Tìm nhanh</span>
             </button>
+            <VinaNotifBell />
+            <VinaLanguageSwitcher />
             <button
               type="button"
-              className="vc-btn vc-btn-primary"
+              className="vc-btn vc-btn-primary dh-user-btn"
               onClick={() => {
                 setAccessModalTab('login');
                 setAccessModalOpen(true);
               }}
               title="Thông tin Tài khoản & Tổ chức MiniSSO"
             >
-              {userDisplayText}
+              <span className="dh-user-text">{userDisplayText}</span>
             </button>
-            <button type="button" className="vc-btn" onClick={handleLogout}>
-              Đăng xuất
+            <button type="button" className="vc-btn dh-logout-btn" onClick={handleLogout} title="Đăng xuất">
+              <LogOutIcon />
+              <span className="dh-tb-label">Đăng xuất</span>
             </button>
           </div>
         </header>
@@ -556,7 +640,6 @@ function AppInner() {
           {toast}
         </div>
       ) : null}
-      </div>
     </div>
   );
 }

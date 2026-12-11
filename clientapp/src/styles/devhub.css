@@ -1,26 +1,92 @@
+/* ==========================================================================
+   MiniDevHub — VinaCore UI/UX Pro Max 1-Sidebar + Topbar Hub (Light #00703c)
+   ========================================================================== */
+.vc-sidebar {
+  width: 260px;
+  flex: 0 0 260px;
+  background: #ffffff;
+  color: #0f172a;
+  border-right: 1px solid #e2e8f0;
+  height: 100dvh;
+  position: sticky;
+  top: 0;
+  transition: width 0.18s ease, flex-basis 0.18s ease;
+}
+
+.vc-sidebar-header {
+  padding: 14px;
+  border-bottom: 1px solid #e2e8f0;
+  gap: 8px;
+}
+
+.dh-sidebar-brand-block {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.dh-sidebar-brand-text {
+  font-weight: 800;
+  font-size: 15px;
+  color: #0f172a;
+  line-height: 1.2;
+}
+
+.dh-sidebar-brand-sub {
+  font-size: 11px;
+  color: #64748b;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.vc-sidebar-close {
+  background: #f1f5f9;
+  color: #334155;
+  border: 1px solid #e2e8f0;
+  width: 34px;
+  height: 34px;
+}
+
+.vc-sidebar-close:hover {
+  background: #e2e8f0;
+  color: #0f172a;
+}
+
+.vc-sidebar-nav {
+  padding: 10px;
+}
+
 .dh-sidebar-search-wrap {
-  padding: 10px 12px 6px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 2px 2px 10px;
+  border-bottom: 1px solid #f1f5f9;
+  margin-bottom: 8px;
 }
 
 .dh-sidebar-search {
   width: 100%;
   padding: 7px 10px;
   border-radius: 8px;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  background: rgba(255, 255, 255, 0.08);
-  color: #f8fafc;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: #0f172a;
   font-size: 13px;
   outline: none;
+  min-height: 36px;
 }
 
 .dh-sidebar-search::placeholder {
-  color: #94a3b8;
+  color: #64748b;
 }
 
 .dh-sidebar-search:focus {
-  border-color: #60a5fa;
-  background: rgba(255, 255, 255, 0.12);
+  border-color: #00703c;
+  background: #ffffff;
+}
+
+.dh-sidebar-group {
+  margin-top: 6px;
 }
 
 .dh-nav-group-label {
@@ -28,8 +94,89 @@
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: #94a3b8;
+  color: #64748b;
   padding: 10px 12px 4px;
+}
+
+.dh-nav-group-btn {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  background: #f8fafc;
+  border: 0;
+  border-left: 3px solid #00703c;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 700;
+  color: #0f172a;
+  padding: 8px 10px;
+  min-height: 38px;
+  text-align: left;
+  margin-bottom: 4px;
+  transition: background 0.14s ease, color 0.14s ease;
+}
+
+.dh-nav-group-btn:hover {
+  background: #ecfdf5;
+  color: #00703c;
+}
+
+.dh-nav-group-label-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.dh-nav-group-ico {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  color: #00703c;
+}
+
+.dh-nav-group-chev {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  min-height: 28px;
+  border-radius: 6px;
+  color: #64748b;
+  flex-shrink: 0;
+}
+
+.dh-nav-group-btn:hover .dh-nav-group-chev {
+  color: #00703c;
+}
+
+.vc-nav-item {
+  color: #334155;
+  font-size: 13.5px;
+  font-weight: 500;
+  padding: 8px 10px;
+  min-height: 38px;
+  margin-bottom: 2px;
+  transition: background 0.12s ease, color 0.12s ease;
+}
+
+.vc-nav-item:hover {
+  background: #f1f5f9;
+  color: #00703c;
+  font-weight: 600;
+}
+
+.vc-nav-item.active {
+  background: #ecfdf5;
+  color: #00703c;
+  font-weight: 700;
+  box-shadow: inset 3px 0 0 #00703c;
 }
 
 .dh-nav-badge {
@@ -38,16 +185,45 @@
   font-weight: 700;
   padding: 1px 7px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.12);
-  color: #e2e8f0;
+  background: #f1f5f9;
+  color: #334155;
+  border: 1px solid #e2e8f0;
 }
 
+.vc-nav-item.active .dh-nav-badge {
+  background: #d1fae5;
+  color: #005a30;
+  border-color: #a7f3d0;
+}
+
+.vc-topbar-actions,
 .dh-topbar-sub {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
   max-width: 100%;
+}
+
+.vc-sidebar-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #0f172a;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.vc-sidebar-toggle-btn:hover {
+  background: #ecfdf5;
+  border-color: #a7f3d0;
+  color: #00703c;
 }
 
 .dh-brand-btn {
@@ -65,13 +241,14 @@
 .dh-brand-mark {
   display: inline-grid;
   place-items: center;
-  width: 30px;
-  height: 30px;
-  border-radius: 8px;
-  background: var(--vc-navy);
-  color: #38bdf8;
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  background: linear-gradient(135deg, #008a4a, #00703c);
+  color: #ffffff;
   font-size: 12px;
   font-weight: 800;
+  flex-shrink: 0;
 }
 
 .dh-brand-name {
@@ -108,36 +285,22 @@
   text-overflow: ellipsis;
 }
 
-.dh-collapse-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 30px;
-  height: 30px;
-  border-radius: 8px;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  background: rgba(255, 255, 255, 0.08);
-  color: #e2e8f0;
-  cursor: pointer;
-  font-size: 13px;
-  font-weight: 700;
-}
-
-.dh-collapse-btn:hover {
-  background: rgba(255, 255, 255, 0.18);
-}
-
 .dh-nav-code {
   display: inline-grid;
   place-items: center;
   width: 24px;
   height: 24px;
   border-radius: 6px;
-  background: rgba(255, 255, 255, 0.1);
-  color: #93c5fd;
+  background: #f1f5f9;
+  color: #00703c;
   font-size: 10.5px;
   font-weight: 800;
   flex: 0 0 24px;
+}
+
+.vc-nav-item.active .dh-nav-code {
+  background: #00703c;
+  color: #ffffff;
 }
 
 .dh-nav-label {
@@ -148,7 +311,28 @@
 
 .dh-sidebar-footer {
   padding: 12px;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-top: 1px solid #e2e8f0;
+  background: #f8fafc;
+}
+
+.dh-sidebar-portal-link {
+  color: #00703c;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.dh-sidebar-portal-link:hover {
+  text-decoration: underline;
+}
+
+.dh-user-btn {
+  max-width: 220px;
+}
+
+.dh-user-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 @media (min-width: 1025px) {
@@ -166,32 +350,9 @@
 }
 
 @media (max-width: 1024px) {
-  .dh-desktop-toggle,
-  .dh-collapse-btn {
+  .dh-desktop-toggle {
     display: none;
   }
-}
-
-.dh-nav-group-btn {
-  width: 100%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-  background: transparent;
-  border: 0;
-  cursor: pointer;
-  font-size: 11px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: #94a3b8;
-  padding: 8px 12px;
-  min-height: 38px;
-  text-align: left;
-}
-.dh-nav-group-btn:hover {
-  color: #ffffff;
 }
 
 .dh-page-subbar {
@@ -533,8 +694,13 @@
 }
 
 @media (max-width: 1024px) {
-  .dh-collapse-btn {
-    display: none;
+  .vc-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    height: 100dvh;
+    z-index: 1200;
   }
   .vc-sidebar.collapsed {
     width: min(290px, 84vw);
@@ -542,11 +708,11 @@
   }
   .vc-sidebar.collapsed .vc-sidebar-header {
     justify-content: space-between;
-    padding: 16px;
+    padding: 14px;
   }
   .vc-sidebar.collapsed .vc-nav-item {
     justify-content: flex-start;
-    padding: 10px 12px;
+    padding: 9px 10px;
   }
   .vc-sidebar.collapsed .dh-sidebar-brand-text,
   .vc-sidebar.collapsed .dh-sidebar-search-wrap,
@@ -571,11 +737,15 @@
 
 @media (max-width: 768px) {
   .dh-crumb-group,
-  .dh-crumb-sep {
+  .dh-crumb-sep,
+  .dh-topbar-crumb,
+  .dh-tb-label,
+  .vc-tb-btn-label {
     display: none;
   }
-  .dh-topbar-crumb {
-    padding-left: 6px;
+  .dh-user-btn {
+    max-width: 135px;
+    padding: 6px 10px;
   }
   .dh-profile-grid {
     grid-template-columns: 1fr;
@@ -588,32 +758,33 @@
   }
 }
 
-/* Shell: App Rail 58px + shell */
-.dh-app-row {
-  display: flex;
-  width: 100%;
-  max-width: 100%;
-  min-height: 100dvh;
-  overflow-x: clip;
-}
-
-/* Topbar chuẩn SkyCS */
+/* Sticky Clean White Topbar — VinaCore UI/UX Pro Max (#00703c) */
 .vc-topbar {
-  background: #ffffff;
-  color: #0e223d;
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: rgba(255, 255, 255, 0.96);
+  color: #0f172a;
   border-bottom: 1px solid #e2e8f0;
+  padding: 10px 20px;
 }
 .vc-topbar .dh-brand-btn,
 .vc-topbar .dh-brand-name,
 .vc-topbar .dh-crumb-label {
-  color: #0e223d;
+  color: #0f172a;
 }
 .vc-topbar .dh-brand-mark {
-  background: #00703c;
+  background: linear-gradient(135deg, #008a4a, #00703c);
   color: #ffffff;
 }
+.vc-btn-primary,
 .vc-topbar .vc-btn-primary {
   background: #00703c;
   border-color: #00703c;
   color: #ffffff;
+}
+.vc-btn-primary:hover:not(:disabled),
+.vc-topbar .vc-btn-primary:hover:not(:disabled) {
+  background: #005a30;
+  border-color: #005a30;
 }
