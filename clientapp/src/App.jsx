@@ -15,6 +15,7 @@ import { DocsCatalogPage } from './components/DocsCatalogPage.jsx';
 import { GitHistoryPage } from './components/GitHistoryPage.jsx';
 import { PlatformLibPage } from './components/PlatformLibPage.jsx';
 import { ReleaseNotesPage } from './components/ReleaseNotesPage.jsx';
+import { ReleaseNoteDetailPage } from './components/ReleaseNoteDetailPage.jsx';
 import { ConsentAccessModal } from './components/ConsentAccessModal.jsx';
 
 const MenuIcon = () => (
@@ -98,6 +99,10 @@ function parseRoute(pathname) {
   if (path === '/docs') return { view: 'docs', slug: null };
   if (path === '/git-history') return { view: 'git-history', slug: null };
   if (path === '/platform-lib') return { view: 'platform-lib', slug: null };
+  if (path === '/release-notes/new') return { view: 'release-notes-detail', slug: null, releaseId: 'new' };
+  if (path.startsWith('/release-notes/')) {
+    return { view: 'release-notes-detail', slug: null, releaseId: decodeURIComponent(path.slice('/release-notes/'.length)) };
+  }
   if (path === '/release-notes') return { view: 'release-notes', slug: null };
   return { view: 'overview', slug: null };
 }
@@ -306,8 +311,13 @@ function AppInner() {
     return all.filter((x) => x.title.toLowerCase().includes(q) || x.sub.toLowerCase().includes(q)).slice(0, 14);
   }, [cmdQuery, quickDocs]);
 
-  const currentNav = NAV_ITEMS.find((n) => n.key === route.view) || NAV_ITEMS[0];
-  const currentBreadcrumbLabel = route.view === 'docs' && route.slug ? route.slug : currentNav.label;
+  const activeNavKey = route.view === 'release-notes-detail' ? 'release-notes' : route.view;
+  const currentNav = NAV_ITEMS.find((n) => n.key === activeNavKey) || NAV_ITEMS[0];
+  const currentBreadcrumbLabel = route.view === 'docs' && route.slug
+    ? route.slug
+    : route.view === 'release-notes-detail'
+      ? (route.releaseId === 'new' ? 'Tạo Release Note mới' : `Release Note #${route.releaseId}`)
+      : currentNav.label;
 
   const userDisplayText = session?.authenticated
     ? `${session.tenant ? `[${session.tenant}] ` : ''}${session.name || session.fullName || session.email || 'Tài khoản'}`
@@ -416,7 +426,7 @@ function AppInner() {
               <button
                 key={item.key}
                 type="button"
-                className={`vc-nav-item ${route.view === item.key ? 'active' : ''}`}
+                className={`vc-nav-item ${activeNavKey === item.key ? 'active' : ''}`}
                 onClick={() => navigate(item.path)}
                 title={item.label}
               >
@@ -573,7 +583,15 @@ function AppInner() {
           {route.view === 'git-history' ? <GitHistoryPage onToast={showToast} /> : null}
           {route.view === 'platform-lib' ? <PlatformLibPage onToast={showToast} /> : null}
           {route.view === 'release-notes' ? (
-            <ReleaseNotesPage refreshSignal={releaseRefresh} onToast={showToast} />
+            <ReleaseNotesPage refreshSignal={releaseRefresh} onNavigate={navigate} onToast={showToast} />
+          ) : null}
+          {route.view === 'release-notes-detail' ? (
+            <ReleaseNoteDetailPage
+              id={route.releaseId}
+              onNavigate={navigate}
+              onSaved={() => setReleaseRefresh((n) => n + 1)}
+              onToast={showToast}
+            />
           ) : null}
         </main>
       </div>

@@ -1,33 +1,14 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useVinaPageExport } from '../vinacore-ui/index.js';
 import { downloadExportFile } from '../utils/exportDownload.js';
-import { MarkdownViewer } from './MarkdownViewer.jsx';
 
-const EMPTY_FORM = {
-  id: null,
-  title: '',
-  waveTag: 'wave-4-platform',
-  targetApps: 'MiniDevHub, _platform',
-  platformVersion: 'v1.0.0',
-  summary: '',
-  highlightsMarkdown: '',
-  author: 'VinaCore Engineering',
-  status: 'Published'
-};
-
-export function ReleaseNotesPage({ refreshSignal, onToast }) {
+export function ReleaseNotesPage({ refreshSignal, onNavigate, onToast }) {
   const [query, setQuery] = useState('');
   const [wave, setWave] = useState('all');
   const [status, setStatus] = useState('all');
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(15);
   const [data, setData] = useState(null);
-  const [modalOpen, setModalOpen] = useState(false);
-  const [form, setForm] = useState(EMPTY_FORM);
-  const [viewing, setViewing] = useState(null);
-  const [busy, setBusy] = useState(false);
-  const formBackdropDown = useRef(false);
-  const viewBackdropDown = useRef(false);
 
   const loadData = () => {
     const params = new URLSearchParams({
@@ -48,48 +29,11 @@ export function ReleaseNotesPage({ refreshSignal, onToast }) {
   }, [query, wave, status, page, pageSize, refreshSignal]);
 
   const openCreate = () => {
-    setForm(EMPTY_FORM);
-    setModalOpen(true);
+    onNavigate?.('/release-notes/new');
   };
 
-  const openEdit = (item) => {
-    setForm({
-      id: item.id,
-      title: item.title,
-      waveTag: item.waveTag,
-      targetApps: item.targetApps,
-      platformVersion: item.platformVersion,
-      summary: item.summary,
-      highlightsMarkdown: item.highlightsMarkdown,
-      author: item.author,
-      status: item.status
-    });
-    setModalOpen(true);
-  };
-
-  const handleSave = async (e) => {
-    e.preventDefault();
-    setBusy(true);
-    try {
-      const isEdit = Boolean(form.id);
-      const url = isEdit ? `/api/release-notes/${encodeURIComponent(form.id)}` : '/api/release-notes';
-      const res = await fetch(url, {
-        method: isEdit ? 'PUT' : 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        credentials: 'include',
-        body: JSON.stringify(form)
-      });
-      const body = await res.json();
-      if (!res.ok) {
-        onToast?.(body.message || 'Không thể lưu Release Note.');
-        return;
-      }
-      setModalOpen(false);
-      onToast?.(isEdit ? `Đã cập nhật ${body.releaseCode}` : `Đã tạo mới ${body.releaseCode}`);
-      loadData();
-    } finally {
-      setBusy(false);
-    }
+  const openDetail = (item) => {
+    onNavigate?.(`/release-notes/${encodeURIComponent(item.id)}`);
   };
 
   const handleDelete = async (item) => {
@@ -188,7 +132,7 @@ export function ReleaseNotesPage({ refreshSignal, onToast }) {
       </div>
 
       <div className="vc-datagrid">
-        <div className="vc-table-wrap">
+        <div className="vc-table-wrap" data-no-row-detail="true">
           <table className="vc-table">
             <thead>
               <tr>
@@ -207,7 +151,7 @@ export function ReleaseNotesPage({ refreshSignal, onToast }) {
                 <tr><td colSpan="8" style={{ textAlign: 'center', padding: '20px', color: '#64748b' }}>Chưa có ghi chú phát hành nào.</td></tr>
               ) : (
                 data.items.map((r) => (
-                  <tr key={r.id}>
+                  <tr key={r.id} style={{ cursor: 'pointer' }} onClick={() => openDetail(r)}>
                     <td className="vc-cell-nowrap">
                       <span className="dh-sha">{r.releaseCode}</span>
                     </td>
@@ -217,7 +161,7 @@ export function ReleaseNotesPage({ refreshSignal, onToast }) {
                     <td>
                       <button
                         type="button"
-                        onClick={() => setViewing(r)}
+                        onClick={(e) => { e.stopPropagation(); openDetail(r); }}
                         style={{ background: 'none', border: 'none', padding: 0, textAlign: 'left', color: '#1d4ed8', fontWeight: 700, fontSize: '13.5px', cursor: 'pointer' }}
                       >
                         {r.title}
@@ -232,9 +176,9 @@ export function ReleaseNotesPage({ refreshSignal, onToast }) {
                       </span>
                     </td>
                     <td className="vc-cell-nowrap">{r.author}</td>
-                    <td className="vc-cell-nowrap">
+                    <td className="vc-cell-nowrap" onClick={(e) => e.stopPropagation()}>
                       <div style={{ display: 'flex', gap: '6px' }}>
-                        <button type="button" className="vc-btn" onClick={() => openEdit(r)}>Sửa</button>
+                        <button type="button" className="vc-btn" onClick={() => openDetail(r)}>Mở Editor</button>
                         <button type="button" className="vc-btn vc-btn-pdf" onClick={() => handleDelete(r)}>Xóa</button>
                       </div>
                     </td>
@@ -280,139 +224,6 @@ export function ReleaseNotesPage({ refreshSignal, onToast }) {
           </div>
         </div>
       </div>
-
-      {/* Create/Edit Modal */}
-      {modalOpen ? (
-        <div
-          className="vc-modal-backdrop"
-          role="dialog"
-          aria-modal="true"
-          onMouseDown={(e) => {
-            formBackdropDown.current = e.target === e.currentTarget;
-          }}
-          onClick={(e) => {
-            if (formBackdropDown.current && e.target === e.currentTarget) {
-              setModalOpen(false);
-            }
-            formBackdropDown.current = false;
-          }}
-        >
-          <div className="vc-modal">
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px' }}>
-              <h3 style={{ margin: 0, fontSize: '17px' }}>
-                {form.id ? 'Cập nhật Release Note' : 'Tạo Release Note Mới'}
-              </h3>
-              <button type="button" className="vc-btn" onClick={() => setModalOpen(false)}>Đóng</button>
-            </div>
-            <form onSubmit={handleSave} style={{ display: 'grid', gap: '10px' }}>
-              <label style={{ display: 'grid', gap: '4px', fontSize: '13px', fontWeight: 600 }}>
-                Tiêu đề phát hành
-                <input
-                  type="text"
-                  className="vc-input"
-                  value={form.title}
-                  onChange={(e) => setForm((f) => ({ ...f, title: e.target.value }))}
-                  required
-                />
-              </label>
-              <div className="vc-grid-2 vc-form-grid">
-                <label style={{ display: 'grid', gap: '4px', fontSize: '13px', fontWeight: 600 }}>
-                  Đợt (WaveTag)
-                  <select className="vc-select" value={form.waveTag} onChange={(e) => setForm((f) => ({ ...f, waveTag: e.target.value }))}>
-                    <option value="wave-4-platform">wave-4-platform</option>
-                    <option value="wave-3-enterprise">wave-3-enterprise</option>
-                    <option value="wave-2-react-spa">wave-2-react-spa</option>
-                    <option value="wave-1-export-auth">wave-1-export-auth</option>
-                  </select>
-                </label>
-                <label style={{ display: 'grid', gap: '4px', fontSize: '13px', fontWeight: 600 }}>
-                  Trạng thái
-                  <select className="vc-select" value={form.status} onChange={(e) => setForm((f) => ({ ...f, status: e.target.value }))}>
-                    <option value="Published">Published</option>
-                    <option value="Verified">Verified</option>
-                    <option value="Draft">Draft</option>
-                  </select>
-                </label>
-              </div>
-              <div className="vc-grid-2 vc-form-grid">
-                <label style={{ display: 'grid', gap: '4px', fontSize: '13px', fontWeight: 600 }}>
-                  Phạm vi App
-                  <input
-                    type="text"
-                    className="vc-input"
-                    value={form.targetApps}
-                    onChange={(e) => setForm((f) => ({ ...f, targetApps: e.target.value }))}
-                  />
-                </label>
-                <label style={{ display: 'grid', gap: '4px', fontSize: '13px', fontWeight: 600 }}>
-                  Phiên bản Platform
-                  <input
-                    type="text"
-                    className="vc-input"
-                    value={form.platformVersion}
-                    onChange={(e) => setForm((f) => ({ ...f, platformVersion: e.target.value }))}
-                  />
-                </label>
-              </div>
-              <label style={{ display: 'grid', gap: '4px', fontSize: '13px', fontWeight: 600 }}>
-                Tóm tắt thay đổi
-                <textarea
-                  rows="3"
-                  className="vc-input"
-                  value={form.summary}
-                  onChange={(e) => setForm((f) => ({ ...f, summary: e.target.value }))}
-                  required
-                />
-              </label>
-              <label style={{ display: 'grid', gap: '4px', fontSize: '13px', fontWeight: 600 }}>
-                Chi tiết gạch đầu dòng (Markdown)
-                <textarea
-                  rows="4"
-                  className="vc-input"
-                  value={form.highlightsMarkdown}
-                  onChange={(e) => setForm((f) => ({ ...f, highlightsMarkdown: e.target.value }))}
-                />
-              </label>
-              <div style={{ display: 'flex', gap: '8px', justifyContent: 'flex-end' }}>
-                <button type="button" className="vc-btn" onClick={() => setModalOpen(false)}>Hủy</button>
-                <button type="submit" className="vc-btn vc-btn-primary" disabled={busy}>
-                  {busy ? 'Đang lưu...' : 'Lưu Release Note'}
-                </button>
-              </div>
-            </form>
-          </div>
-        </div>
-      ) : null}
-
-      {/* Detail Modal */}
-      {viewing ? (
-        <div
-          className="vc-modal-backdrop"
-          role="dialog"
-          aria-modal="true"
-          onMouseDown={(e) => {
-            viewBackdropDown.current = e.target === e.currentTarget;
-          }}
-          onClick={(e) => {
-            if (viewBackdropDown.current && e.target === e.currentTarget) {
-              setViewing(null);
-            }
-            viewBackdropDown.current = false;
-          }}
-        >
-          <div className="vc-modal">
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px' }}>
-              <span className="dh-sha">{viewing.releaseCode}</span>
-              <button type="button" className="vc-btn" onClick={() => setViewing(null)}>Đóng</button>
-            </div>
-            <h3 style={{ margin: '0 0 8px', fontSize: '17px' }}>{viewing.title}</h3>
-            <p style={{ margin: '0 0 10px', fontSize: '13.5px', color: '#334155' }}>{viewing.summary}</p>
-            <div style={{ padding: '10px', background: '#f8fafc', borderRadius: '8px', border: '1px solid #e2e8f0' }}>
-              <MarkdownViewer content={viewing.highlightsMarkdown} />
-            </div>
-          </div>
-        </div>
-      ) : null}
     </div>
   );
 }
