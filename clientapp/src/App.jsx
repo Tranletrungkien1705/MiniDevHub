@@ -326,37 +326,6 @@ function AppInner() {
   const ssoPortalUrl = session?.ssoPortalUrl || 'https://minisso-pw2f.onrender.com/portal';
   const ssoRegisterUrl = session?.ssoRegisterUrl || 'https://minisso-pw2f.onrender.com/register';
 
-  if (!session.checked || (!session.authenticated && (!ssoError || ssoRetrying))) {
-    return (
-      <div style={{ minHeight: '100dvh', display: 'grid', placeItems: 'center', background: '#0f172a', padding: 20 }}>
-        <div style={{ maxWidth: 420, width: '100%', textAlign: 'center', padding: 28, background: '#1e293b', color: '#f8fafc', borderRadius: 16, border: '1px solid rgba(148,163,184,0.25)' }}>
-          <div className="dh-brand-mark" style={{ margin: '0 auto 12px', width: 44, height: 44, fontSize: 15 }}>MD</div>
-          <h2 style={{ margin: '0 0 8px', fontSize: 18, fontWeight: 800 }}>MiniDevHub · Đang chuyển tới MiniSSO</h2>
-          <p style={{ margin: 0, color: '#94a3b8', fontSize: 14 }}>Đang đồng bộ phiên đăng nhập tập trung MiniSSO...</p>
-        </div>
-      </div>
-    );
-  }
-
-  if (!session.authenticated) {
-    return (
-      <div style={{ minHeight: '100dvh', display: 'grid', placeItems: 'center', background: '#0f172a', padding: 20 }}>
-        <div style={{ maxWidth: 460, width: '100%', textAlign: 'center', padding: 28, background: '#1e293b', color: '#f8fafc', borderRadius: 16, border: '1px solid rgba(148,163,184,0.25)' }}>
-          <div className="dh-brand-mark" style={{ margin: '0 auto 12px', width: 44, height: 44, fontSize: 15 }}>MD</div>
-          <h2 style={{ margin: '0 0 8px', fontSize: 19, fontWeight: 800 }}>Đăng nhập tập trung MiniSSO</h2>
-          <p style={{ margin: '0 0 18px', color: '#cbd5e1', fontSize: 14, lineHeight: 1.5 }}>
-            Phiên đăng nhập chưa hoàn tất ({ssoError}). Vui lòng xác thực tập trung qua MiniSSO.
-          </p>
-          <div style={{ display: 'flex', gap: 10, justifyContent: 'center', flexWrap: 'wrap' }}>
-            <button type="button" className="vc-btn vc-btn-primary" onClick={startSsoLogin}>
-              Đăng nhập qua MiniSSO
-            </button>
-          </div>
-        </div>
-      </div>
-    );
-  }
-
   const skyGroups = useMemo(() => {
     const coreDocs = quickDocs.filter((d) => d.docType === 'core').slice(0, 6);
     const docsItems = [
@@ -411,6 +380,37 @@ function AppInner() {
       }
     ];
   }, [quickDocs, overview]);
+
+  if (!session.checked || (!session.authenticated && (!ssoError || ssoRetrying))) {
+    return (
+      <div style={{ minHeight: '100dvh', display: 'grid', placeItems: 'center', background: '#0f172a', padding: 20 }}>
+        <div style={{ maxWidth: 420, width: '100%', textAlign: 'center', padding: 28, background: '#1e293b', color: '#f8fafc', borderRadius: 16, border: '1px solid rgba(148,163,184,0.25)' }}>
+          <div className="dh-brand-mark" style={{ margin: '0 auto 12px', width: 44, height: 44, fontSize: 15 }}>MD</div>
+          <h2 style={{ margin: '0 0 8px', fontSize: 18, fontWeight: 800 }}>MiniDevHub · Đang chuyển tới MiniSSO</h2>
+          <p style={{ margin: 0, color: '#94a3b8', fontSize: 14 }}>Đang đồng bộ phiên đăng nhập tập trung MiniSSO...</p>
+        </div>
+      </div>
+    );
+  }
+
+  if (!session.authenticated) {
+    return (
+      <div style={{ minHeight: '100dvh', display: 'grid', placeItems: 'center', background: '#0f172a', padding: 20 }}>
+        <div style={{ maxWidth: 460, width: '100%', textAlign: 'center', padding: 28, background: '#1e293b', color: '#f8fafc', borderRadius: 16, border: '1px solid rgba(148,163,184,0.25)' }}>
+          <div className="dh-brand-mark" style={{ margin: '0 auto 12px', width: 44, height: 44, fontSize: 15 }}>MD</div>
+          <h2 style={{ margin: '0 0 8px', fontSize: 19, fontWeight: 800 }}>Đăng nhập tập trung MiniSSO</h2>
+          <p style={{ margin: '0 0 18px', color: '#cbd5e1', fontSize: 14, lineHeight: 1.5 }}>
+            Phiên đăng nhập chưa hoàn tất ({ssoError}). Vui lòng xác thực tập trung qua MiniSSO.
+          </p>
+          <div style={{ display: 'flex', gap: 10, justifyContent: 'center', flexWrap: 'wrap' }}>
+            <button type="button" className="vc-btn vc-btn-primary" onClick={startSsoLogin}>
+              Đăng nhập qua MiniSSO
+            </button>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   const activeSkyKey = route.view === 'docs' && route.slug ? `doc:${route.slug}` : activeNavKey;
   const showPageExport = Boolean(exportConfig?.onExportExcel || exportConfig?.onExportPdf);
