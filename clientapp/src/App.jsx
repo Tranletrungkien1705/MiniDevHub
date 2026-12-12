@@ -5,11 +5,11 @@ import {
   VinaPageExportProvider,
   VinaI18nProvider,
   VinaLanguageSwitcher,
-  VinaAppSwitcherButton,
   VinaNotifBell,
   VinaRowDetailHost,
   useVinaPageExportContext
 } from './vinacore-ui/index.js';
+import { VinaSkyTopbar } from './vinacore-ui/components/VinaSkyTopbar.jsx';
 import { OverviewPage } from './components/OverviewPage.jsx';
 import { DocsCatalogPage } from './components/DocsCatalogPage.jsx';
 import { GitHistoryPage } from './components/GitHistoryPage.jsx';
@@ -357,186 +357,77 @@ function AppInner() {
     );
   }
 
-  const hasSidebarFilter = Boolean(sidebarSearch.trim());
-  const isCoreOpen = hasSidebarFilter || Boolean(openGroups.core);
-  const isDocsOpen = hasSidebarFilter || Boolean(openGroups.docs);
+  const skyGroups = useMemo(() => {
+    const coreDocs = quickDocs.filter((d) => d.docType === 'core').slice(0, 6);
+    const docsItems = [
+      {
+        id: 'docs',
+        label: 'Kho tài liệu & bản thiết kế',
+        to: '/docs',
+        badge: overview?.totalDocs ?? null
+      },
+      ...coreDocs.map((doc) => ({
+        id: `doc:${doc.slug}`,
+        label: doc.docType === 'blueprint' ? `Thiết kế: ${doc.appName}` : doc.title,
+        to: `/docs/${doc.slug}`
+      }))
+    ];
+
+    return [
+      {
+        id: 'overview',
+        label: 'Tổng quan',
+        direct: true,
+        items: [{ id: 'overview', label: 'Trang tổng quan', to: '/' }]
+      },
+      {
+        id: 'docs-group',
+        label: 'Tài liệu',
+        items: docsItems
+      },
+      {
+        id: 'platform-group',
+        label: 'Mã nguồn & Nền tảng',
+        items: [
+          {
+            id: 'git-history',
+            label: 'Lịch sử thay đổi mã nguồn',
+            to: '/git-history',
+            badge: overview?.totalCommits ?? null
+          },
+          {
+            id: 'platform-lib',
+            label: 'Thư viện dùng chung',
+            to: '/platform-lib',
+            badge: overview?.totalApps ?? null
+          }
+        ]
+      },
+      {
+        id: 'release-notes',
+        label: 'Phát hành',
+        direct: true,
+        items: [{ id: 'release-notes', label: 'Nhật ký phát hành', to: '/release-notes' }]
+      }
+    ];
+  }, [quickDocs, overview]);
+
+  const activeSkyKey = route.view === 'docs' && route.slug ? `doc:${route.slug}` : activeNavKey;
   const showPageExport = Boolean(exportConfig?.onExportExcel || exportConfig?.onExportPdf);
 
   return (
-    <div className={`vc-shell ${sidebarCollapsed ? 'sidebar-collapsed' : ''}`}>
+    <div className="vsky-shell">
       <VinaRowDetailHost />
-      {mobileNavOpen ? (
-        <div
-          className="vc-mobile-backdrop mobile-nav-backdrop"
-          onClick={() => setMobileNavOpen(false)}
-          aria-hidden="true"
-        />
-      ) : null}
-
-      <aside
-        className={`vc-sidebar ${sidebarCollapsed ? 'collapsed' : ''} ${mobileNavOpen ? 'mobile-open' : ''}`}
-        aria-label="Thanh điều hướng chính"
-      >
-        <div className="vc-sidebar-header">
-          <div className="dh-sidebar-brand-block">
-            <span className="dh-brand-mark" aria-hidden="true">MD</span>
-            <div style={{ minWidth: 0 }}>
-              <div className="vc-sidebar-brand dh-sidebar-brand-text">MiniDevHub</div>
-              <div className="dh-sidebar-brand-sub">Tài liệu · Mã nguồn · Nền tảng</div>
-            </div>
-          </div>
-          <button
-            type="button"
-            className="vc-sidebar-close"
-            onClick={() => setMobileNavOpen(false)}
-            aria-label="Đóng menu"
-          >
-            <CloseIcon />
-          </button>
-        </div>
-
-        <nav className="vc-sidebar-nav">
-          <div className="dh-sidebar-search-wrap">
-            <input
-              type="search"
-              className="dh-sidebar-search"
-              value={sidebarSearch}
-              onChange={(e) => setSidebarSearch(e.target.value)}
-              placeholder="Tìm nhanh trong menu..."
-              aria-label="Lọc nhanh menu bên trái"
-            />
-          </div>
-
-          <div className="dh-sidebar-group">
-            <button
-              type="button"
-              className="dh-nav-group-btn"
-              aria-expanded={isCoreOpen}
-              onClick={() => setOpenGroups((prev) => ({ ...prev, core: !prev.core }))}
-            >
-              <span className="dh-nav-group-label-wrap">
-                <span className="dh-nav-group-ico" aria-hidden="true"><LayersIcon /></span>
-                <span>Chức năng chính</span>
-              </span>
-              <span className="dh-nav-group-chev" aria-hidden="true">
-                {isCoreOpen ? <ChevronDownIcon /> : <ChevronRightIcon />}
-              </span>
-            </button>
-            {isCoreOpen && filteredNav.map((item) => (
-              <button
-                key={item.key}
-                type="button"
-                className={`vc-nav-item ${activeNavKey === item.key ? 'active' : ''}`}
-                onClick={() => navigate(item.path)}
-                title={item.label}
-              >
-                <span className="dh-nav-code" aria-hidden="true">{item.code}</span>
-                <span className="dh-nav-label">{item.label}</span>
-                {item.key === 'docs' && overview ? (
-                  <span className="dh-nav-badge">{overview.totalDocs}</span>
-                ) : item.key === 'git-history' && overview ? (
-                  <span className="dh-nav-badge">{overview.totalCommits}</span>
-                ) : item.key === 'platform-lib' && overview ? (
-                  <span className="dh-nav-badge">{overview.totalApps}</span>
-                ) : null}
-              </button>
-            ))}
-          </div>
-
-          <div className="dh-sidebar-group dh-sidebar-docs-block">
-            <button
-              type="button"
-              className="dh-nav-group-btn"
-              aria-expanded={isDocsOpen}
-              onClick={() => setOpenGroups((prev) => ({ ...prev, docs: !prev.docs }))}
-            >
-              <span className="dh-nav-group-label-wrap">
-                <span className="dh-nav-group-ico" aria-hidden="true"><BookOpenIcon /></span>
-                <span>{hasSidebarFilter ? 'Tài liệu tìm thấy' : 'Tài liệu xem nhanh'}</span>
-              </span>
-              <span className="dh-nav-group-chev" aria-hidden="true">
-                {isDocsOpen ? <ChevronDownIcon /> : <ChevronRightIcon />}
-              </span>
-            </button>
-            {isDocsOpen && filteredSidebarDocs.map((doc) => (
-              <button
-                key={doc.slug}
-                type="button"
-                className={`vc-nav-item ${route.slug === doc.slug ? 'active' : ''}`}
-                style={{ fontSize: '13px', minHeight: '36px', padding: '7px 10px' }}
-                onClick={() => navigate(`/docs/${doc.slug}`)}
-                title={doc.title}
-              >
-                <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                  {doc.docType === 'blueprint' ? `Thiết kế: ${doc.appName}` : doc.title}
-                </span>
-              </button>
-            ))}
-          </div>
-        </nav>
-
-        <div className="dh-sidebar-footer">
-          <div style={{ display: 'grid', gap: '8px' }}>
-            <button
-              type="button"
-              className="vc-btn vc-btn-primary"
-              style={{ width: '100%' }}
-              onClick={() => {
-                setMobileNavOpen(false);
-                setAccessModalTab('login');
-                setAccessModalOpen(true);
-              }}
-            >
-              Tài khoản & quyền riêng tư
-            </button>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '12px', gap: '6px' }}>
-              <a href={ssoPortalUrl} target="_blank" rel="noreferrer" className="dh-sidebar-portal-link">
-                ← Cổng ứng dụng
-              </a>
-            </div>
-          </div>
-        </div>
-      </aside>
-
-      <div className="vc-main-wrap">
-        <header className="vc-topbar">
-          <div className="vc-topbar-left">
-            <button
-              type="button"
-              className="vc-hamburger-btn"
-              onClick={() => setMobileNavOpen((p) => !p)}
-              aria-label="Mở menu"
-              aria-expanded={mobileNavOpen}
-            >
-              <MenuIcon />
-            </button>
-            <button
-              type="button"
-              className="vc-sidebar-toggle-btn dh-desktop-toggle"
-              onClick={() => setSidebarCollapsed((c) => !c)}
-              title={sidebarCollapsed ? 'Mở rộng menu trái' : 'Thu gọn menu trái'}
-              aria-label={sidebarCollapsed ? 'Mở rộng menu trái' : 'Thu gọn menu trái'}
-            >
-              {sidebarCollapsed ? <PanelLeftOpenIcon /> : <PanelLeftCloseIcon />}
-            </button>
-            <VinaAppSwitcherButton />
-            <button
-              type="button"
-              className="dh-brand-btn"
-              onClick={() => navigate('/')}
-              title="Trang chủ MiniDevHub"
-            >
-              <span className="dh-brand-mark">MD</span>
-              <span className="dh-brand-name">MiniDevHub</span>
-            </button>
-            <div className="dh-topbar-crumb" aria-label="Vị trí hiện tại">
-              <span className="dh-crumb-group">{currentNav.group}</span>
-              <span className="dh-crumb-sep">/</span>
-              <strong className="dh-crumb-label">{currentBreadcrumbLabel}</strong>
-            </div>
-          </div>
-
-          <div className="vc-topbar-actions dh-topbar-sub">
+      <VinaSkyTopbar
+        brandName="MiniDevHub"
+        brandMark="MD"
+        showAppSwitcher={true}
+        onBrandClick={() => navigate('/')}
+        groups={skyGroups}
+        activeKey={activeSkyKey}
+        onNavigate={(it) => navigate(it.to)}
+        rightSlot={
+          <>
             <button
               type="button"
               className="vc-tb-btn"
@@ -563,38 +454,38 @@ function AppInner() {
               <LogOutIcon />
               <span className="dh-tb-label">Đăng xuất</span>
             </button>
-          </div>
-        </header>
+          </>
+        }
+      />
 
-        <main className="vc-main-content">
-          {showPageExport ? (
-            <div className="dh-page-subbar" role="toolbar" aria-label="Xuất dữ liệu màn hình hiện tại">
-              <span className="dh-subbar-title">{exportConfig?.title || currentBreadcrumbLabel}</span>
-              <VinaExportBar
-                onExportExcel={exportConfig?.onExportExcel}
-                onExportPdf={exportConfig?.onExportPdf}
-                excelLabel={exportConfig?.excelLabel || 'Xuất Excel (.xlsx)'}
-                pdfLabel={exportConfig?.pdfLabel || 'In / Tải PDF'}
-              />
-            </div>
-          ) : null}
-          {route.view === 'overview' ? <OverviewPage overview={overview} onNavigate={navigate} onToast={showToast} /> : null}
-          {route.view === 'docs' ? <DocsCatalogPage slug={route.slug} onNavigate={navigate} onToast={showToast} /> : null}
-          {route.view === 'git-history' ? <GitHistoryPage onToast={showToast} /> : null}
-          {route.view === 'platform-lib' ? <PlatformLibPage onToast={showToast} /> : null}
-          {route.view === 'release-notes' ? (
-            <ReleaseNotesPage refreshSignal={releaseRefresh} onNavigate={navigate} onToast={showToast} />
-          ) : null}
-          {route.view === 'release-notes-detail' ? (
-            <ReleaseNoteDetailPage
-              id={route.releaseId}
-              onNavigate={navigate}
-              onSaved={() => setReleaseRefresh((n) => n + 1)}
-              onToast={showToast}
+      <main className="vsky-main">
+        {showPageExport ? (
+          <div className="dh-page-subbar" role="toolbar" aria-label="Xuất dữ liệu màn hình hiện tại">
+            <span className="dh-subbar-title">{exportConfig?.title || currentBreadcrumbLabel}</span>
+            <VinaExportBar
+              onExportExcel={exportConfig?.onExportExcel}
+              onExportPdf={exportConfig?.onExportPdf}
+              excelLabel={exportConfig?.excelLabel || 'Xuất Excel (.xlsx)'}
+              pdfLabel={exportConfig?.pdfLabel || 'In / Tải PDF'}
             />
-          ) : null}
-        </main>
-      </div>
+          </div>
+        ) : null}
+        {route.view === 'overview' ? <OverviewPage overview={overview} onNavigate={navigate} onToast={showToast} /> : null}
+        {route.view === 'docs' ? <DocsCatalogPage slug={route.slug} onNavigate={navigate} onToast={showToast} /> : null}
+        {route.view === 'git-history' ? <GitHistoryPage onToast={showToast} /> : null}
+        {route.view === 'platform-lib' ? <PlatformLibPage onToast={showToast} /> : null}
+        {route.view === 'release-notes' ? (
+          <ReleaseNotesPage refreshSignal={releaseRefresh} onNavigate={navigate} onToast={showToast} />
+        ) : null}
+        {route.view === 'release-notes-detail' ? (
+          <ReleaseNoteDetailPage
+            id={route.releaseId}
+            onNavigate={navigate}
+            onSaved={() => setReleaseRefresh((n) => n + 1)}
+            onToast={showToast}
+          />
+        ) : null}
+      </main>
 
       <ConsentAccessModal
         open={accessModalOpen}

@@ -788,3 +788,21 @@
   background: #005a30;
   border-color: #005a30;
 }
+
+body {
+  background: #f3f6f5;
+}
+
+.vsky-main .dh-page-subbar {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.vsky-topbar-right .dh-user-btn,
+.vsky-topbar-right .dh-logout-btn {
+  height: 34px;
+  min-height: 34px;
+  padding: 0 11px;
+  font-size: 12.5px;
+  border-radius: 9px;
+}
