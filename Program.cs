@@ -1,6 +1,7 @@
 using System.IdentityModel.Tokens.Jwt;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.IdentityModel.Tokens;
 using MiniDevHub.Copilot;
@@ -92,7 +93,25 @@ builder.Services.AddAuthentication(options =>
     };
 });
 
-builder.Services.AddAuthorization();
+builder.Services.AddAuthorization(options =>
+{
+    // SEC-05 Global FallbackPolicy: mặc định yêu cầu đăng nhập cho mọi /api/* không đánh dấu AllowAnonymous
+    // (bảo vệ POST/PUT/DELETE /api/release-notes và mọi route ghi mới khỏi truy cập ẩn danh).
+    options.FallbackPolicy = new AuthorizationPolicyBuilder()
+        .RequireAssertion(ctx =>
+        {
+            if (ctx.User.Identity?.IsAuthenticated == true) return true;
+            var http = ctx.Resource as HttpContext;
+            if (http is null) return false;
+            var p = http.Request.Path;
+            if (!p.StartsWithSegments("/api")) return true;
+            return p.StartsWithSegments("/api/auth")
+                || p.StartsWithSegments("/api/v1/auth")
+                || p.StartsWithSegments("/api/v1/consent")
+                || p.StartsWithSegments("/api/v1/copilot");
+        })
+        .Build();
+});
 builder.Services.Configure<ForwardedHeadersOptions>(options =>
 {
     options.ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto | ForwardedHeaders.XForwardedHost;
@@ -253,12 +272,12 @@ static async Task<IResult> HandleLocalConsentAuthAsync(
 app.MapPost("/api/auth/login", HandleLocalConsentAuthAsync).AllowAnonymous();
 app.MapPost("/api/auth/register", HandleLocalConsentAuthAsync).AllowAnonymous();
 
-// Core Portal APIs
+// Core Portal APIs (công khai chỉ đọc cho trang tài liệu & danh mục hệ sinh thái)
 app.MapGet("/api/overview", (SnapshotCatalogService snapshots) =>
-    Results.Ok(snapshots.GetOverview()));
+    Results.Ok(snapshots.GetOverview())).AllowAnonymous();
 
 app.MapGet("/api/docs", (SnapshotCatalogService snapshots, string? category, string? q, int? page, int? pageSize) =>
-    Results.Ok(snapshots.SearchDocs(category, q, page ?? 1, pageSize ?? 15)));
+    Results.Ok(snapshots.SearchDocs(category, q, page ?? 1, pageSize ?? 15))).AllowAnonymous();
 
 app.MapGet("/api/docs/{slug}", (SnapshotCatalogService snapshots, string slug) =>
 {
@@ -266,7 +285,7 @@ app.MapGet("/api/docs/{slug}", (SnapshotCatalogService snapshots, string slug) =
     return detail is null
         ? Results.NotFound(new { error = "DOC_NOT_FOUND", message = $"Không tìm thấy tài liệu '{slug}'." })
         : Results.Ok(detail);
-});
+}).AllowAnonymous();
 
 app.MapGet("/api/git-history", (
     SnapshotCatalogService snapshots,
@@ -277,10 +296,10 @@ app.MapGet("/api/git-history", (
     string? q,
     int? page,
     int? pageSize) =>
-    Results.Ok(snapshots.QueryCommits(appName, wave, from, to, q, page ?? 1, pageSize ?? 15)));
+    Results.Ok(snapshots.QueryCommits(appName, wave, from, to, q, page ?? 1, pageSize ?? 15))).AllowAnonymous();
 
 app.MapGet("/api/platform", (SnapshotCatalogService snapshots, string? group, string? gap, string? q) =>
-    Results.Ok(snapshots.GetPlatformChangelog(group, gap, q)));
+    Results.Ok(snapshots.GetPlatformChangelog(group, gap, q))).AllowAnonymous();
 
 // Release Notes CRUD API (ADO.NET DbCommand SQLite / PostgreSQL)
 app.MapGet("/api/release-notes", async (
@@ -291,7 +310,7 @@ app.MapGet("/api/release-notes", async (
     int? page,
     int? pageSize,
     CancellationToken ct) =>
-    Results.Ok(await store.ListAsync(q, wave, status, page ?? 1, pageSize ?? 15, ct)));
+    Results.Ok(await store.ListAsync(q, wave, status, page ?? 1, pageSize ?? 15, ct))).AllowAnonymous();
 
 app.MapGet("/api/release-notes/{id}", async (ReleaseNoteStore store, string id, CancellationToken ct) =>
 {
@@ -299,7 +318,7 @@ app.MapGet("/api/release-notes/{id}", async (ReleaseNoteStore store, string id, 
     return row is null
         ? Results.NotFound(new { error = "RELEASE_NOT_FOUND", message = "Không tìm thấy ghi chú phát hành." })
         : Results.Ok(row);
-});
+}).AllowAnonymous();
 
 app.MapPost("/api/release-notes", async (
     HttpContext http,
@@ -349,41 +368,41 @@ app.MapGet("/api/v1/export/overview.xlsx", async (DevHubExportService exp, Cance
 {
     var (bytes, fileName) = await exp.ExportOverviewExcelAsync(ct);
     return Results.File(bytes, ExcelMime, fileName);
-});
+}).AllowAnonymous();
 
 app.MapGet("/api/v1/export/overview.pdf", (DevHubExportService exp) =>
-    Results.File(exp.ExportOverviewPdf(), PdfMime, $"MiniDevHub-TongQuan-{DateTime.UtcNow.AddHours(7):yyyyMMdd}.pdf"));
+    Results.File(exp.ExportOverviewPdf(), PdfMime, $"MiniDevHub-TongQuan-{DateTime.UtcNow.AddHours(7):yyyyMMdd}.pdf")).AllowAnonymous();
 
 app.MapGet("/api/v1/export/docs.xlsx", (DevHubExportService exp, string? category, string? query) =>
-    Results.File(exp.ExportDocsExcel(category, query), ExcelMime, $"MiniDevHub-TaiLieu-{DateTime.UtcNow.AddHours(7):yyyyMMdd}.xlsx"));
+    Results.File(exp.ExportDocsExcel(category, query), ExcelMime, $"MiniDevHub-TaiLieu-{DateTime.UtcNow.AddHours(7):yyyyMMdd}.xlsx")).AllowAnonymous();
 
 app.MapGet("/api/v1/export/docs.pdf", (DevHubExportService exp, string? category, string? query) =>
-    Results.File(exp.ExportDocsPdf(category, query), PdfMime, $"MiniDevHub-TaiLieu-{DateTime.UtcNow.AddHours(7):yyyyMMdd}.pdf"));
+    Results.File(exp.ExportDocsPdf(category, query), PdfMime, $"MiniDevHub-TaiLieu-{DateTime.UtcNow.AddHours(7):yyyyMMdd}.pdf")).AllowAnonymous();
 
 app.MapGet("/api/v1/export/docs/{slug}.xlsx", (DevHubExportService exp, string slug) =>
 {
     var res = exp.ExportSingleDocExcel(slug);
     return res is null ? Results.NotFound() : Results.File(res.Value.Bytes, ExcelMime, res.Value.FileName);
-});
+}).AllowAnonymous();
 
 app.MapGet("/api/v1/export/docs/{slug}.pdf", (DevHubExportService exp, string slug) =>
 {
     var res = exp.ExportSingleDocPdf(slug);
     return res is null ? Results.NotFound() : Results.File(res.Value.Bytes, PdfMime, res.Value.FileName);
-});
+}).AllowAnonymous();
 
 app.MapGet("/api/v1/export/docs/{slug}.md", (SnapshotCatalogService snapshots, string slug) =>
 {
     var detail = snapshots.GetDocBySlug(slug);
     if (detail is null) return Results.NotFound();
     return Results.File(System.Text.Encoding.UTF8.GetBytes(detail.MarkdownContent), "text/markdown; charset=utf-8", $"{detail.Meta.Slug}.md");
-});
+}).AllowAnonymous();
 
 app.MapGet("/api/v1/export/git-history.xlsx", (DevHubExportService exp, string? appName, string? wave, string? from, string? to, string? query) =>
-    Results.File(exp.ExportGitHistoryExcel(appName, wave, from, to, query), ExcelMime, $"MiniDevHub-GitHistory-{DateTime.UtcNow.AddHours(7):yyyyMMdd}.xlsx"));
+    Results.File(exp.ExportGitHistoryExcel(appName, wave, from, to, query), ExcelMime, $"MiniDevHub-GitHistory-{DateTime.UtcNow.AddHours(7):yyyyMMdd}.xlsx")).AllowAnonymous();
 
 app.MapGet("/api/v1/export/git-history.pdf", (DevHubExportService exp, string? appName, string? wave, string? from, string? to, string? query) =>
-    Results.File(exp.ExportGitHistoryPdf(appName, wave, from, to, query), PdfMime, $"MiniDevHub-GitHistory-{DateTime.UtcNow.AddHours(7):yyyyMMdd}.pdf"));
+    Results.File(exp.ExportGitHistoryPdf(appName, wave, from, to, query), PdfMime, $"MiniDevHub-GitHistory-{DateTime.UtcNow.AddHours(7):yyyyMMdd}.pdf")).AllowAnonymous();
 
 app.MapGet("/api/v1/export/platform.xlsx", (DevHubExportService exp, string? group, string? gap, string? query, string? tab) =>
 {
@@ -395,7 +414,7 @@ app.MapGet("/api/v1/export/platform.xlsx", (DevHubExportService exp, string? gro
         _ => "MiniDevHub-PlatformMatrix"
     };
     return Results.File(exp.ExportPlatformExcel(group, gap, query, tab), ExcelMime, $"{prefix}-{DateTime.UtcNow.AddHours(7):yyyyMMdd}.xlsx");
-});
+}).AllowAnonymous();
 
 app.MapGet("/api/v1/export/platform.pdf", (DevHubExportService exp, string? group, string? gap, string? query, string? tab) =>
 {
@@ -407,19 +426,19 @@ app.MapGet("/api/v1/export/platform.pdf", (DevHubExportService exp, string? grou
         _ => "MiniDevHub-PlatformMatrix"
     };
     return Results.File(exp.ExportPlatformPdf(group, gap, query, tab), PdfMime, $"{prefix}-{DateTime.UtcNow.AddHours(7):yyyyMMdd}.pdf");
-});
+}).AllowAnonymous();
 
 app.MapGet("/api/v1/export/release-notes.xlsx", async (DevHubExportService exp, string? query, string? wave, string? status, CancellationToken ct) =>
-    Results.File(await exp.ExportReleaseNotesExcelAsync(query, wave, status, ct), ExcelMime, $"MiniDevHub-ReleaseNotes-{DateTime.UtcNow.AddHours(7):yyyyMMdd}.xlsx"));
+    Results.File(await exp.ExportReleaseNotesExcelAsync(query, wave, status, ct), ExcelMime, $"MiniDevHub-ReleaseNotes-{DateTime.UtcNow.AddHours(7):yyyyMMdd}.xlsx")).AllowAnonymous();
 
 app.MapGet("/api/v1/export/release-notes.pdf", async (DevHubExportService exp, string? query, string? wave, string? status, CancellationToken ct) =>
-    Results.File(await exp.ExportReleaseNotesPdfAsync(query, wave, status, ct), PdfMime, $"MiniDevHub-ReleaseNotes-{DateTime.UtcNow.AddHours(7):yyyyMMdd}.pdf"));
+    Results.File(await exp.ExportReleaseNotesPdfAsync(query, wave, status, ct), PdfMime, $"MiniDevHub-ReleaseNotes-{DateTime.UtcNow.AddHours(7):yyyyMMdd}.pdf")).AllowAnonymous();
 
 // VinaCore Platform Consent (ND 13/2023) & Actionable Copilot Endpoints
 app.UseVinaCorePlatform("/api/v1/consent", "/api/v1/copilot");
 
 // SPA Fallback for client-side React Router routes
-app.MapFallbackToFile("index.html");
+app.MapFallbackToFile("index.html").AllowAnonymous();
 
 app.Run();
 

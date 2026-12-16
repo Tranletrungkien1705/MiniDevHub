@@ -201,7 +201,27 @@ public sealed class DevHubPortalTests : IClassFixture<DevHubWebFactory>
     [Fact]
     public async Task ReleaseNotes_FullCrudLifecycle_PersistsAndDeletesCleanly()
     {
+        using var anonClient = _factory.CreateClient();
+
+        // SEC-05: Unauthenticated mutation must be blocked with 401 Unauthorized by global FallbackPolicy
+        var unauthCreate = await anonClient.PostAsJsonAsync("/api/release-notes", new { title = "", summary = "" });
+        Assert.Equal(HttpStatusCode.Unauthorized, unauthCreate.StatusCode);
+
+        // Authenticate via local consent-gated login before CRUD mutations
+        var loginResp = await anonClient.PostAsJsonAsync("/api/auth/login", new
+        {
+            email = "crud.tester@vinacore.vn",
+            fullName = "CRUD Tester",
+            role = "Developer",
+            consentProfileAndLogin = true,
+            consentPreferencesAndAiHistory = true
+        });
+        Assert.Equal(HttpStatusCode.OK, loginResp.StatusCode);
+        using var loginDoc = JsonDocument.Parse(await loginResp.Content.ReadAsStringAsync());
+        var token = loginDoc.RootElement.GetProperty("accessToken").GetString()!;
+
         using var client = _factory.CreateClient();
+        client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
 
         // Validation check
         var badCreate = await client.PostAsJsonAsync("/api/release-notes", new { title = "", summary = "" });

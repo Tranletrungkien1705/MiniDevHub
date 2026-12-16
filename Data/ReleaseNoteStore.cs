@@ -98,7 +98,7 @@ public sealed class ReleaseNoteStore : IAsyncDisposable
             var whereSql = string.Join(" AND ", where);
 
             await using var cntCmd = conn.CreateCommand();
-            cntCmd.CommandText = $"SELECT COUNT(1) FROM \"DevHubReleaseNotes\" WHERE {whereSql};";
+            cntCmd.CommandText = string.Concat("SELECT COUNT(1) FROM \"DevHubReleaseNotes\" WHERE ", whereSql, ";");
             foreach (var p in parameters) VinaDbUtil.AddParameter(cntCmd, p.Name, p.Value);
             var total = Convert.ToInt32(await cntCmd.ExecuteScalarAsync(ct));
 
@@ -108,14 +108,13 @@ public sealed class ReleaseNoteStore : IAsyncDisposable
             var offset = (safePage - 1) * safeSize;
 
             await using var listCmd = conn.CreateCommand();
-            listCmd.CommandText = $"""
-                SELECT "Id", "ReleaseCode", "Title", "WaveTag", "TargetApps", "PlatformVersion",
-                       "Summary", "HighlightsMarkdown", "Author", "Status", "CreatedAtUtc", "UpdatedAtUtc"
-                FROM "DevHubReleaseNotes"
-                WHERE {whereSql}
-                ORDER BY "CreatedAtUtc" DESC
-                LIMIT @lim OFFSET @off;
-                """;
+            listCmd.CommandText = string.Concat(
+                "SELECT \"Id\", \"ReleaseCode\", \"Title\", \"WaveTag\", \"TargetApps\", \"PlatformVersion\", ",
+                "\"Summary\", \"HighlightsMarkdown\", \"Author\", \"Status\", \"CreatedAtUtc\", \"UpdatedAtUtc\" ",
+                "FROM \"DevHubReleaseNotes\" ",
+                "WHERE ", whereSql, " ",
+                "ORDER BY \"CreatedAtUtc\" DESC ",
+                "LIMIT @lim OFFSET @off;");
             foreach (var p in parameters) VinaDbUtil.AddParameter(listCmd, p.Name, p.Value);
             VinaDbUtil.AddParameter(listCmd, "@lim", safeSize);
             VinaDbUtil.AddParameter(listCmd, "@off", offset);

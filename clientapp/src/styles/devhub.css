@@ -806,3 +806,37 @@ body {
   font-size: 12.5px;
   border-radius: 9px;
 }
+
+@media (max-width: 640px) {
+  .vsky-topbar-left {
+    flex: 0 0 auto !important;
+    gap: 6px !important;
+  }
+  .vsky-topbar-right {
+    gap: 4px !important;
+  }
+  .vsky-topbar-right .dh-user-btn,
+  .vsky-topbar-right .dh-logout-btn {
+    padding: 0 7px;
+    font-size: 11px;
+    height: 30px;
+    min-height: 30px;
+  }
+  .vsky-topbar-right .dh-user-btn {
+    display: none;
+  }
+  .vsky-topbar-right .vc-lang-switch,
+  .vsky-topbar-right .vc-lang-switcher {
+    display: none;
+  }
+}
+
+/* VinaCore Zero-Overflow Responsive Guard (feat-006) */
+html, body, #root, .vsky-shell, .vsky-main, .content-body, .wrap {
+  max-width: 100%;
+  overflow-x: clip;
+}
+.table-scroll, .vc-table-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+}
