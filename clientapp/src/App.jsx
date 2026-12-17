@@ -213,7 +213,7 @@ function AppInner() {
     fetch('/api/docs?page=1&pageSize=60')
       .then((r) => r.json())
       .then((data) => setQuickDocs(data?.items || []))
-      .catch(() => {});
+      .catch((err) => console.warn('[MiniDevHub] quick docs load failed:', err?.message || err));
 
     fetch('/api/auth/session', { credentials: 'include' })
       .then((r) => (r.ok ? r.json() : DEFAULT_SESSION))
@@ -240,7 +240,7 @@ function AppInner() {
 
   useEffect(() => {
     if (session.authenticated) {
-      try { sessionStorage.removeItem('vc_sso_retried'); } catch {}
+      try { sessionStorage.removeItem('vc_sso_retried'); } catch (err) { console.warn('[MiniDevHub] sessionStorage remove failed:', err?.message || err); }
       return;
     }
     if (!session.checked) return;
@@ -251,12 +251,14 @@ function AppInner() {
     try {
       if (sessionStorage.getItem('vc_sso_retried') !== '1') {
         const t = setTimeout(() => {
-          try { sessionStorage.setItem('vc_sso_retried', '1'); } catch {}
+          try { sessionStorage.setItem('vc_sso_retried', '1'); } catch (err) { console.warn('[MiniDevHub] sessionStorage set failed:', err?.message || err); }
           startSsoLogin();
         }, 1200);
         return () => clearTimeout(t);
       }
-    } catch {}
+    } catch (err) {
+      console.warn('[MiniDevHub] sessionStorage read failed:', err?.message || err);
+    }
   }, [session.checked, session.authenticated, ssoError, startSsoLogin]);
 
   const handleLogout = useCallback(async () => {
@@ -265,7 +267,10 @@ function AppInner() {
       const res = await fetch('/api/auth/logout', { method: 'POST', credentials: 'include' });
       const data = await res.json().catch(() => ({}));
       ssoLogoutUrl = data?.ssoLogoutUrl || null;
-    } catch {}
+    } catch (err) {
+      console.warn('[MiniDevHub] logout API failed:', err?.message || err);
+      showToast('Không thể kết nối máy chủ đăng xuất, đã xóa phiên cục bộ.');
+    }
     setSession((prev) => ({
       ...DEFAULT_SESSION,
       ssoAuthority: prev.ssoAuthority,

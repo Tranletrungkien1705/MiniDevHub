@@ -6,7 +6,9 @@ export async function downloadExportFile(url, fallbackName, onToast) {
     try {
       const parsed = JSON.parse(text);
       if (parsed?.message || parsed?.error) msg = parsed.message || parsed.error;
-    } catch {}
+    } catch (err) {
+      console.warn('[MiniDevHub] export error response is not JSON:', err?.message || err);
+    }
     onToast?.(msg);
     throw new Error(msg);
   }

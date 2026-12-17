@@ -41,7 +41,10 @@ export function ConsentAccessModal({
         })
           .then((r) => (r.ok ? r.json() : null))
           .then((data) => setConsentHistory(data))
-          .catch(() => {});
+          .catch((err) => {
+            console.warn('[MiniDevHub] consent export fetch failed:', err?.message || err);
+            setConsentHistory(null);
+          });
       }
     } else {
       setConsentHistory(null);
