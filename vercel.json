@@ -15,6 +15,42 @@
   ],
   "rewrites": [
     {
+      "source": "/healthz",
+      "destination": "/api/devhub-hot"
+    },
+    {
+      "source": "/api/health",
+      "destination": "/api/devhub-hot"
+    },
+    {
+      "source": "/api/auth/config",
+      "destination": "/api/devhub-hot"
+    },
+    {
+      "source": "/api/overview",
+      "destination": "/api/devhub-hot"
+    },
+    {
+      "source": "/api/docs",
+      "destination": "/api/devhub-hot"
+    },
+    {
+      "source": "/api/docs/:slug*",
+      "destination": "/api/devhub-hot"
+    },
+    {
+      "source": "/api/git-history",
+      "destination": "/api/devhub-hot"
+    },
+    {
+      "source": "/api/platform",
+      "destination": "/api/devhub-hot"
+    },
+    {
+      "source": "/api/release-notes",
+      "destination": "/api/devhub-hot"
+    },
+    {
       "source": "/api/auth/:path*",
       "destination": "https://minidevhub-pxrc.onrender.com/api/auth/:path*?vcOrigin=https%3A%2F%2Fvinacore-minidevhub.vercel.app"
     },
