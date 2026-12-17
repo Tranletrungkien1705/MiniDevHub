@@ -558,16 +558,23 @@ public sealed class DevHubPortalTests : IClassFixture<DevHubWebFactory>
         // Unauthenticated session includes MiniSSO URLs
         var anonSession = await client.GetFromJsonAsync<JsonElement>("/api/auth/session");
         Assert.False(anonSession.GetProperty("authenticated").GetBoolean());
-        Assert.Equal("/api/auth/sso/login", anonSession.GetProperty("ssoLoginUrl").GetString());
+        Assert.Equal("/sso-signin", anonSession.GetProperty("ssoLoginUrl").GetString());
         Assert.EndsWith("/register", anonSession.GetProperty("ssoRegisterUrl").GetString());
 
-        // Centralized MiniSSO OAuth2 PKCE redirect
+        // Centralized MiniSSO Edge Broker silent check redirect + same-origin /sso-signin fallback
         var ssoResp = await client.GetAsync("/api/auth/sso/login?returnTo=%2Fplatform-lib");
         Assert.Equal(HttpStatusCode.Redirect, ssoResp.StatusCode);
         var loc = ssoResp.Headers.Location?.ToString() ?? "";
-        Assert.Contains("/oauth/authorize", loc);
-        Assert.Contains("client_id=vinacore-fleet-sso", loc);
-        Assert.Contains("code_challenge_method=S256", loc);
+        Assert.Contains("/edge/sso/check", loc);
+        Assert.Contains("returnTo=%2Fplatform-lib", loc);
+
+        var signInResp = await client.GetAsync("/sso-signin?checked=1&returnTo=%2Fplatform-lib");
+        Assert.Equal(HttpStatusCode.OK, signInResp.StatusCode);
+        Assert.Equal("text/html", signInResp.Content.Headers.ContentType?.MediaType);
+        var signInHtml = await signInResp.Content.ReadAsStringAsync();
+        Assert.Contains("VinaCore Cloud SSO", signInHtml);
+        Assert.Contains("/api/auth/sso/direct-login", signInHtml);
+        Assert.Contains("\"/platform-lib\"", signInHtml);
 
         // Register enforces ND 13 Tier 1
         var badReg = await client.PostAsJsonAsync("/api/auth/register", new
@@ -601,7 +608,7 @@ public sealed class DevHubPortalTests : IClassFixture<DevHubWebFactory>
         Assert.Equal(HttpStatusCode.OK, logoutResp.StatusCode);
         var logoutJson = await logoutResp.Content.ReadFromJsonAsync<JsonElement>();
         Assert.True(logoutJson.GetProperty("ok").GetBoolean());
-        Assert.Contains("/oauth/logout", logoutJson.GetProperty("ssoLogoutUrl").GetString());
+        Assert.Contains("/edge/sso/logout", logoutJson.GetProperty("ssoLogoutUrl").GetString());
     }
 
     private static string FindRepoRoot()
