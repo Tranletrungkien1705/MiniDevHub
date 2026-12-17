@@ -68,7 +68,11 @@ export function OverviewPage({ overview, onNavigate, onToast }) {
       count: overview.totalApps,
       countLabel: 'ứng dụng',
       status: 'ok',
-      route: '/platform-lib'
+      route: '/platform-lib',
+      passLabel: 'Đạt chuẩn → Nhật ký Phát hành',
+      passRoute: '/release-notes',
+      failLabel: 'Thiếu chuẩn → Truy vết Git',
+      failRoute: '/git-history'
     },
     {
       id: 'wf-release',
