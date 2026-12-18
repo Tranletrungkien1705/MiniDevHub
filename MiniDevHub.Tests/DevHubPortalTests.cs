@@ -7,6 +7,8 @@ using ClosedXML.Excel;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.Data.Sqlite;
+using Microsoft.Extensions.DependencyInjection;
+using MiniDevHub.Services;
 using Xunit;
 
 namespace MiniDevHub.Tests;
@@ -211,8 +213,8 @@ public sealed class DevHubPortalTests
         var unauthCreate = await anonClient.PostAsJsonAsync("/api/release-notes", new { title = "", summary = "" });
         Assert.Equal(HttpStatusCode.Unauthorized, unauthCreate.StatusCode);
 
-        // Authenticate via local consent-gated login before CRUD mutations
-        var loginResp = await anonClient.PostAsJsonAsync("/api/auth/login", new
+        // Passwordless Developer self-registration must be rejected with 401 Unauthorized
+        var pwlessDevResp = await anonClient.PostAsJsonAsync("/api/auth/login", new
         {
             email = "crud.tester@vinacore.vn",
             fullName = "CRUD Tester",
@@ -220,9 +222,11 @@ public sealed class DevHubPortalTests
             consentProfileAndLogin = true,
             consentPreferencesAndAiHistory = true
         });
-        Assert.Equal(HttpStatusCode.OK, loginResp.StatusCode);
-        using var loginDoc = JsonDocument.Parse(await loginResp.Content.ReadAsStringAsync());
-        var token = loginDoc.RootElement.GetProperty("accessToken").GetString()!;
+        Assert.Equal(HttpStatusCode.Unauthorized, pwlessDevResp.StatusCode);
+
+        // Issue a verified Developer token via DI auth service for CRUD mutation tests
+        var authService = _factory.Services.GetRequiredService<DevHubAuthService>();
+        var token = authService.IssueToken("crud.tester@vinacore.vn", "crud.tester@vinacore.vn", "CRUD Tester", "Developer", true, true);
 
         using var client = _factory.CreateClient();
         client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
@@ -458,17 +462,18 @@ public sealed class DevHubPortalTests
     public async Task Copilot_ConfirmBeforeWrite_StagesPendingAction_BlocksHijack_AndExecutesOnce()
     {
         using var devClient = _factory.CreateClient();
-        var loginDev = await devClient.PostAsJsonAsync("/api/auth/login", new
+        var authService = _factory.Services.GetRequiredService<DevHubAuthService>();
+        var consentDev = await devClient.PostAsJsonAsync("/api/v1/consent/accept", new
         {
+            userId = "dev1@vinacore.vn",
             email = "dev1@vinacore.vn",
             fullName = "Trần Kỹ Sư",
             role = "Developer",
             consentProfileAndLogin = true,
             consentPreferencesAndAiHistory = true
         });
-        Assert.Equal(HttpStatusCode.OK, loginDev.StatusCode);
-        var devToken = JsonDocument.Parse(await loginDev.Content.ReadAsStringAsync())
-            .RootElement.GetProperty("accessToken").GetString()!;
+        Assert.Equal(HttpStatusCode.OK, consentDev.StatusCode);
+        var devToken = authService.IssueToken("dev1@vinacore.vn", "dev1@vinacore.vn", "Trần Kỹ Sư", "Developer", true, true);
         devClient.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", devToken);
 
         // Count release notes before staging
@@ -491,16 +496,7 @@ public sealed class DevHubPortalTests
 
         // Second user cannot hijack confirm
         using var otherClient = _factory.CreateClient();
-        var loginOther = await otherClient.PostAsJsonAsync("/api/auth/login", new
-        {
-            email = "dev2@vinacore.vn",
-            fullName = "Kỹ Sư Khác",
-            role = "Developer",
-            consentProfileAndLogin = true,
-            consentPreferencesAndAiHistory = false
-        });
-        var otherToken = JsonDocument.Parse(await loginOther.Content.ReadAsStringAsync())
-            .RootElement.GetProperty("accessToken").GetString()!;
+        var otherToken = authService.IssueToken("dev2@vinacore.vn", "dev2@vinacore.vn", "Kỹ Sư Khác", "Developer", true, false);
         otherClient.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", otherToken);
 
         var hijackResp = await otherClient.PostAsync($"/api/v1/copilot/confirm/{actionId}", null);
@@ -593,7 +589,7 @@ public sealed class DevHubPortalTests
         {
             email = "reguser@vinacore.vn",
             fullName = "Kỹ Sư Đăng Ký",
-            role = "Developer",
+            role = "Viewer",
             consentProfileAndLogin = true,
             consentPreferencesAndAiHistory = true
         });

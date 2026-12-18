@@ -224,15 +224,14 @@ static async Task<IResult> HandleLocalConsentAuthAsync(
 
     var role = auth.NormalizeRole(req.Role);
     var fullName = req.FullName.Trim();
-    var isPrivilegedRole = role.Equals("Admin", StringComparison.OrdinalIgnoreCase)
-        || role.Equals("ReleaseManager", StringComparison.OrdinalIgnoreCase);
+    var isPrivilegedRole = !role.Equals("Viewer", StringComparison.OrdinalIgnoreCase);
 
     if (isPrivilegedRole || !string.IsNullOrEmpty(req.Password))
     {
         var admin = auth.AuthenticateGlobalAdmin(req.Email, req.Password);
         if (admin is null)
         {
-            return Results.Json(new { error = "INVALID_CREDENTIALS", message = "Email hoặc mật khẩu quản trị không đúng." }, statusCode: StatusCodes.Status401Unauthorized);
+            return Results.Json(new { error = "INVALID_CREDENTIALS", message = "Vai trò ghi/quản trị yêu cầu xác thực mật khẩu hợp lệ hoặc đăng nhập qua MiniSSO." }, statusCode: StatusCodes.Status401Unauthorized);
         }
         role = admin.Role;
         if (string.IsNullOrWhiteSpace(fullName)) fullName = admin.FullName;

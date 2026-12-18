@@ -39,7 +39,7 @@ public sealed class DevHubAuthService
     public string NormalizeRole(string? role)
     {
         var match = AllowedRoles.FirstOrDefault(r => r.Equals(role?.Trim(), StringComparison.OrdinalIgnoreCase));
-        return match ?? "Developer";
+        return match ?? "Viewer";
     }
 
     public string IssueToken(string userId, string email, string fullName, string role, bool tier1, bool tier2)

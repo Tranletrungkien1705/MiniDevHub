@@ -4,6 +4,8 @@ using System.Net.Http.Json;
 using System.Text;
 using System.Text.Json;
 using ClosedXML.Excel;
+using Microsoft.Extensions.DependencyInjection;
+using MiniDevHub.Services;
 using Xunit;
 
 namespace MiniDevHub.Tests;
@@ -116,8 +118,8 @@ public sealed class DomainWorkflowE2ETests
         });
         Assert.Equal(HttpStatusCode.Unauthorized, privRm.StatusCode);
 
-        // Authenticate as Developer with ND 13 Tier 1 consent
-        var loginResp = await guestClient.PostAsJsonAsync("/api/auth/login", new
+        // Passwordless Developer must also be rejected with 401 so unauthenticated callers cannot self-mint ReleaseNoteWrite
+        var privDev = await guestClient.PostAsJsonAsync("/api/auth/login", new
         {
             email = "release.e2e@vinacore.vn",
             fullName = "Release E2E Operator",
@@ -125,9 +127,11 @@ public sealed class DomainWorkflowE2ETests
             consentProfileAndLogin = true,
             consentPreferencesAndAiHistory = true
         });
-        Assert.Equal(HttpStatusCode.OK, loginResp.StatusCode);
-        var loginJson = await loginResp.Content.ReadFromJsonAsync<JsonElement>();
-        var token = loginJson.GetProperty("accessToken").GetString()!;
+        Assert.Equal(HttpStatusCode.Unauthorized, privDev.StatusCode);
+
+        // Issue a verified Developer token via DI auth service for E2E ledger write checks
+        var authService = _factory.Services.GetRequiredService<DevHubAuthService>();
+        var token = authService.IssueToken("release.e2e@vinacore.vn", "release.e2e@vinacore.vn", "Release E2E Operator", "Developer", true, true);
 
         using var authedClient = _factory.CreateClient();
         authedClient.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);

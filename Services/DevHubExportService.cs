@@ -599,20 +599,23 @@ public sealed class DevHubExportService
             });
         }
 
+        static string FormatSha256Prefix(string? sha) =>
+            string.IsNullOrEmpty(sha) ? "—" : (sha.Length > 16 ? sha[..16] + "…" : sha);
+
         var rows = plat.CoreFiles.Select(f => (IReadOnlyList<string>)
         [
             "VinaCore.Core",
             f.Module,
             f.RelativePath,
             $"{f.Lines} dòng",
-            f.Sha256[..16] + "…"
+            FormatSha256Prefix(f.Sha256)
         ]).Concat(plat.UiKitFiles.Select(u => (IReadOnlyList<string>)
         [
             "@vinacore/ui-kit",
             u.ComponentType,
             u.RelativePath,
             $"{u.Lines} dòng",
-            u.Sha256[..16] + "…"
+            FormatSha256Prefix(u.Sha256)
         ])).ToList();
 
         return VinaPdfWriter.Generate(new VinaPdfDocumentRequest

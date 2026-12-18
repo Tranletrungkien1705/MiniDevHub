@@ -14,7 +14,7 @@ export function ConsentAccessModal({
   const [email, setEmail] = useState('');
   const [fullName, setFullName] = useState('');
   const [phone, setPhone] = useState('');
-  const [role, setRole] = useState('Developer');
+  const [role, setRole] = useState('Viewer');
   const [tier1, setTier1] = useState(false);
   const [tier2, setTier2] = useState(false);
   const [showError, setShowError] = useState(false);
@@ -134,7 +134,7 @@ export function ConsentAccessModal({
   };
 
   const displayName = session?.name || session?.fullName || session?.email || 'Người dùng';
-  const displayRoles = (session?.roles || []).join(', ') || 'Developer';
+  const displayRoles = (session?.roles || []).join(', ') || 'Viewer';
 
   return (
     <div
@@ -364,10 +364,7 @@ export function ConsentAccessModal({
                     <label style={{ display: 'grid', gap: '4px', fontSize: '13px', fontWeight: 600 }}>
                       Vai trò làm việc (RBAC)
                       <select className="vc-select" value={role} onChange={(e) => setRole(e.target.value)}>
-                        <option value="Developer">Developer (Đọc &amp; Ghi Release Note)</option>
-                        <option value="ReleaseManager">ReleaseManager (Phê duyệt Phát hành)</option>
-                        <option value="Admin">Admin (Toàn quyền &amp; Xem Audit Log)</option>
-                        <option value="Viewer">Viewer (Chỉ đọc — bị chặn ghi Copilot)</option>
+                        <option value="Viewer">Viewer (Chỉ đọc — đăng nhập MiniSSO để nhận quyền Developer/Admin)</option>
                       </select>
                     </label>
                   </div>
