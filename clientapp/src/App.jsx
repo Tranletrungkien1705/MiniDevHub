@@ -138,6 +138,7 @@ function AppInner() {
   const [quickDocs, setQuickDocs] = useState([]);
   const [session, setSession] = useState(DEFAULT_SESSION);
   const [ssoError, setSsoError] = useState('');
+  const [loggedOut, setLoggedOut] = useState(false);
   const [accessModalOpen, setAccessModalOpen] = useState(false);
   const [accessModalTab, setAccessModalTab] = useState('login');
   const [cmdOpen, setCmdOpen] = useState(false);
@@ -240,10 +241,11 @@ function AppInner() {
 
   useEffect(() => {
     if (session.authenticated) {
+      setLoggedOut(false);
       try { sessionStorage.removeItem('vc_sso_retried'); } catch (err) { console.warn('[MiniDevHub] sessionStorage remove failed:', err?.message || err); }
       return;
     }
-    if (!session.checked) return;
+    if (!session.checked || loggedOut) return;
     if (!ssoError) {
       startSsoLogin();
       return;
@@ -259,9 +261,10 @@ function AppInner() {
     } catch (err) {
       console.warn('[MiniDevHub] sessionStorage read failed:', err?.message || err);
     }
-  }, [session.checked, session.authenticated, ssoError, startSsoLogin]);
+  }, [session.checked, session.authenticated, loggedOut, ssoError, startSsoLogin]);
 
   const handleLogout = useCallback(async () => {
+    setLoggedOut(true);
     let ssoLogoutUrl = null;
     try {
       const res = await fetch('/api/auth/logout', { method: 'POST', credentials: 'include' });
@@ -271,6 +274,11 @@ function AppInner() {
       console.warn('[MiniDevHub] logout API failed:', err?.message || err);
       showToast('Không thể kết nối máy chủ đăng xuất, đã xóa phiên cục bộ.');
     }
+    setAccessModalOpen(false);
+    if (ssoLogoutUrl) {
+      window.location.assign(ssoLogoutUrl);
+      return;
+    }
     setSession((prev) => ({
       ...DEFAULT_SESSION,
       checked: true,
@@ -279,12 +287,7 @@ function AppInner() {
       ssoRegisterUrl: prev.ssoRegisterUrl,
       ssoPortalUrl: prev.ssoPortalUrl
     }));
-    setAccessModalOpen(false);
-    if (ssoLogoutUrl) {
-      window.location.assign(ssoLogoutUrl);
-    } else {
-      showToast('Đã đăng xuất phiên làm việc.');
-    }
+    showToast('Đã đăng xuất phiên làm việc.');
   }, [showToast]);
 
   const filteredNav = useMemo(() => {
@@ -387,7 +390,7 @@ function AppInner() {
     ];
   }, [quickDocs, overview]);
 
-  if (!session.checked || (!session.authenticated && (!ssoError || ssoRetrying))) {
+  if (!session.checked || (!session.authenticated && !loggedOut && (!ssoError || ssoRetrying))) {
     return (
       <div style={{ minHeight: '100dvh', display: 'grid', placeItems: 'center', background: '#0f172a', padding: 20 }}>
         <div style={{ maxWidth: 420, width: '100%', textAlign: 'center', padding: 28, background: '#1e293b', color: '#f8fafc', borderRadius: 16, border: '1px solid rgba(148,163,184,0.25)' }}>
@@ -406,7 +409,9 @@ function AppInner() {
           <div className="dh-brand-mark" style={{ margin: '0 auto 12px', width: 44, height: 44, fontSize: 15 }}>MD</div>
           <h2 style={{ margin: '0 0 8px', fontSize: 19, fontWeight: 800 }}>Đăng nhập tập trung MiniSSO</h2>
           <p style={{ margin: '0 0 18px', color: '#cbd5e1', fontSize: 14, lineHeight: 1.5 }}>
-            Phiên đăng nhập chưa hoàn tất ({ssoError}). Vui lòng xác thực tập trung qua MiniSSO.
+            {loggedOut
+              ? 'Bạn đã đăng xuất phiên làm việc. Bấm nút bên dưới để đăng nhập lại qua MiniSSO.'
+              : `Phiên đăng nhập chưa hoàn tất (${ssoError}). Vui lòng xác thực tập trung qua MiniSSO.`}
           </p>
           <div style={{ display: 'flex', gap: 10, justifyContent: 'center', flexWrap: 'wrap' }}>
             <button type="button" className="vc-btn vc-btn-primary" onClick={startSsoLogin}>

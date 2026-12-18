@@ -173,15 +173,15 @@ public sealed class SnapshotCatalogService
             }
 
             var score = 0;
-            if (d.Title.Contains(cleanQ, StringComparison.OrdinalIgnoreCase) || VinaVietnameseIntentRouter.Normalize(d.Title).Contains(normQ))
+            if (d.Title.Contains(cleanQ, StringComparison.OrdinalIgnoreCase) || (!string.IsNullOrEmpty(normQ) && VinaVietnameseIntentRouter.Normalize(d.Title).Contains(normQ)))
                 score += 20;
             if (d.AppName.Contains(cleanQ, StringComparison.OrdinalIgnoreCase))
                 score += 15;
-            if (d.Summary.Contains(cleanQ, StringComparison.OrdinalIgnoreCase) || VinaVietnameseIntentRouter.Normalize(d.Summary).Contains(normQ))
+            if (d.Summary.Contains(cleanQ, StringComparison.OrdinalIgnoreCase) || (!string.IsNullOrEmpty(normQ) && VinaVietnameseIntentRouter.Normalize(d.Summary).Contains(normQ)))
                 score += 10;
             if (d.Tags.Any(t => t.Contains(cleanQ, StringComparison.OrdinalIgnoreCase)))
                 score += 8;
-            if (d.Headings.Any(h => h.Text.Contains(cleanQ, StringComparison.OrdinalIgnoreCase) || VinaVietnameseIntentRouter.Normalize(h.Text).Contains(normQ)))
+            if (d.Headings.Any(h => h.Text.Contains(cleanQ, StringComparison.OrdinalIgnoreCase) || (!string.IsNullOrEmpty(normQ) && VinaVietnameseIntentRouter.Normalize(h.Text).Contains(normQ))))
                 score += 6;
 
             string? snippet = null;
@@ -291,7 +291,7 @@ public sealed class SnapshotCatalogService
                 c.App.Contains(q, StringComparison.OrdinalIgnoreCase) ||
                 c.Author.Contains(q, StringComparison.OrdinalIgnoreCase) ||
                 c.Subject.Contains(q, StringComparison.OrdinalIgnoreCase) ||
-                VinaVietnameseIntentRouter.Normalize(c.Subject).Contains(normQ, StringComparison.Ordinal));
+                (!string.IsNullOrEmpty(normQ) && VinaVietnameseIntentRouter.Normalize(c.Subject).Contains(normQ, StringComparison.Ordinal)));
         }
 
         var filtered = pool.ToList();

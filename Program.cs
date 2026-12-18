@@ -95,6 +95,10 @@ builder.Services.AddAuthentication(options =>
 
 builder.Services.AddAuthorization(options =>
 {
+    options.AddPolicy("ReleaseNoteWrite", policy =>
+        policy.RequireAuthenticatedUser()
+              .RequireRole("Admin", "ReleaseManager", "Developer"));
+
     // SEC-05 Global FallbackPolicy: mặc định yêu cầu đăng nhập cho mọi /api/* không đánh dấu AllowAnonymous
     // (bảo vệ POST/PUT/DELETE /api/release-notes và mọi route ghi mới khỏi truy cập ẩn danh).
     options.FallbackPolicy = new AuthorizationPolicyBuilder()
@@ -337,7 +341,7 @@ app.MapPost("/api/release-notes", async (
     var actor = auth.ResolveSession(http);
     var created = await store.CreateAsync(req, actor.FullName, ct);
     return Results.Created($"/api/release-notes/{created.Id}", created);
-});
+}).RequireAuthorization("ReleaseNoteWrite");
 
 app.MapPut("/api/release-notes/{id}", async (
     ReleaseNoteStore store,
@@ -353,7 +357,7 @@ app.MapPut("/api/release-notes/{id}", async (
     return updated is null
         ? Results.NotFound(new { error = "RELEASE_NOT_FOUND", message = "Không tìm thấy ghi chú phát hành để cập nhật." })
         : Results.Ok(updated);
-});
+}).RequireAuthorization("ReleaseNoteWrite");
 
 app.MapDelete("/api/release-notes/{id}", async (ReleaseNoteStore store, string id, CancellationToken ct) =>
 {
@@ -361,7 +365,7 @@ app.MapDelete("/api/release-notes/{id}", async (ReleaseNoteStore store, string i
     return deleted
         ? Results.Ok(new { deleted = true, id })
         : Results.NotFound(new { error = "RELEASE_NOT_FOUND", message = "Không tìm thấy ghi chú phát hành để xóa." });
-});
+}).RequireAuthorization("ReleaseNoteWrite");
 
 // Excel (.xlsx) & PDF (.pdf) Export Endpoints
 const string ExcelMime = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
