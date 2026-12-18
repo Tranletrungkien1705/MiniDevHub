@@ -60,38 +60,33 @@ export function PlatformLibPage({ onToast }) {
   );
 
   const matrixColumns = [
-    { key: 'app', header: 'Ứng dụng', nowrap: true, render: (v) => <strong>{v}</strong> },
-    { key: 'group', header: 'Phân hệ', nowrap: true },
-    { key: 'csprojTfm', header: '.NET', nowrap: true, render: (v) => v || '—' },
-    { key: 'reactVersion', header: 'React', nowrap: true, render: (v) => v || '—' },
+    { key: 'app', header: 'Ứng dụng', render: (v) => <strong>{v}</strong> },
+    { key: 'group', header: 'Phân hệ' },
+    { key: 'csprojTfm', header: '.NET', render: (v) => v || '—' },
+    { key: 'reactVersion', header: 'React', render: (v) => v || '—' },
     {
       key: 'hasVinaCore',
       header: 'VinaCore',
-      nowrap: true,
       render: (v) => <span className={`dh-badge ${v ? 'dh-badge-green' : 'dh-badge-amber'}`}>{v ? '✓ Đã gắn' : 'Chưa'}</span>
     },
     {
       key: 'hasUiKit',
       header: 'UI-Kit',
-      nowrap: true,
       render: (v) => <span className={`dh-badge ${v ? 'dh-badge-green' : 'dh-badge-amber'}`}>{v ? '✓ Đã gắn' : 'Chưa'}</span>
     },
     {
       key: 'hasCopilot',
       header: 'Copilot',
-      nowrap: true,
       render: (v) => <span className={`dh-badge ${v ? 'dh-badge-green' : 'dh-badge-amber'}`}>{v ? '✓ Đã gắn' : 'Chưa'}</span>
     },
     {
       key: 'hasConsent',
       header: 'Consent',
-      nowrap: true,
       render: (v) => <span className={`dh-badge ${v ? 'dh-badge-green' : 'dh-badge-amber'}`}>{v ? '✓ Đã gắn' : 'Chưa'}</span>
     },
     {
       key: 'hasPdfSharpCore',
       header: 'PdfSharpCore',
-      nowrap: true,
       render: (v, row) => (
         <span className={`dh-badge ${v ? 'dh-badge-green' : row.usesQuestPdf ? 'dh-badge-red' : 'dh-badge-slate'}`}>
           {v ? '✓ Chuẩn' : row.usesQuestPdf ? 'QuestPDF' : 'Chưa'}
@@ -100,25 +95,23 @@ export function PlatformLibPage({ onToast }) {
     },
     {
       key: 'hasMobileResponsive',
-      header: 'Mobile 390',
-      nowrap: true,
+      header: 'Mobile',
       render: (v) => <span className={`dh-badge ${v ? 'dh-badge-green' : 'dh-badge-amber'}`}>{v ? '✓ Chuẩn' : 'Chưa'}</span>
     },
     {
       key: 'residue',
-      header: 'HTML/CSHTML dư',
+      header: 'HTML dư',
       numeric: true,
       accessor: (r) => `${r.htmlResidueCount}/${r.cshtmlCount}`,
       render: (_, r) => (
         <span className={`dh-badge ${r.htmlResidueCount === 0 && r.cshtmlCount === 0 ? 'dh-badge-green' : 'dh-badge-red'}`}>
-          {r.htmlResidueCount} html · {r.cshtmlCount} cshtml
+          {r.htmlResidueCount} / {r.cshtmlCount}
         </span>
       )
     },
     {
       key: 'lastCommitSha',
-      header: 'Commit cuối',
-      nowrap: true,
+      header: 'Commit',
       render: (v, row) => (v ? <span className="dh-sha" title={row.lastCommitSubject}>{v}</span> : '—')
     }
   ];

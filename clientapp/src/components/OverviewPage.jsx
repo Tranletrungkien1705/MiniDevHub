@@ -111,9 +111,9 @@ export function OverviewPage({ overview, onNavigate, onToast }) {
             Tổng quan Lịch sử Phát triển & Hạ tầng Chuẩn VinaCore
           </h2>
           <div style={{ fontSize: '13px', color: '#475569', marginTop: '4px' }}>
-            Cập nhật snapshot offline: <strong>{overview.generatedAtUtc?.slice(0, 19).replace('T', ' ')} UTC</strong> ·{' '}
-            <code>VinaCore.Core v{overview.coreVersion}</code> ({overview.dotnetTarget}) ·{' '}
-            <code>@vinacore/ui-kit v{overview.uiKitVersion}</code> (React {overview.reactVersion})
+            Cập nhật snapshot offline: <strong>{overview.generatedAtUtc ? overview.generatedAtUtc.slice(0, 19).replace('T', ' ') : '—'} UTC</strong> ·{' '}
+            <code>VinaCore.Core v{overview.coreVersion || '1.0.0'}</code> ({overview.dotnetTarget || 'net10.0;net8.0'}) ·{' '}
+            <code>@vinacore/ui-kit v{overview.uiKitVersion || '1.0.0'}</code> (React {overview.reactVersion || '19.3.1'})
           </div>
         </div>
       </div>
@@ -127,18 +127,18 @@ export function OverviewPage({ overview, onNavigate, onToast }) {
         </div>
         <div className="dh-kpi-card" style={{ cursor: 'pointer' }} onClick={() => onNavigate('/git-history')}>
           <span className="dh-kpi-label">Commits Lịch sử Đã Nạp</span>
-          <span className="dh-kpi-value">{overview.totalCommits.toLocaleString('vi-VN')}</span>
+          <span className="dh-kpi-value">{Number(overview.totalCommits ?? 0).toLocaleString('vi-VN')}</span>
           <span className="dh-kpi-sub">Quét tối đa 40 commit/repo</span>
         </div>
         <div className="dh-kpi-card" style={{ cursor: 'pointer' }} onClick={() => onNavigate('/docs')}>
           <span className="dh-kpi-label">Kho Tài liệu & Blueprints</span>
-          <span className="dh-kpi-value">{overview.totalDocs}</span>
-          <span className="dh-kpi-sub">{overview.coreDocCount} tài liệu lõi + {overview.blueprintCount} Blueprint</span>
+          <span className="dh-kpi-value">{overview.totalDocs ?? 0}</span>
+          <span className="dh-kpi-sub">{overview.coreDocCount ?? 0} tài liệu lõi + {overview.blueprintCount ?? 0} Blueprint</span>
         </div>
         <div className="dh-kpi-card" style={{ cursor: 'pointer' }} onClick={() => onNavigate('/platform-lib')}>
           <span className="dh-kpi-label">Thư viện Chuẩn _platform</span>
-          <span className="dh-kpi-value">v{overview.coreVersion}</span>
-          <span className="dh-kpi-sub">{overview.coreFileCount} tệp C# · {overview.uiKitFileCount} tệp UI-Kit</span>
+          <span className="dh-kpi-value">v{overview.coreVersion || '1.0.0'}</span>
+          <span className="dh-kpi-sub">{overview.coreFileCount ?? 0} tệp C# · {overview.uiKitFileCount ?? 0} tệp UI-Kit</span>
         </div>
       </div>
 
@@ -251,9 +251,9 @@ export function OverviewPage({ overview, onNavigate, onToast }) {
                 {(overview.topActiveApps || []).slice(0, 8).map((a) => (
                   <tr key={a.app}>
                     <td style={{ fontWeight: 700 }}>{a.app}</td>
-                    <td className="vc-cell-num">{a.commits}</td>
-                    <td><span className="dh-sha">{a.latestSha}</span></td>
-                    <td className="vc-cell-nowrap">{String(a.latestDate).slice(0, 10)}</td>
+                    <td className="vc-cell-num">{a.commits ?? 0}</td>
+                    <td><span className="dh-sha">{a.latestSha || a.lastSha || '—'}</span></td>
+                    <td className="vc-cell-nowrap">{(a.latestDate || a.lastDateIso) ? String(a.latestDate || a.lastDateIso).slice(0, 10) : '—'}</td>
                   </tr>
                 ))}
               </tbody>

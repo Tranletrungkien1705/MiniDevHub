@@ -30,11 +30,13 @@ function buildOverview() {
 
   const byApp = new Map();
   for (const c of git.commits || []) {
-    const prev = byApp.get(c.app) || { app: c.app, commits: 0, lastSha: c.shortSha, lastDateIso: c.dateIso };
+    const prev = byApp.get(c.app) || { app: c.app, commits: 0, lastSha: c.shortSha, latestSha: c.shortSha, lastDateIso: c.dateIso, latestDate: c.dateIso };
     prev.commits += 1;
     if (String(c.dateIso || '') > String(prev.lastDateIso || '')) {
       prev.lastSha = c.shortSha;
+      prev.latestSha = c.shortSha;
       prev.lastDateIso = c.dateIso;
+      prev.latestDate = c.dateIso;
     }
     byApp.set(c.app, prev);
   }

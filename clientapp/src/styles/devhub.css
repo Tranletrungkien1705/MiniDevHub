@@ -653,7 +653,7 @@ html, body, #root, .vsky-shell, .vsky-main, .content-body, .wrap {
   body .vc-table-wrap .dh-sha,
   body .table-wrap .dh-sha {
     display: inline-block;
-    max-width: 165px;
+    max-width: 90px;
     overflow: hidden;
     text-overflow: ellipsis;
     vertical-align: middle;

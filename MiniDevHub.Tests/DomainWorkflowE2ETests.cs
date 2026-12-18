@@ -8,7 +8,8 @@ using Xunit;
 
 namespace MiniDevHub.Tests;
 
-public sealed class DomainWorkflowE2ETests : IClassFixture<DevHubWebFactory>
+[Collection("DevHub")]
+public sealed class DomainWorkflowE2ETests
 {
     private readonly DevHubWebFactory _factory;
 

@@ -35,7 +35,11 @@ public sealed class DevHubWebFactory : WebApplicationFactory<Program>, IAsyncLif
     }
 }
 
-public sealed class DevHubPortalTests : IClassFixture<DevHubWebFactory>
+[CollectionDefinition("DevHub", DisableParallelization = true)]
+public sealed class DevHubCollection : ICollectionFixture<DevHubWebFactory> { }
+
+[Collection("DevHub")]
+public sealed class DevHubPortalTests
 {
     private readonly DevHubWebFactory _factory;
     private static readonly JsonSerializerOptions JsonOpts = new() { PropertyNameCaseInsensitive = true };
