@@ -389,18 +389,18 @@ export function ReleaseNoteDetailPage({ id, onNavigate, onSaved, onToast }) {
               {commits.map((c, idx) => (
                 <tr key={c.sha || c.shortSha || idx}>
                   <td className="vc-cell-nowrap"><span className="dh-sha">{c.shortSha || String(c.sha || '').slice(0, 7)}</span></td>
-                  <td className="vc-cell-nowrap"><span className="dh-badge dh-badge-blue">{c.appName}</span></td>
+                  <td className="vc-cell-nowrap"><span className="dh-badge dh-badge-blue">{c.app || c.appName}</span></td>
                   <td>{c.subject || c.message}</td>
                   <td className="vc-cell-nowrap">{c.author}</td>
                   <td className="vc-cell-nowrap" style={{ fontSize: '12px', color: '#64748b' }}>
-                    {c.committedAt || c.date || '—'}
+                    {c.dateIso ? String(c.dateIso).slice(0, 16).replace('T', ' ') : (c.committedAt || c.date || '—')}
                   </td>
                   <td className="vc-cell-nowrap">
                     <button
                       type="button"
                       className="vc-btn"
                       style={{ padding: '4px 9px', fontSize: '12px' }}
-                      onClick={() => insertSnippet(`- \`${c.shortSha || String(c.sha || '').slice(0, 7)}\` (**${c.appName}**): ${c.subject || c.message}\n`)}
+                      onClick={() => insertSnippet(`- \`${c.shortSha || String(c.sha || '').slice(0, 7)}\` (**${c.app || c.appName}**): ${c.subject || c.message}\n`)}
                     >
                       + Chèn vào Markdown
                     </button>

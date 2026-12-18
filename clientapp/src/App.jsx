@@ -273,6 +273,7 @@ function AppInner() {
     }
     setSession((prev) => ({
       ...DEFAULT_SESSION,
+      checked: true,
       ssoAuthority: prev.ssoAuthority,
       ssoLoginUrl: prev.ssoLoginUrl,
       ssoRegisterUrl: prev.ssoRegisterUrl,
@@ -498,7 +499,7 @@ function AppInner() {
         onClose={() => setAccessModalOpen(false)}
         session={session}
         onSessionChanged={(next) => {
-          setSession({ ...DEFAULT_SESSION, ...(next || {}) });
+          setSession({ ...DEFAULT_SESSION, ...(next || {}), checked: true });
         }}
         onLogout={handleLogout}
         onToast={showToast}

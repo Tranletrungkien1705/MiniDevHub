@@ -97,12 +97,31 @@ public sealed class DomainWorkflowE2ETests
         });
         Assert.Equal(HttpStatusCode.Unauthorized, anonCopilot.StatusCode);
 
-        // 2. Authenticate as ReleaseManager with ND 13 Tier 1 consent
+        // 2. Passwordless privileged roles (Admin/ReleaseManager) must be rejected with 401
+        var privAdmin = await guestClient.PostAsJsonAsync("/api/auth/login", new
+        {
+            email = "unauth.admin@vinacore.vn",
+            fullName = "Unauth Admin",
+            role = "Admin",
+            consentProfileAndLogin = true
+        });
+        Assert.Equal(HttpStatusCode.Unauthorized, privAdmin.StatusCode);
+
+        var privRm = await guestClient.PostAsJsonAsync("/api/auth/register", new
+        {
+            email = "unauth.rm@vinacore.vn",
+            fullName = "Unauth ReleaseManager",
+            role = "ReleaseManager",
+            consentProfileAndLogin = true
+        });
+        Assert.Equal(HttpStatusCode.Unauthorized, privRm.StatusCode);
+
+        // Authenticate as Developer with ND 13 Tier 1 consent
         var loginResp = await guestClient.PostAsJsonAsync("/api/auth/login", new
         {
             email = "release.e2e@vinacore.vn",
             fullName = "Release E2E Operator",
-            role = "ReleaseManager",
+            role = "Developer",
             consentProfileAndLogin = true,
             consentPreferencesAndAiHistory = true
         });

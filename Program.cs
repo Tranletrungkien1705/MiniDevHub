@@ -220,7 +220,10 @@ static async Task<IResult> HandleLocalConsentAuthAsync(
 
     var role = auth.NormalizeRole(req.Role);
     var fullName = req.FullName.Trim();
-    if (!string.IsNullOrEmpty(req.Password))
+    var isPrivilegedRole = role.Equals("Admin", StringComparison.OrdinalIgnoreCase)
+        || role.Equals("ReleaseManager", StringComparison.OrdinalIgnoreCase);
+
+    if (isPrivilegedRole || !string.IsNullOrEmpty(req.Password))
     {
         var admin = auth.AuthenticateGlobalAdmin(req.Email, req.Password);
         if (admin is null)
