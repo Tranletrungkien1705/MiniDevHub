@@ -147,7 +147,7 @@ function AppInner() {
   const [toast, setToast] = useState(null);
   const cmdBackdropDownRef = useRef(false);
 
-  const { exportConfig, setExportConfig } = useVinaPageExportContext();
+  const { exportConfig } = useVinaPageExportContext();
 
   const showToast = useCallback((msg) => {
     setToast(msg);
@@ -172,10 +172,6 @@ function AppInner() {
     window.addEventListener('popstate', onPop);
     return () => window.removeEventListener('popstate', onPop);
   }, []);
-
-  useEffect(() => {
-    setExportConfig(null);
-  }, [route.view, route.slug, setExportConfig]);
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
