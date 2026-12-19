@@ -133,7 +133,7 @@ public sealed class DevHubAuthService
                 .SelectMany(c => c.Value.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
                 .Distinct(StringComparer.OrdinalIgnoreCase)
                 .ToList();
-            if (roles.Count == 0) roles.Add("Developer");
+            if (roles.Count == 0) roles.Add("Viewer");
 
             var tier1 = !string.Equals(http.User.FindFirstValue("vc_tier1"), "false", StringComparison.OrdinalIgnoreCase);
             var tier2 = !string.Equals(http.User.FindFirstValue("vc_tier2"), "false", StringComparison.OrdinalIgnoreCase);

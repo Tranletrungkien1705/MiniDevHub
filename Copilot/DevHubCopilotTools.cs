@@ -132,8 +132,8 @@ public sealed class QueryCommitHistoryTool : IVinaCopilotTool
             Table: new CopilotTableData("Lịch sử Commit Git", ["App", "SHA", "Wave", "Ngày", "Thông điệp"], rows),
             ExportLinks:
             [
-                new CopilotExportLink("Xuất Excel Git Log", "xlsx", $"/api/v1/export/git-history.xlsx?app={Uri.EscapeDataString(app ?? string.Empty)}"),
-                new CopilotExportLink("In PDF Git Log", "pdf", $"/api/v1/export/git-history.pdf?app={Uri.EscapeDataString(app ?? string.Empty)}")
+                new CopilotExportLink("Xuất Excel Git Log", "xlsx", $"/api/v1/export/git-history.xlsx?appName={Uri.EscapeDataString(app ?? string.Empty)}"),
+                new CopilotExportLink("In PDF Git Log", "pdf", $"/api/v1/export/git-history.pdf?appName={Uri.EscapeDataString(app ?? string.Empty)}")
             ]));
     }
 }

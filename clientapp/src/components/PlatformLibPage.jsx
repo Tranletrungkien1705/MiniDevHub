@@ -8,19 +8,29 @@ export function PlatformLibPage({ onToast }) {
   const [query, setQuery] = useState('');
   const [tab, setTab] = useState('matrix');
   const [data, setData] = useState(null);
+  const [allGroups, setAllGroups] = useState([]);
 
   useEffect(() => {
     const params = new URLSearchParams({ group, gap, q: query });
     fetch(`/api/platform?${params.toString()}`)
       .then((r) => r.json())
-      .then((res) => setData(res))
+      .then((res) => {
+        setData(res);
+        if (group === 'all' && gap === 'all' && !query) {
+          const distinct = Array.from(
+            new Set((res?.ecosystemMatrix || []).map((m) => m.group).filter(Boolean))
+          );
+          if (distinct.length > 0) setAllGroups(distinct);
+        }
+      })
       .catch(() => onToast?.('Lỗi tải thông tin thư viện _platform.'));
   }, [group, gap, query]);
 
   const groups = useMemo(() => {
-    const set = new Set((data?.ecosystemMatrix || []).map((m) => m.group));
+    if (allGroups.length > 0) return allGroups;
+    const set = new Set((data?.ecosystemMatrix || []).map((m) => m.group).filter(Boolean));
     return Array.from(set);
-  }, [data]);
+  }, [allGroups, data]);
 
   const exportParams = new URLSearchParams({ group, gap, query, tab }).toString();
 
