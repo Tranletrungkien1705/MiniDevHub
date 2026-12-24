@@ -171,7 +171,7 @@ public sealed record PlatformChangelogFile(
 
 public sealed record DailyCommitStat(string Date, int Commits, int FilesChanged);
 
-public sealed record AppCommitStat(string App, int Commits, string LatestSha, string LatestDate);
+public sealed record AppCommitStat(string App, int Commits, string LatestSha, string LatestDate, int FilesChanged);
 
 public sealed record DevHubOverviewResponse(
     string GeneratedAtUtc,
@@ -197,7 +197,10 @@ public sealed record DevHubOverviewResponse(
     IReadOnlyList<DailyCommitStat> CommitsByDay,
     IReadOnlyList<GitWaveCount> CommitsByWave,
     IReadOnlyList<GitCommitEntry> TopRecentCommits,
-    IReadOnlyList<AppCommitStat> TopActiveApps);
+    IReadOnlyList<AppCommitStat> TopActiveApps,
+    int RecentCommits,
+    string RecentFrom,
+    string RecentTo);
 
 public sealed record ReleaseNoteRecord(
     string Id,

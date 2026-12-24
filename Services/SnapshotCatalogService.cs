@@ -107,14 +107,19 @@ public sealed class SnapshotCatalogService
             .Select(g => new DailyCommitStat(g.Key, g.Count(), g.Sum(x => x.FilesChanged)))
             .ToList();
 
-        var topActiveApps = s.Git.Commits
+        // Tuần gần nhất tính theo lần ghi mới nhất trong bản chụp, không theo ngày hôm nay.
+        var recentTo = commitsByDay.LastOrDefault()?.Date ?? string.Empty;
+        var recentFrom = DateOnly.TryParse(recentTo, out var last) ? last.AddDays(-6).ToString("yyyy-MM-dd") : string.Empty;
+        var recent = s.Git.Commits.Where(c => c.DateIso is { Length: >= 10 } && string.CompareOrdinal(c.DateIso[..10], recentFrom) >= 0).ToList();
+
+        var topActiveApps = recent
             .GroupBy(c => c.App)
             .Select(g =>
             {
                 var latest = g.OrderByDescending(x => x.DateIso).First();
-                return new AppCommitStat(g.Key, g.Count(), latest.ShortSha, latest.DateIso);
+                return new AppCommitStat(g.Key, g.Count(), latest.ShortSha, latest.DateIso, g.Sum(x => x.FilesChanged));
             })
-            .OrderByDescending(a => a.Commits)
+            .OrderByDescending(a => a.FilesChanged)
             .ThenBy(a => a.App)
             .Take(10)
             .ToList();
@@ -143,7 +148,10 @@ public sealed class SnapshotCatalogService
             CommitsByDay: commitsByDay,
             CommitsByWave: s.Git.Waves,
             TopRecentCommits: s.Git.Commits.Take(12).ToList(),
-            TopActiveApps: topActiveApps);
+            TopActiveApps: topActiveApps,
+            RecentCommits: recent.Count,
+            RecentFrom: recentFrom,
+            RecentTo: recentTo);
     }
 
     public PagedDocsResponse SearchDocs(string? category, string? query, int page = 1, int pageSize = 15)

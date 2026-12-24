@@ -1,23 +1,13 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { VinaConsentCheckbox } from '../vinacore-ui/index.js';
 
 export function ConsentAccessModal({
   open,
-  initialTab = 'login',
   onClose,
   session,
   onSessionChanged,
   onLogout,
   onToast
 }) {
-  const [tab, setTab] = useState(initialTab);
-  const [email, setEmail] = useState('');
-  const [fullName, setFullName] = useState('');
-  const [phone, setPhone] = useState('');
-  const [role, setRole] = useState('Viewer');
-  const [tier1, setTier1] = useState(false);
-  const [tier2, setTier2] = useState(false);
-  const [showError, setShowError] = useState(false);
   const [busy, setBusy] = useState(false);
   const [consentHistory, setConsentHistory] = useState(null);
   const backdropDownRef = useRef(false);
@@ -29,8 +19,6 @@ export function ConsentAccessModal({
 
   useEffect(() => {
     if (!open) return;
-    setTab(initialTab || 'login');
-    setShowError(false);
 
     if (session?.authenticated) {
       const uid = session.userId || session.email || '';
@@ -49,62 +37,13 @@ export function ConsentAccessModal({
     } else {
       setConsentHistory(null);
     }
-  }, [open, initialTab, session]);
+  }, [open, session]);
 
   if (!open) return null;
 
   const startSsoLogin = () => {
     const returnTo = `${window.location.pathname}${window.location.search}`;
     window.location.assign(`${ssoLoginUrl}?returnTo=${encodeURIComponent(returnTo)}`);
-  };
-
-  const handleRegisterSubmit = async (e) => {
-    e.preventDefault();
-    if (!tier1) {
-      setShowError(true);
-      return;
-    }
-    setBusy(true);
-    try {
-      const res = await fetch('/api/auth/register', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        credentials: 'include',
-        body: JSON.stringify({
-          email,
-          fullName,
-          phone,
-          role,
-          consentProfileAndLogin: tier1,
-          consentPreferencesAndAiHistory: tier2
-        })
-      });
-      const data = await res.json();
-      if (!res.ok) {
-        onToast?.(data.message || 'Không thể đăng ký tài khoản.');
-        return;
-      }
-      const nextSession = {
-        authenticated: true,
-        name: data.session?.fullName || fullName,
-        email: data.session?.email || email,
-        tenant: data.session?.tenant || 'VinaCore',
-        roles: data.session?.roles || [role],
-        consentTier1: true,
-        consentTier2: Boolean(tier2),
-        ssoAuthority,
-        ssoLoginUrl,
-        ssoRegisterUrl,
-        ssoPortalUrl
-      };
-      onSessionChanged?.(nextSession);
-      onToast?.(`Đã đăng ký vai trò ${role} & lưu đồng thuận NĐ 13/2023.`);
-      onClose?.();
-    } catch {
-      onToast?.('Lỗi kết nối khi đăng ký tài khoản.');
-    } finally {
-      setBusy(false);
-    }
   };
 
   const handleRevoke = async (tier2Only) => {
@@ -124,7 +63,6 @@ export function ConsentAccessModal({
         if (!tier2Only) {
           await onLogout?.();
         } else {
-          setTier2(false);
           onToast?.('Đã tắt đồng thuận Mức 2 (lịch sử hội thoại Copilot).');
         }
       }
@@ -260,141 +198,34 @@ export function ConsentAccessModal({
             ) : null}
           </div>
         ) : (
-          <div style={{ display: 'grid', gap: '14px' }}>
-            <div className="dh-tabs" style={{ marginBottom: 0 }}>
+          <div style={{ display: 'grid', gap: '12px', padding: '4px 0' }}>
+            <p style={{ margin: 0, fontSize: '13.5px', lineHeight: 1.55, color: '#334155' }}>
+              Hệ thống sử dụng <strong>MiniSSO Tập trung</strong> để xác thực tài khoản &amp; tổ chức dùng chung cho toàn bộ hệ sinh thái VinaCore. Nếu bạn đã đăng nhập trên MiniSSO, phiên làm việc sẽ tự động kết nối trong 1 lần bấm.
+            </p>
+
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', alignItems: 'center' }}>
               <button
                 type="button"
-                className={`dh-tab-btn ${tab === 'login' ? 'active' : ''}`}
-                onClick={() => setTab('login')}
+                className="vc-btn vc-btn-primary"
+                style={{ flex: '1 1 220px' }}
+                onClick={startSsoLogin}
               >
-                Đăng nhập (MiniSSO)
+                Đăng nhập tập trung qua MiniSSO →
               </button>
-              <button
-                type="button"
-                className={`dh-tab-btn ${tab === 'register' ? 'active' : ''}`}
-                onClick={() => setTab('register')}
+              <a
+                href={ssoRegisterUrl}
+                className="vc-btn"
+                style={{ flex: '0 1 auto' }}
               >
-                Đăng ký (NĐ 13/2023)
-              </button>
+                Đăng ký tài khoản mới
+              </a>
             </div>
 
-            {tab === 'login' ? (
-              <div style={{ display: 'grid', gap: '12px', padding: '4px 0' }}>
-                <p style={{ margin: 0, fontSize: '13.5px', lineHeight: 1.55, color: '#334155' }}>
-                  Hệ thống sử dụng <strong>MiniSSO Tập trung</strong> để xác thực tài khoản &amp; tổ chức dùng chung cho toàn bộ hệ sinh thái VinaCore. Nếu bạn đã đăng nhập trên MiniSSO, phiên làm việc sẽ tự động kết nối trong 1 lần bấm.
-                </p>
-
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', alignItems: 'center' }}>
-                  <button
-                    type="button"
-                    className="vc-btn vc-btn-primary"
-                    style={{ flex: '1 1 220px' }}
-                    onClick={startSsoLogin}
-                  >
-                    Đăng nhập tập trung qua MiniSSO →
-                  </button>
-                  <a
-                    href={ssoRegisterUrl}
-                    className="vc-btn"
-                    style={{ flex: '0 1 auto' }}
-                  >
-                    Đăng ký tài khoản mới
-                  </a>
-                </div>
-
-                <div style={{ fontSize: '12.5px', color: '#64748b', display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: '8px' }}>
-                  <a href={ssoPortalUrl} style={{ color: '#2563eb', textDecoration: 'underline' }}>
-                    ← Quay lại Cổng 39 Ứng dụng VinaCore
-                  </a>
-                  <button
-                    type="button"
-                    className="vc-consent-policy-link"
-                    onClick={() => setTab('register')}
-                  >
-                    Hoặc đăng ký tài khoản thử nghiệm NĐ 13 tại đây
-                  </button>
-                </div>
-              </div>
-            ) : (
-              <div style={{ display: 'grid', gap: '12px' }}>
-                <div className="dh-callout" style={{ margin: 0, display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '10px' }}>
-                  <span>Khuyên dùng: Đăng ký tài khoản tập trung một lần cho tất cả 39 ứng dụng tại MiniSSO.</span>
-                  <a href={ssoRegisterUrl} className="vc-btn vc-btn-primary">
-                    Đăng ký tài khoản mới trên MiniSSO →
-                  </a>
-                </div>
-
-                <form onSubmit={handleRegisterSubmit} style={{ display: 'grid', gap: '12px' }}>
-                  <div className="vc-grid-2 vc-form-grid">
-                    <label style={{ display: 'grid', gap: '4px', fontSize: '13px', fontWeight: 600 }}>
-                      Họ và tên
-                      <input
-                        type="text"
-                        className="vc-input"
-                        value={fullName}
-                        onChange={(e) => setFullName(e.target.value)}
-                        placeholder="Nguyễn Văn A"
-                        required
-                      />
-                    </label>
-                    <label style={{ display: 'grid', gap: '4px', fontSize: '13px', fontWeight: 600 }}>
-                      Email công việc
-                      <input
-                        type="email"
-                        className="vc-input"
-                        value={email}
-                        onChange={(e) => setEmail(e.target.value)}
-                        placeholder="dev@vinacore.vn"
-                        required
-                      />
-                    </label>
-                  </div>
-
-                  <div className="vc-grid-2 vc-form-grid">
-                    <label style={{ display: 'grid', gap: '4px', fontSize: '13px', fontWeight: 600 }}>
-                      Số điện thoại
-                      <input
-                        type="text"
-                        className="vc-input"
-                        value={phone}
-                        onChange={(e) => setPhone(e.target.value)}
-                        placeholder="0909xxxxxx"
-                      />
-                    </label>
-                    <label style={{ display: 'grid', gap: '4px', fontSize: '13px', fontWeight: 600 }}>
-                      Vai trò làm việc (RBAC)
-                      <select className="vc-select" value={role} onChange={(e) => setRole(e.target.value)}>
-                        <option value="Viewer">Viewer (Chỉ đọc — đăng nhập MiniSSO để nhận quyền Developer/Admin)</option>
-                      </select>
-                    </label>
-                  </div>
-
-                  <VinaConsentCheckbox
-                    consentProfileAndLogin={tier1}
-                    consentPreferencesAndAiHistory={tier2}
-                    onChange={({ consentProfileAndLogin, consentPreferencesAndAiHistory }) => {
-                      setTier1(consentProfileAndLogin);
-                      setTier2(consentPreferencesAndAiHistory);
-                    }}
-                    showError={showError}
-                  />
-
-                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', justifyContent: 'space-between', alignItems: 'center' }}>
-                    <button
-                      type="submit"
-                      className="vc-btn vc-btn-primary"
-                      disabled={busy || !tier1}
-                      title={!tier1 ? 'Cần tích đồng ý Mức 1 theo NĐ 13/2023/NĐ-CP' : ''}
-                    >
-                      {busy ? 'Đang đăng ký...' : 'Hoàn tất Đăng ký & Lưu Đồng thuận'}
-                    </button>
-                    <button type="button" className="vc-btn" onClick={() => setTab('login')}>
-                      Đã có tài khoản? Đăng nhập MiniSSO
-                    </button>
-                  </div>
-                </form>
-              </div>
-            )}
+            <div style={{ fontSize: '12.5px', color: '#64748b', display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: '8px' }}>
+              <a href={ssoPortalUrl} style={{ color: '#2563eb', textDecoration: 'underline' }}>
+                ← Quay lại Cổng 39 Ứng dụng VinaCore
+              </a>
+            </div>
           </div>
         )}
       </div>

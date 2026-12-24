@@ -1,5 +1,5 @@
 /* ==========================================================================
-   MiniDevHub — VinaCore UI/UX Pro Max 1-Sidebar + Topbar Hub (Light #00703c)
+   MiniDevHub — VinaCore UI/UX Pro Max 1-Sidebar + Topbar Hub (Light var(--vc-brand))
    ========================================================================== */
 .vc-sidebar {
   width: 260px;
@@ -48,15 +48,15 @@
 
 .vc-nav-item:hover {
   background: #f1f5f9;
-  color: #00703c;
+  color: var(--vc-brand);
   font-weight: 600;
 }
 
 .vc-nav-item.active {
   background: #ecfdf5;
-  color: #00703c;
+  color: var(--vc-brand);
   font-weight: 700;
-  box-shadow: inset 3px 0 0 #00703c;
+  box-shadow: inset 3px 0 0 var(--vc-brand);
 }
 
 .vc-topbar-actions,
@@ -86,7 +86,7 @@
 .vc-sidebar-toggle-btn:hover {
   background: #ecfdf5;
   border-color: #a7f3d0;
-  color: #00703c;
+  color: var(--vc-brand);
 }
 
 .dh-brand-mark {
@@ -95,7 +95,7 @@
   width: 32px;
   height: 32px;
   border-radius: 9px;
-  background: linear-gradient(135deg, #008a4a, #00703c);
+  background: linear-gradient(135deg, #008a4a, var(--vc-brand));
   color: #ffffff;
   font-size: 12px;
   font-weight: 800;
@@ -535,7 +535,7 @@
   }
 }
 
-/* Sticky Clean White Topbar — VinaCore UI/UX Pro Max (#00703c) */
+/* Sticky Clean White Topbar — VinaCore UI/UX Pro Max (var(--vc-brand)) */
 .vc-topbar {
   position: sticky;
   top: 0;
@@ -546,23 +546,23 @@
   padding: 10px 20px;
 }
 .vc-topbar .dh-brand-mark {
-  background: linear-gradient(135deg, #008a4a, #00703c);
+  background: linear-gradient(135deg, #008a4a, var(--vc-brand));
   color: #ffffff;
 }
 .vc-btn-primary,
 .vc-topbar .vc-btn-primary {
-  background: #00703c;
-  border-color: #00703c;
+  background: var(--vc-brand);
+  border-color: var(--vc-brand);
   color: #ffffff;
 }
 .vc-btn-primary:hover:not(:disabled),
 .vc-topbar .vc-btn-primary:hover:not(:disabled) {
-  background: #005a30;
-  border-color: #005a30;
+  background: color-mix(in srgb, var(--vc-brand) 82%, #000);
+  border-color: color-mix(in srgb, var(--vc-brand) 82%, #000);
 }
 
 body {
-  background: #f3f6f5;
+  margin: 0; background: #f3f6f5;
 }
 
 .vsky-main .dh-page-subbar {
@@ -659,3 +659,11 @@ html, body, #root, .vsky-shell, .vsky-main, .content-body, .wrap {
     vertical-align: middle;
   }
 }
+
+html:root { --vc-brand: #035814; --vsky-brand: var(--vc-brand); --vsky-brand-hover: color-mix(in srgb, var(--vc-brand) 82%, #000); --vsky-brand-soft: color-mix(in srgb, var(--vc-brand) 9%, #fff); --vsky-brand-border: color-mix(in srgb, var(--vc-brand) 32%, #fff); }
+html body .vc-copilot-fab { background: var(--vc-brand); }
+.vsky-main:has(> .cb) { padding: 0; max-width: none; }
+.vsky-main:has(> .cb) .dh-page-subbar { margin: 0; border-width: 0 0 1px; border-radius: 0; padding: 8px 32px; }
+/* Ô bảng xuống dòng theo từ, bảng rộng quá thì cuộn ngang trong khung */
+html body .vc-table-wrap .vc-table :is(th, td), html body .table-wrap :is(th, td), .dh-doc-article :is(th, td) { overflow-wrap: break-word; word-break: normal; }
+.dh-doc-article table { display: block; overflow-x: auto; }

@@ -75,59 +75,59 @@ flowchart LR
 | :--- | :--- | :--- |
 | **MacroFlowAtlas** | Bản đồ dòng vốn vĩ mô 9 ngành / 45 tiểu ngành, 10.051 xã phường VN & 46 quốc gia, dự báo 2026–2036 | `https://macroflowatlas.onrender.com` |
 | **PersonalOpsHub** | Trung tâm Sourcing 1688/TikTok (117 SKU / 15 ngành), Job quét, Video Render Studio, P&L 7 bậc thuế 2026, Bản đồ lô hàng & Thư viện Nghiệp vụ – Đối chiếu Luật | `https://personalopshub.onrender.com` |
-| **MiniPIM** | Quản trị dữ liệu sản phẩm chuẩn (`Mst_Product` 4 tab, BOM đa dòng, Spec/Price, OrderPO, POS, Import hàng loạt) | `https://minipim.onrender.com` |
-| **MiniPricing** | Động cơ tính giá bán, biểu giá theo đại lý/vùng miền, chiết khấu bậc thang & kiểm soát biên lợi nhuận | `https://minipricing.onrender.com` |
+| **MiniPIM** | Quản trị dữ liệu sản phẩm chuẩn (`Mst_Product` 4 tab, BOM đa dòng, Spec/Price, OrderPO, POS, Import hàng loạt) | `https://minipim-26na.onrender.com` |
+| **MiniPricing** | Động cơ tính giá bán, biểu giá theo đại lý/vùng miền, chiết khấu bậc thang & kiểm soát biên lợi nhuận | `https://minipricing-8wsn.onrender.com` |
 
 ### B. Miền Chính Ngạch, Xuất Xứ, Truy Xuất, Kho & Chống Giả (4 App)
 | Ứng dụng | Vai trò thực tế trong source | URL Live đã xác minh |
 | :--- | :--- | :--- |
 | **MiniOrigin** | Chứng nhận xuất xứ, sự kiện chuỗi cung ứng CTE/KDE/GLN & hồ sơ minh bạch xuất nhập khẩu | `https://miniorigin-huug.onrender.com` |
-| **MiniTrace** | Truy xuất nguồn gốc GS1/InBrand (Lô 8 chặng, tồn Serial 45 cột, 9 luồng quét, nhập/xuất thành phẩm, báo cáo XNT) | `https://minitrace.onrender.com` |
-| **MiniWMS** | Quản lý kho đa dòng (`InvIn`, `InvOut` kiểm tồn live, `InvMoveOrd` điều chuyển, `InvAudit` kiểm kê, thẻ kho CSV, 25 báo cáo) | `https://miniwms.onrender.com` |
-| **MiniStamp** | Tem QR chống giả InBrand & Bảo hành điện tử (sinh lô QR, nhập/xuất gán QR, quét GPS phát hiện tráo hàng/vượt tuyến) | `https://ministamp.onrender.com` |
+| **MiniTrace** | Truy xuất nguồn gốc GS1/InBrand (Lô 8 chặng, tồn Serial 45 cột, 9 luồng quét, nhập/xuất thành phẩm, báo cáo XNT) | `https://minitrace-pfb4.onrender.com` |
+| **MiniWMS** | Quản lý kho đa dòng (`InvIn`, `InvOut` kiểm tồn live, `InvMoveOrd` điều chuyển, `InvAudit` kiểm kê, thẻ kho CSV, 25 báo cáo) | `https://miniwms-iegk.onrender.com` |
+| **MiniStamp** | Tem QR chống giả InBrand & Bảo hành điện tử (sinh lô QR, nhập/xuất gán QR, quét GPS phát hiện tráo hàng/vượt tuyến) | `https://ministamp-adcz.onrender.com` |
 
 ### C. Miền Bán Hàng, Showroom, Phân Phối & Đại Lý (5 App)
 | Ứng dụng | Vai trò thực tế trong source | URL Live đã xác minh |
 | :--- | :--- | :--- |
-| **MiniHTC** | **Hệ thống lõi Bán hàng & Quản trị doanh nghiệp** (7 phân hệ, Operations, 952 màn hình & 107 báo cáo: Bán hàng, Kho, Tài chính, Xưởng, Bảo hành) | `https://minihtc.onrender.com` |
-| **MiniDMS** | **Quản lý Bán hàng & Phân phối Đại lý** (189 phân hệ, 89 báo cáo `Rpt*`, SOR/DC, Car-VIN, LXX, Hợp đồng ngoại/LC/Tờ khai HQ, Thanh toán, Bảo lãnh ngân hàng) | `https://minidms-tk.onrender.com` |
-| **MiniSales** | Quản lý Đơn hàng bán, Hợp đồng bán, Đặt cọc, Lệnh giao hàng (`DeliveryOrder`) & Phê duyệt chính sách bán hàng | `https://minisales.onrender.com` |
-| **MiniShowroom** | Trải nghiệm Showroom 360°, Thu thập Lead, Đăng ký lái thử (`TestDrive`), Báo giá lăn bánh & Chốt Deal gán xe/sản phẩm | `https://minishowroom.onrender.com` |
-| **MiniPromo** | Quản lý Chiến dịch khuyến mãi, Sinh & Đổi mã Voucher (`Redeem`), Mini-game quay thưởng & Đổi quà đa kênh | `https://minipromo-zoq3.onrender.com` |
+| **MiniHTC** | **Hệ thống lõi Bán hàng & Quản trị doanh nghiệp** (7 phân hệ, Operations, 952 màn hình & 107 báo cáo: Bán hàng, Kho, Tài chính, Xưởng, Bảo hành) | `https://minihtc-vbx1.onrender.com` |
+| **MiniDMS** | **Quản lý Bán hàng & Phân phối Đại lý** (189 phân hệ, 89 báo cáo `Rpt*`, SOR/DC, Car-VIN, LXX, Hợp đồng ngoại/LC/Tờ khai HQ, Thanh toán, Bảo lãnh ngân hàng) | `https://minidms-v2.onrender.com` |
+| **MiniSales** | Quản lý Đơn hàng bán, Hợp đồng bán, Đặt cọc, Lệnh giao hàng (`DeliveryOrder`) & Phê duyệt chính sách bán hàng | `https://minisales-v2.onrender.com` |
+| **MiniShowroom** | Trải nghiệm Showroom 360°, Thu thập Lead, Đăng ký lái thử (`TestDrive`), Báo giá lăn bánh & Chốt Deal gán xe/sản phẩm | `https://minishowroom-b4f4.onrender.com` |
+| **MiniPromo** | Quản lý Chiến dịch khuyến mãi, Sinh & Đổi mã Voucher (`Redeem`), Mini-game quay thưởng & Đổi quà đa kênh | `https://minipromo.onrender.com` |
 
 ### D. Miền Dịch Vụ Sau Bán, Bảo Hành, Phụ Tùng & Bảo Hiểm (6 App)
 | Ứng dụng | Vai trò thực tế trong source | URL Live đã xác minh |
 | :--- | :--- | :--- |
-| **MiniService** | **Trung tâm Dịch vụ Sau bán & Xưởng sửa chữa** (110 phân hệ, 52 báo cáo: Lệnh sửa chữa `RO` đa dòng Công việc/Phụ tùng tới `FNS`, Bảo hành NPP/Hãng, Khiếu nại `Complain`, CSKH 24h/72h/MACE, Kho phụ tùng xưởng, Công nợ KH/BH/NCC) | `https://miniservice-hytf.onrender.com` |
-| **MiniBooking** | Đặt lịch hẹn bảo dưỡng, sửa chữa & điều phối khoang xưởng/kỹ thuật viên trực tuyến | `https://minibooking.onrender.com` |
-| **MiniParts** | Danh mục phụ tùng/linh kiện thay thế, đặt hàng NCC & luân chuyển phụ tùng giữa các điểm dịch vụ/đại lý | `https://miniparts.onrender.com` |
-| **MiniVehicle** | Quản lý Hồ sơ xe/tài sản giá trị cao, Số khung VIN/Serial, Model, Phiên bản & lịch sử vòng đời | `https://minivehicle.onrender.com` |
-| **MiniInsurance** | Hợp đồng bảo hiểm vật chất, tính phí tự động, cấp đơn, giám định bồi thường (`Claims/Assess/Payout`) & liên kết xưởng | `https://miniinsurance.onrender.com` |
-| **MiniMobile** | Cổng Mobile/Tablet cho khách hàng & cố vấn: Đặt hẹn, Đăng ký hội viên, Theo dõi RO, Điểm thưởng, 14 báo cáo & Showroom 360 | `https://minimobile-tk.onrender.com` |
+| **MiniService** | **Trung tâm Dịch vụ Sau bán & Xưởng sửa chữa** (110 phân hệ, 52 báo cáo: Lệnh sửa chữa `RO` đa dòng Công việc/Phụ tùng tới `FNS`, Bảo hành NPP/Hãng, Khiếu nại `Complain`, CSKH 24h/72h/MACE, Kho phụ tùng xưởng, Công nợ KH/BH/NCC) | `https://miniservice-ev12.onrender.com` |
+| **MiniBooking** | Đặt lịch hẹn bảo dưỡng, sửa chữa & điều phối khoang xưởng/kỹ thuật viên trực tuyến | `https://minibooking-v2.onrender.com` |
+| **MiniParts** | Danh mục phụ tùng/linh kiện thay thế, đặt hàng NCC & luân chuyển phụ tùng giữa các điểm dịch vụ/đại lý | `https://miniparts-yzv3.onrender.com` |
+| **MiniVehicle** | Quản lý Hồ sơ xe/tài sản giá trị cao, Số khung VIN/Serial, Model, Phiên bản & lịch sử vòng đời | `https://minivehicle-x8ln.onrender.com` |
+| **MiniInsurance** | Hợp đồng bảo hiểm vật chất, tính phí tự động, cấp đơn, giám định bồi thường (`Claims/Assess/Payout`) & liên kết xưởng | `https://miniinsurance-n1vy.onrender.com` |
+| **MiniMobile** | Cổng Mobile/Tablet cho khách hàng & cố vấn: Đặt hẹn, Đăng ký hội viên, Theo dõi RO, Điểm thưởng, 14 báo cáo & Showroom 360 | `https://minimobile-v2.onrender.com` |
 
 ### E. Miền Hợp Đồng, Ký Số, Thanh Toán, Đối Soát, Hóa Đơn & Kế Toán (7 App)
 | Ứng dụng | Vai trò thực tế trong source | URL Live đã xác minh |
 | :--- | :--- | :--- |
 | **MiniContract** | Hợp đồng điện tử QContract (Đa bên ký, mẫu PDF, tạo & ký hàng loạt, ký CKS/OTP/ESign, kho lưu trữ chứng từ) | `https://minicontract-512u.onrender.com` |
-| **MiniSign** | Hạ tầng Ký số tập trung (RSA/XAdES/PDF/XML, quản lý chứng thư số, thu hồi cert, quy trình Envelope/OTP) | `https://minisign-9tjk.onrender.com` |
-| **MiniPay** | Cổng Thanh toán điện tử (VietQR, VNPay, MoMo), thu hộ, đối soát giao dịch & webhook trạng thái thanh toán | `https://minipay-mje6.onrender.com` |
-| **MiniReconcile** | Đối soát công nợ đối tác tự động, khớp lệnh sao kê ngân hàng & lập biên bản đối chiếu công nợ | `https://minireconcile.onrender.com` |
+| **MiniSign** | Hạ tầng Ký số tập trung (RSA/XAdES/PDF/XML, quản lý chứng thư số, thu hồi cert, quy trình Envelope/OTP) | `https://minisign.onrender.com` |
+| **MiniPay** | Cổng Thanh toán điện tử (VietQR, VNPay, MoMo), thu hộ, đối soát giao dịch & webhook trạng thái thanh toán | `https://minipay-yvvf.onrender.com` |
+| **MiniReconcile** | Đối soát công nợ đối tác tự động, khớp lệnh sao kê ngân hàng & lập biên bản đối chiếu công nợ | `https://minireconcile-v2.onrender.com` |
 | **QinvoiceLite** | Hóa đơn điện tử chuẩn TT78 / NĐ 70 (ký số XAdES-BES, 4 cổng CQT Hilo/EFY/CyberLotus/Mock, thông báo sai sót 04/SS, 209 phân hệ EQR) | `https://qinvoicelite.onrender.com` |
-| **MiniTVAN** | Cổng truyền nhận HĐĐT trực tiếp Tổng cục Thuế (`TCT 202`, NVAT/1VAT đa dòng, XML/PDF/QR, `Mst_NNT`, CKS) | `https://minitvan-tk.onrender.com` |
-| **MiniAccounting** | Kế toán kép & Sổ cái (Hệ thống tài khoản TT133/200, định khoản tự động `post-sale`, Cân đối phát sinh, KQKD, CĐKT, Khóa sổ kỳ) | `https://miniaccounting.onrender.com` |
+| **MiniTVAN** | Cổng truyền nhận HĐĐT trực tiếp Tổng cục Thuế (`TCT 202`, NVAT/1VAT đa dòng, XML/PDF/QR, `Mst_NNT`, CKS) | `https://minitvan.onrender.com` |
+| **MiniAccounting** | Kế toán kép & Sổ cái (Hệ thống tài khoản TT133/200, định khoản tự động `post-sale`, Cân đối phát sinh, KQKD, CĐKT, Khóa sổ kỳ) | `https://miniaccounting-ezw7.onrender.com` |
 
 ### F. Miền Khách Hàng, Truyền Thông & Hạ Tầng Quản Trị (9 App)
 | Ứng dụng | Vai trò thực tế trong source | URL Live đã xác minh |
 | :--- | :--- | :--- |
-| **MiniCSKH** | CSKH 360° (210 phân hệ, 35 báo cáo, eTicket V20 SLA, Tổng đài CTI tự tạo Ticket, Zalo OA Webhook, Chat & Video Call WebRTC, KB) | `https://minicskh-4pir.onrender.com` |
-| **MiniLoyalty** | Khách hàng thân thiết & Tích điểm (79 phân hệ, Hội viên 89 cột, Hạng thẻ, Voucher, Quyết toán điểm từ RO) | `https://miniloyalty-pj9w.onrender.com` |
-| **MiniNotify** | Trung tâm Thông báo đa kênh (Email, SMS, Zalo ZNS, Push Notification, gửi hàng loạt & hàng đợi Retry) | `https://mininotify-yw4g.onrender.com` |
-| **MiniSSO** | Identity Provider OIDC/OAuth2 RS256 & Kiểm tra bản quyền dùng chung cho toàn bộ 35 ứng dụng | `https://minisso.onrender.com` |
-| **MiniRBAC** | Quản trị Phân quyền tập trung theo Vai trò (RBAC), Nhóm quyền, Menu & Chính sách truy cập | `https://minirbac.onrender.com` |
-| **MiniHR** | Quản trị Nhân sự, Phòng ban, Hồ sơ nhân viên, Nghỉ phép & Bảng lương/Hoa hồng | `https://minihr-kz1i.onrender.com` |
-| **MiniGeo** | Danh mục Địa giới Hành chính Việt Nam 2025 (Tỉnh/Thành, Xã/Phường, tọa độ, tính khoảng cách & vùng phục vụ) | `https://minigeo-fz3y.onrender.com` |
-| **MiniForm** | Trình tạo Biểu mẫu động (Dynamic Form Builder), khảo sát khách hàng & luồng phê duyệt | `https://miniform.onrender.com` |
-| **MiniGate** | API Gateway & MobileGate Hub (Định tuyến, API Keys, Fleet BI, Playground tích hợp liên ứng dụng) | `https://minigate-pasj.onrender.com` |
+| **MiniCSKH** | CSKH 360° (210 phân hệ, 35 báo cáo, eTicket V20 SLA, Tổng đài CTI tự tạo Ticket, Zalo OA Webhook, Chat & Video Call WebRTC, KB) | `https://minicskh-2afa.onrender.com` |
+| **MiniLoyalty** | Khách hàng thân thiết & Tích điểm (79 phân hệ, Hội viên 89 cột, Hạng thẻ, Voucher, Quyết toán điểm từ RO) | `https://miniloyalty-28im.onrender.com` |
+| **MiniNotify** | Trung tâm Thông báo đa kênh (Email, SMS, Zalo ZNS, Push Notification, gửi hàng loạt & hàng đợi Retry) | `https://mininotify-take.onrender.com` |
+| **MiniSSO** | Identity Provider OIDC/OAuth2 RS256 & Kiểm tra bản quyền dùng chung cho toàn bộ 35 ứng dụng | `https://minisso-pw2f.onrender.com` |
+| **MiniRBAC** | Quản trị Phân quyền tập trung theo Vai trò (RBAC), Nhóm quyền, Menu & Chính sách truy cập | `https://minirbac-0tip.onrender.com` |
+| **MiniHR** | Quản trị Nhân sự, Phòng ban, Hồ sơ nhân viên, Nghỉ phép & Bảng lương/Hoa hồng | `https://minihr-yukw.onrender.com` |
+| **MiniGeo** | Danh mục Địa giới Hành chính Việt Nam 2025 (Tỉnh/Thành, Xã/Phường, tọa độ, tính khoảng cách & vùng phục vụ) | `https://minigeo.onrender.com` |
+| **MiniForm** | Trình tạo Biểu mẫu động (Dynamic Form Builder), khảo sát khách hàng & luồng phê duyệt | `https://miniform-v2.onrender.com` |
+| **MiniGate** | API Gateway & MobileGate Hub (Định tuyến, API Keys, Fleet BI, Playground tích hợp liên ứng dụng) | `https://minigate-iskv.onrender.com` |
 
 ---
 

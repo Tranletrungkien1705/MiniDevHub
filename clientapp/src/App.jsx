@@ -140,7 +140,6 @@ function AppInner() {
   const [ssoError, setSsoError] = useState('');
   const [loggedOut, setLoggedOut] = useState(false);
   const [accessModalOpen, setAccessModalOpen] = useState(false);
-  const [accessModalTab, setAccessModalTab] = useState('login');
   const [cmdOpen, setCmdOpen] = useState(false);
   const [cmdQuery, setCmdQuery] = useState('');
   const [releaseRefresh, setReleaseRefresh] = useState(0);
@@ -450,7 +449,6 @@ function AppInner() {
               type="button"
               className="vc-btn vc-btn-primary dh-user-btn"
               onClick={() => {
-                setAccessModalTab('login');
                 setAccessModalOpen(true);
               }}
               title="Thông tin Tài khoản & Tổ chức MiniSSO"
@@ -477,7 +475,7 @@ function AppInner() {
             />
           </div>
         ) : null}
-        {route.view === 'overview' ? <OverviewPage overview={overview} onNavigate={navigate} onToast={showToast} /> : null}
+        {route.view === 'overview' ? <OverviewPage onNavigate={navigate} onToast={showToast} /> : null}
         {route.view === 'docs' ? <DocsCatalogPage slug={route.slug} onNavigate={navigate} onToast={showToast} /> : null}
         {route.view === 'git-history' ? <GitHistoryPage onToast={showToast} /> : null}
         {route.view === 'platform-lib' ? <PlatformLibPage onToast={showToast} /> : null}
@@ -496,7 +494,6 @@ function AppInner() {
 
       <ConsentAccessModal
         open={accessModalOpen}
-        initialTab={accessModalTab}
         onClose={() => setAccessModalOpen(false)}
         session={session}
         onSessionChanged={(next) => {

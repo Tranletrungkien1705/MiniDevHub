@@ -192,7 +192,7 @@ export function ReleaseNoteDetailPage({ id, onNavigate, onSaved, onToast }) {
               <button
                 type="button"
                 onClick={() => onNavigate?.('/release-notes')}
-                style={{ background: 'none', border: 'none', padding: 0, color: '#00703c', fontWeight: 700, cursor: 'pointer' }}
+                style={{ background: 'none', border: 'none', padding: 0, color: 'var(--vc-brand)', fontWeight: 700, cursor: 'pointer' }}
               >
                 Nhật ký phát hành (Release Notes)
               </button>{' '}

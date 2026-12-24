@@ -205,6 +205,50 @@ public sealed class DevHubPortalTests
     }
 
     [Fact]
+    public async Task EmailWithoutPassword_GetsNoSession()
+    {
+        using var client = _factory.CreateClient();
+        foreach (var url in new[] { "/api/auth/login", "/api/auth/register" })
+            foreach (var role in new[] { "Viewer", "Admin" })
+            {
+                var resp = await client.PostAsJsonAsync(url, new { email = "boss@vinacore.vn", fullName = "Người lạ", role, consentProfileAndLogin = true, consentPreferencesAndAiHistory = true });
+                Assert.Equal(HttpStatusCode.Unauthorized, resp.StatusCode);
+                Assert.False(resp.Headers.Contains("Set-Cookie"));
+            }
+        Assert.False((await client.GetFromJsonAsync<JsonElement>("/api/auth/session")).GetProperty("authenticated").GetBoolean());
+    }
+
+    [Fact]
+    public async Task SessionSignedBeforeThePatch_NoLongerWorks()
+    {
+        const string secret = "unit-test-secret";
+        using var app = _factory.WithWebHostBuilder(b => b.UseSetting("DevHub:AuthSecret", secret));
+        var token = app.Services.GetRequiredService<DevHubAuthService>().IssueToken("a@b.vn", "a@b.vn", "A", "Viewer", true, false);
+        var payload = token.Split('.')[0];
+        var oldKey = System.Security.Cryptography.SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(secret));
+        var oldSignature = Convert.ToBase64String(System.Security.Cryptography.HMACSHA256.HashData(oldKey, System.Text.Encoding.ASCII.GetBytes(payload))).TrimEnd('=').Replace('+', '-').Replace('/', '_');
+
+        async Task<bool> SignedIn(string value)
+        {
+            using var client = app.CreateClient();
+            client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", value);
+            return (await client.GetFromJsonAsync<JsonElement>("/api/auth/session")).GetProperty("authenticated").GetBoolean();
+        }
+        Assert.True(await SignedIn(token));
+        Assert.False(await SignedIn($"{payload}.{oldSignature}"));
+    }
+
+    [Fact]
+    public async Task Overview_CountsTheLatestWeek()
+    {
+        using var client = _factory.CreateClient();
+        var o = await client.GetFromJsonAsync<JsonElement>("/api/overview");
+        Assert.InRange(o.GetProperty("recentCommits").GetInt32(), 1, o.GetProperty("totalCommits").GetInt32());
+        var files = o.GetProperty("topActiveApps").EnumerateArray().Select(a => a.GetProperty("filesChanged").GetInt32()).ToList();
+        Assert.Equal(files.OrderByDescending(x => x), files);
+    }
+
+    [Fact]
     public async Task ReleaseNotes_FullCrudLifecycle_PersistsAndDeletesCleanly()
     {
         using var anonClient = _factory.CreateClient();
@@ -360,7 +404,9 @@ public sealed class DevHubPortalTests
         });
         Assert.Equal(HttpStatusCode.BadRequest, badConsent.StatusCode);
 
-        // Accept Tier 1 + Tier 2 -> 200 OK
+        // Accept Tier 1 + Tier 2 -> 200 OK (chính chủ đã đăng nhập)
+        client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer",
+            _factory.Services.GetRequiredService<DevHubAuthService>().IssueToken("u-consent-test", "consent@vinacore.vn", "Nguyễn Văn Tùng", "Developer", true, true));
         var okConsent = await client.PostAsJsonAsync("/api/v1/consent/accept", new
         {
             userId = "u-consent-test",
@@ -392,15 +438,8 @@ public sealed class DevHubPortalTests
     public async Task Copilot_ReadOnlyTools_ExecuteImmediatelyWithTablesAndExportLinks()
     {
         using var client = _factory.CreateClient();
-        var loginResp = await client.PostAsJsonAsync("/api/auth/login", new
-        {
-            email = "viewer-read@vinacore.vn",
-            fullName = "Viewer User",
-            role = "Viewer",
-            consentProfileAndLogin = true,
-            consentPreferencesAndAiHistory = true
-        });
-        Assert.Equal(HttpStatusCode.OK, loginResp.StatusCode);
+        client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer",
+            _factory.Services.GetRequiredService<DevHubAuthService>().IssueToken("viewer-read@vinacore.vn", "viewer-read@vinacore.vn", "Viewer User", "Viewer", true, true));
 
         var prompts = new Dictionary<string, string>
         {
@@ -436,18 +475,8 @@ public sealed class DevHubPortalTests
 
         // 2. Authenticated Viewer -> 403 Forbidden
         using var viewerClient = _factory.CreateClient();
-        var loginResp = await viewerClient.PostAsJsonAsync("/api/auth/login", new
-        {
-            email = "viewer@vinacore.vn",
-            fullName = "Viewer User",
-            role = "Viewer",
-            consentProfileAndLogin = true,
-            consentPreferencesAndAiHistory = false
-        });
-        Assert.Equal(HttpStatusCode.OK, loginResp.StatusCode);
-        using var loginDoc = JsonDocument.Parse(await loginResp.Content.ReadAsStringAsync());
-        var token = loginDoc.RootElement.GetProperty("accessToken").GetString()!;
-        viewerClient.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
+        viewerClient.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer",
+            _factory.Services.GetRequiredService<DevHubAuthService>().IssueToken("viewer@vinacore.vn", "viewer@vinacore.vn", "Viewer User", "Viewer", true, false));
 
         var viewerResp = await viewerClient.PostAsJsonAsync("/api/v1/copilot/chat", new
         {
@@ -585,7 +614,7 @@ public sealed class DevHubPortalTests
         });
         Assert.Equal(HttpStatusCode.BadRequest, badReg.StatusCode);
 
-        var okReg = await client.PostAsJsonAsync("/api/auth/register", new
+        var noPassword = await client.PostAsJsonAsync("/api/auth/register", new
         {
             email = "reguser@vinacore.vn",
             fullName = "Kỹ Sư Đăng Ký",
@@ -593,9 +622,9 @@ public sealed class DevHubPortalTests
             consentProfileAndLogin = true,
             consentPreferencesAndAiHistory = true
         });
-        Assert.Equal(HttpStatusCode.OK, okReg.StatusCode);
-        var regToken = JsonDocument.Parse(await okReg.Content.ReadAsStringAsync())
-            .RootElement.GetProperty("accessToken").GetString()!;
+        Assert.Equal(HttpStatusCode.Unauthorized, noPassword.StatusCode);
+        var regToken = _factory.Services.GetRequiredService<DevHubAuthService>()
+            .IssueToken("reguser@vinacore.vn", "reguser@vinacore.vn", "Kỹ Sư Đăng Ký", "Viewer", true, true);
 
         using var authedClient = _factory.CreateClient();
         authedClient.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", regToken);

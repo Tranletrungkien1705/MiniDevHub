@@ -8,11 +8,13 @@ public sealed class ReleaseNoteStore : IAsyncDisposable
 {
     private readonly VinaDbConnectionPool _pool;
     private readonly SemaphoreSlim _schemaGate = new(1, 1);
+    private readonly string _connectionString;
     private bool _ready;
 
     public ReleaseNoteStore(string connectionString)
     {
         _pool = new VinaDbConnectionPool(connectionString);
+        _connectionString = connectionString;
     }
 
     public async Task EnsureSchemaAndSeedAsync(CancellationToken ct = default)
@@ -22,6 +24,8 @@ public sealed class ReleaseNoteStore : IAsyncDisposable
         try
         {
             if (_ready) return;
+            // Hai tiến trình khởi động cùng lúc (rolling deploy) phải lần lượt tạo bảng và nạp dữ liệu
+            await using var startupLock = await VinaCore.Core.Data.VinaSafeMigrator.LockStartupAsync(_connectionString, "minidevhub", ct);
             await _pool.ExecuteAsync(async conn =>
             {
                 const string ddl = """

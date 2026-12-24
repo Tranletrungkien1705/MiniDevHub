@@ -32,8 +32,9 @@ public sealed class DevHubAuthService
     {
         var secret = Environment.GetEnvironmentVariable("DEVHUB_AUTH_SECRET")
             ?? config["DevHub:AuthSecret"]
-            ?? "VinaCore-MiniDevHub-Ephemeral-2026-Key";
-        _hmacKey = SHA256.HashData(Encoding.UTF8.GetBytes(secret));
+            ?? Convert.ToHexString(RandomNumberGenerator.GetBytes(32)); // không có khóa cấu hình thì khóa ngẫu nhiên theo lần chạy, không dùng chuỗi cố định trong mã nguồn
+        // v2: phiên ký trước bản này có thể đã cấp không cần mật khẩu, đổi số để mọi phiên cũ hết hiệu lực
+        _hmacKey = SHA256.HashData(Encoding.UTF8.GetBytes(secret + "|session-v2"));
     }
 
     public string NormalizeRole(string? role)

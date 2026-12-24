@@ -222,20 +222,14 @@ static async Task<IResult> HandleLocalConsentAuthAsync(
         return Results.BadRequest(new { error = check.ErrorCode, message = check.Message });
     }
 
-    var role = auth.NormalizeRole(req.Role);
-    var fullName = req.FullName.Trim();
-    var isPrivilegedRole = !role.Equals("Viewer", StringComparison.OrdinalIgnoreCase);
-
-    if (isPrivilegedRole || !string.IsNullOrEmpty(req.Password))
+    // Không mật khẩu thì email chỉ là lời tự khai: bắt đăng nhập qua MiniSSO.
+    var admin = auth.AuthenticateGlobalAdmin(req.Email, req.Password);
+    if (admin is null)
     {
-        var admin = auth.AuthenticateGlobalAdmin(req.Email, req.Password);
-        if (admin is null)
-        {
-            return Results.Json(new { error = "INVALID_CREDENTIALS", message = "Vai trò ghi/quản trị yêu cầu xác thực mật khẩu hợp lệ hoặc đăng nhập qua MiniSSO." }, statusCode: StatusCodes.Status401Unauthorized);
-        }
-        role = admin.Role;
-        if (string.IsNullOrWhiteSpace(fullName)) fullName = admin.FullName;
+        return Results.Json(new { error = "INVALID_CREDENTIALS", message = "Vui lòng đăng nhập bằng tài khoản VinaCore." }, statusCode: StatusCodes.Status401Unauthorized);
     }
+    var role = admin.Role;
+    var fullName = string.IsNullOrWhiteSpace(req.FullName) ? admin.FullName : req.FullName.Trim();
 
     var normalizedEmail = req.Email.Trim().ToLowerInvariant();
     var userId = normalizedEmail;
