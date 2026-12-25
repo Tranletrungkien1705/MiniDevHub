@@ -188,6 +188,7 @@ app.UseDefaultFiles();
 app.UseStaticFiles();
 app.UseAuthentication();
 app.UseAuthorization();
+app.Use(MiniDevHub.Services.AccountGate.InvokeAsync);
 
 app.MapGet("/healthz", (SnapshotCatalogService snapshots, VinaSeedCoordinator seed) =>
     Results.Ok(new
