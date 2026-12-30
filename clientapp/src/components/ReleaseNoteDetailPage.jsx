@@ -1,189 +1,34 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import '../styles/dhx-workbench-v2.css'
+import React, { useMemo, useState } from 'react';
+import { useExactDevRead } from './useExactDevRead.js';
+import { exactRelease, exactCommits } from './devReadState.mjs';
 import { useVinaPageExport } from '../vinacore-ui/index.js';
-import { downloadExportFile } from '../utils/exportDownload.js';
 import { MarkdownViewer } from './MarkdownViewer.jsx';
 
-const EMPTY_FORM = {
-  id: null,
-  releaseCode: '',
-  title: '',
-  waveTag: 'wave-4-platform',
-  targetApps: 'MiniDevHub, MiniRBAC, MiniCopilotHub, MiniNotify',
-  platformVersion: 'v1.0.0',
-  summary: '',
-  highlightsMarkdown: '## Điểm nổi bật phát hành\n- Chuyển đổi màn hình chi tiết sang Full-Page Workspace\n- Kiểm định `dotnet test` & Live Chrome `1440×900`',
-  author: 'VinaCore Engineering',
-  status: 'Published'
-};
+const EMPTY_FORM={id:null,releaseCode:'',title:'',waveTag:'',targetApps:'',platformVersion:'',summary:'',highlightsMarkdown:'',author:'',status:'Draft'};
 
-export function ReleaseNoteDetailPage({ id, onNavigate, onSaved, onToast }) {
-  const isNew = !id || id === 'new';
-  const [form, setForm] = useState(EMPTY_FORM);
-  const [loading, setLoading] = useState(!isNew);
-  const [busy, setBusy] = useState(false);
-  const [commits, setCommits] = useState([]);
-  const [commitFilterApp, setCommitFilterApp] = useState('');
-  const [commitsLoading, setCommitsLoading] = useState(false);
-
-  const loadReleaseNote = useCallback(async () => {
-    if (isNew) {
-      setForm(EMPTY_FORM);
-      setLoading(false);
-      return;
-    }
-    setLoading(true);
-    try {
-      const res = await fetch(`/api/release-notes/${encodeURIComponent(id)}`, { credentials: 'include' });
-      if (!res.ok) {
-        onToast?.('Không tìm thấy Release Note yêu cầu.');
-        setLoading(false);
-        return;
-      }
-      const item = await res.json();
-      setForm({
-        id: item.id,
-        releaseCode: item.releaseCode || '',
-        title: item.title || '',
-        waveTag: item.waveTag || 'wave-4-platform',
-        targetApps: item.targetApps || '',
-        platformVersion: item.platformVersion || 'v1.0.0',
-        summary: item.summary || '',
-        highlightsMarkdown: item.highlightsMarkdown || '',
-        author: item.author || 'VinaCore Engineering',
-        status: item.status || 'Published',
-        createdAtUtc: item.createdAtUtc,
-        updatedAtUtc: item.updatedAtUtc
-      });
-    } catch {
-      onToast?.('Không tải được chi tiết Release Note.');
-    } finally {
-      setLoading(false);
-    }
-  }, [id, isNew, onToast]);
-
-  useEffect(() => {
-    loadReleaseNote();
-  }, [loadReleaseNote]);
-
-  const affectedApps = useMemo(() => {
-    return String(form.targetApps || '')
-      .split(/[,;\n]+/)
-      .map((s) => s.trim())
-      .filter(Boolean);
-  }, [form.targetApps]);
-
-  const loadCommits = useCallback(async () => {
-    setCommitsLoading(true);
-    try {
-      const params = new URLSearchParams({ page: '1', pageSize: '25' });
-      if (commitFilterApp) {
-        params.set('appName', commitFilterApp);
-      } else if (affectedApps.length === 1 && affectedApps[0] !== '_platform') {
-        params.set('appName', affectedApps[0]);
-      }
-      const res = await fetch(`/api/git-history?${params.toString()}`);
-      if (res.ok) {
-        const data = await res.json();
-        setCommits(data?.items || []);
-      }
-    } catch {
-      setCommits([]);
-    } finally {
-      setCommitsLoading(false);
-    }
-  }, [commitFilterApp, affectedApps]);
-
-  useEffect(() => {
-    loadCommits();
-  }, [loadCommits]);
-
-  useVinaPageExport(
-    {
-      title: form.releaseCode ? `Release Note ${form.releaseCode}` : 'Biên tập Release Note',
-      excelLabel: 'Xuất Excel (.xlsx)',
-      pdfLabel: 'In / Tải PDF',
-      onExportExcel: () =>
-        downloadExportFile(
-          `/api/v1/export/release-notes.xlsx?query=${encodeURIComponent(form.releaseCode || form.title || '')}`,
-          `MiniDevHub-${form.releaseCode || 'ReleaseNote'}.xlsx`,
-          onToast
-        ),
-      onExportPdf: () =>
-        downloadExportFile(
-          `/api/v1/export/release-notes.pdf?query=${encodeURIComponent(form.releaseCode || form.title || '')}`,
-          `MiniDevHub-${form.releaseCode || 'ReleaseNote'}.pdf`,
-          onToast
-        )
-    },
-    [form.releaseCode, form.title, onToast]
-  );
-
-  const insertSnippet = (snippet) => {
-    setForm((prev) => ({
-      ...prev,
-      highlightsMarkdown: `${prev.highlightsMarkdown || ''}${prev.highlightsMarkdown?.endsWith('\n') || !prev.highlightsMarkdown ? '' : '\n'}${snippet}`
-    }));
-  };
-
-  const handleSave = async (e) => {
-    e?.preventDefault?.();
-    if (!form.title.trim() || !form.summary.trim()) {
-      onToast?.('Tiêu đề và Tóm tắt phát hành là bắt buộc.');
-      return;
-    }
-    setBusy(true);
-    try {
-      const isEdit = Boolean(form.id);
-      const url = isEdit ? `/api/release-notes/${encodeURIComponent(form.id)}` : '/api/release-notes';
-      const res = await fetch(url, {
-        method: isEdit ? 'PUT' : 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        credentials: 'include',
-        body: JSON.stringify(form)
-      });
-      const body = await res.json().catch(() => ({}));
-      if (!res.ok) {
-        onToast?.(body.message || 'Không thể lưu Release Note.');
-        return;
-      }
-      onToast?.(isEdit ? `Đã cập nhật ${body.releaseCode}` : `Đã tạo mới ${body.releaseCode}`);
-      onSaved?.();
-      if (!isEdit && body?.id) {
-        onNavigate?.(`/release-notes/${encodeURIComponent(body.id)}`);
-      } else {
-        setForm((prev) => ({ ...prev, ...body }));
-      }
-    } finally {
-      setBusy(false);
-    }
-  };
-
-  const handleDelete = async () => {
-    if (!form.id || !window.confirm(`Xóa vĩnh viễn Release Note ${form.releaseCode || form.title}?`)) return;
-    setBusy(true);
-    try {
-      const res = await fetch(`/api/release-notes/${encodeURIComponent(form.id)}`, {
-        method: 'DELETE',
-        credentials: 'include'
-      });
-      if (res.ok) {
-        onToast?.(`Đã xóa ${form.releaseCode || form.id}`);
-        onSaved?.();
-        onNavigate?.('/release-notes');
-      } else {
-        onToast?.('Không xóa được bản ghi Release Note.');
-      }
-    } finally {
-      setBusy(false);
-    }
-  };
-
+export function ReleaseNoteDetailPage({id,onNavigate,onToast}){
+  const isNew=!id||id==='new';
+  const draftTicket=useMemo(()=>({isNew,id}),[isNew,id]),[draft,setDraft]=useState(null);
+  const {data:record,loading,error}=useExactDevRead(isNew?null:'/api/release-notes/'+encodeURIComponent(id),null,x=>exactRelease(x,id));
+  const form=isNew?(draft?.ticket===draftTicket?draft.value:EMPTY_FORM):(record||EMPTY_FORM);
+  const setForm=fn=>{if(isNew)setDraft(prev=>({ticket:draftTicket,value:fn(prev?.ticket===draftTicket?prev.value:EMPTY_FORM)}))};
+  const [commitFilterApp,setCommitFilterApp]=useState('');
+  const affectedApps=useMemo(()=>[...new Set(String(form.targetApps||'').split(/[,;\n]+/).map(s=>s.trim()).filter(Boolean))],[form.targetApps]);
+  const actualApp=affectedApps.includes(commitFilterApp)?commitFilterApp:affectedApps.length===1?affectedApps[0]:'';
+  const params=new URLSearchParams({page:'1',pageSize:'25',appName:actualApp});
+  const commitsRead=useExactDevRead(actualApp?'/api/git-history?'+params.toString():null,draftTicket,x=>exactCommits(x,actualApp));
+  const commits=commitsRead.data||[],commitsLoading=commitsRead.loading;
+  useVinaPageExport(null);
+  const insertSnippet=snippet=>{if(isNew)setForm(prev=>({...prev,highlightsMarkdown:prev.highlightsMarkdown+(prev.highlightsMarkdown&&!prev.highlightsMarkdown.endsWith('\n')?'\n':'')+snippet}));};
+  const handleSave=e=>{e?.preventDefault?.();onToast?.('Nháp cục bộ chưa lưu; ghi Release Note tạm giữ đến khi kiểm định bằng chứng và quyền.')};
+  if(!isNew&&error)return <section className="vc-card" data-dhx-surface="release-detail" role="alert"><strong>Chưa xác minh được đúng ghi chú phát hành.</strong><button type="button" className="vc-btn" onClick={()=>onNavigate?.('/release-notes')}>Quay lại danh sách</button></section>;
   if (loading) {
-    return <div className="vc-card">Đang tải Release Note...</div>;
+    return <div className="vc-card" data-dhx-surface="release-detail">Đang tải Release Note...</div>;
   }
 
   return (
-    <div style={{ display: 'grid', gap: '16px' }}>
+    <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', minWidth: 0, maxWidth:'100%', gap: '16px' }} data-dhx-surface="release-detail">
       {/* Top Breadcrumb & Action Header */}
       <div className="vc-card">
         <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '12px' }}>
@@ -200,11 +45,11 @@ export function ReleaseNoteDetailPage({ id, onNavigate, onSaved, onToast }) {
             </div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
               <h1 style={{ margin: 0, fontSize: '20px', fontWeight: 800, color: '#0f172a' }}>
-                {isNew ? 'Soạn Release Note Mới (Split Markdown Workspace)' : (form.title || form.releaseCode)}
+                {isNew ? 'Nháp Release Note Mới (chưa lưu)' : (form.title || form.releaseCode)}
               </h1>
               <span className="dh-badge dh-badge-blue">{form.waveTag}</span>
               <span className={`dh-badge ${form.status === 'Verified' ? 'dh-badge-green' : form.status === 'Published' ? 'dh-badge-blue' : 'dh-badge-amber'}`}>
-                {form.status}
+                {isNew ? 'Nháp cục bộ chưa lưu' : form.status+' (ghi nhận, chưa phải bằng chứng kiểm định)'}
               </span>
             </div>
           </div>
@@ -214,23 +59,24 @@ export function ReleaseNoteDetailPage({ id, onNavigate, onSaved, onToast }) {
               ← Danh sách Release Notes
             </button>
             {form.id ? (
-              <button type="button" className="vc-btn vc-btn-pdf" disabled={busy} onClick={handleDelete}>
+              <button type="button" className="vc-btn vc-btn-pdf" disabled title="Chưa kiểm định đúng quyền, bản ghi và xác nhận">
                 Xóa bản ghi
               </button>
             ) : null}
-            <button type="button" className="vc-btn vc-btn-primary" disabled={busy} onClick={handleSave}>
-              {busy ? 'Đang lưu...' : form.id ? 'Lưu cập nhật Release Note' : 'Xuất bản Release Note'}
+            <button type="button" className="vc-btn vc-btn-primary" disabled title="Ghi Release Note tạm giữ đến khi kiểm định">
+              {isNew ? 'Nháp chưa lưu' : 'Chỉ xem ghi chú'}
             </button>
           </div>
         </div>
       </div>
 
+      <div role="note" className="vc-card">Bản ghi hiện có chỉ xem. Nháp mới trống, không tự tạo tiêu đề, tác giả, SHA hay kết quả kiểm thử; không lưu/xuất bản/xóa/xuất tệp trước khi kiểm định.</div>
       {/* Metadata & Affected Apps Form */}
       <form onSubmit={handleSave} className="vc-card" style={{ display: 'grid', gap: '12px' }}>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '12px' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 220px), 1fr))', gap: '12px' }}>
           <label style={{ display: 'grid', gap: '4px', fontSize: '13px', fontWeight: 600, gridColumn: '1 / -1' }}>
             Tiêu đề phát hành *
-            <input
+            <input disabled={!isNew}
               type="text"
               className="vc-input"
               required
@@ -241,7 +87,7 @@ export function ReleaseNoteDetailPage({ id, onNavigate, onSaved, onToast }) {
           </label>
           <label style={{ display: 'grid', gap: '4px', fontSize: '13px', fontWeight: 600 }}>
             Đợt phát hành (WaveTag)
-            <select className="vc-select" value={form.waveTag} onChange={(e) => setForm((f) => ({ ...f, waveTag: e.target.value }))}>
+            <select disabled={!isNew} className="vc-select" value={form.waveTag} onChange={(e) => setForm((f) => ({ ...f, waveTag: e.target.value }))}>
               <option value="wave-4-platform">wave-4-platform</option>
               <option value="wave-3-enterprise">wave-3-enterprise</option>
               <option value="wave-2-react-spa">wave-2-react-spa</option>
@@ -250,7 +96,7 @@ export function ReleaseNoteDetailPage({ id, onNavigate, onSaved, onToast }) {
           </label>
           <label style={{ display: 'grid', gap: '4px', fontSize: '13px', fontWeight: 600 }}>
             Trạng thái kiểm định
-            <select className="vc-select" value={form.status} onChange={(e) => setForm((f) => ({ ...f, status: e.target.value }))}>
+            <select disabled className="vc-select" value={form.status} onChange={(e) => setForm((f) => ({ ...f, status: e.target.value }))}>
               <option value="Published">Published</option>
               <option value="Verified">Verified</option>
               <option value="Draft">Draft</option>
@@ -258,7 +104,7 @@ export function ReleaseNoteDetailPage({ id, onNavigate, onSaved, onToast }) {
           </label>
           <label style={{ display: 'grid', gap: '4px', fontSize: '13px', fontWeight: 600 }}>
             Phiên bản Platform
-            <input
+            <input disabled={!isNew}
               type="text"
               className="vc-input"
               value={form.platformVersion}
@@ -267,7 +113,7 @@ export function ReleaseNoteDetailPage({ id, onNavigate, onSaved, onToast }) {
           </label>
           <label style={{ display: 'grid', gap: '4px', fontSize: '13px', fontWeight: 600 }}>
             Tác giả / Nhóm phụ trách
-            <input
+            <input disabled={!isNew}
               type="text"
               className="vc-input"
               value={form.author}
@@ -278,7 +124,7 @@ export function ReleaseNoteDetailPage({ id, onNavigate, onSaved, onToast }) {
 
         <label style={{ display: 'grid', gap: '4px', fontSize: '13px', fontWeight: 600 }}>
           Phạm vi Ứng dụng bị ảnh hưởng (Affected Apps, ngăn cách dấu phẩy)
-          <input
+          <input disabled={!isNew}
             type="text"
             className="vc-input"
             value={form.targetApps}
@@ -295,7 +141,7 @@ export function ReleaseNoteDetailPage({ id, onNavigate, onSaved, onToast }) {
                 key={app}
                 type="button"
                 className={`vc-btn ${commitFilterApp === app ? 'vc-btn-primary' : ''}`}
-                style={{ fontSize: '12px', padding: '4px 10px', minHeight: '28px' }}
+                style={{ fontSize: '12px', padding: '4px 10px', minHeight: '44px', minWidth:'44px' }}
                 onClick={() => setCommitFilterApp((cur) => (cur === app ? '' : app))}
                 title="Bấm để lọc Linked Commits theo ứng dụng này"
               >
@@ -307,7 +153,7 @@ export function ReleaseNoteDetailPage({ id, onNavigate, onSaved, onToast }) {
 
         <label style={{ display: 'grid', gap: '4px', fontSize: '13px', fontWeight: 600 }}>
           Tóm tắt thay đổi (Executive Summary) *
-          <textarea
+          <textarea disabled={!isNew}
             rows="2"
             className="vc-input"
             required
@@ -319,18 +165,18 @@ export function ReleaseNoteDetailPage({ id, onNavigate, onSaved, onToast }) {
       </form>
 
       {/* Split Markdown Editor / Live Preview */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(380px, 1fr))', gap: '16px', alignItems: 'stretch' }}>
-        <section className="vc-card" style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 380px), 1fr))', gap: '16px', alignItems: 'stretch' }}>
+        <section className="vc-card" style={{ display: 'flex', flexDirection: 'column', gap: '10px', minWidth: 0, maxWidth: '100%' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
             <h2 style={{ margin: 0, fontSize: '15.5px', fontWeight: 700 }}>Soạn thảo Markdown (Highlights)</h2>
             <div style={{ display: 'flex', gap: '5px', flexWrap: 'wrap' }}>
-              <button type="button" className="vc-btn" style={{ padding: '3px 8px', fontSize: '12px' }} onClick={() => insertSnippet('## Mục mới\n')}>H2</button>
-              <button type="button" className="vc-btn" style={{ padding: '3px 8px', fontSize: '12px' }} onClick={() => insertSnippet('- **Thay đổi**: ')}>• Bullet</button>
-              <button type="button" className="vc-btn" style={{ padding: '3px 8px', fontSize: '12px' }} onClick={() => insertSnippet('> [!IMPORTANT] Lưu ý triển khai\n')}>Callout</button>
-              <button type="button" className="vc-btn" style={{ padding: '3px 8px', fontSize: '12px' }} onClick={() => insertSnippet('| Ứng dụng | Thay đổi | Kiểm định |\n|---|---|---|\n| MiniDevHub | Full-Page | PASS |\n')}>Bảng</button>
+              <button disabled={!isNew} type="button" className="vc-btn" style={{ padding: '3px 8px', fontSize: '12px' }} onClick={() => insertSnippet('## Mục mới\n')}>H2</button>
+              <button disabled={!isNew} type="button" className="vc-btn" style={{ padding: '3px 8px', fontSize: '12px' }} onClick={() => insertSnippet('- **Thay đổi**: ')}>• Bullet</button>
+              <button disabled={!isNew} type="button" className="vc-btn" style={{ padding: '3px 8px', fontSize: '12px' }} onClick={() => insertSnippet('> [!IMPORTANT] Lưu ý triển khai\n')}>Callout</button>
+              <button disabled={!isNew} type="button" className="vc-btn" style={{ padding: '3px 8px', fontSize: '12px' }} onClick={() => insertSnippet('| Ứng dụng | Thay đổi | Kiểm định |\n|---|---|---|\n| [Ứng dụng] | [Thay đổi] | [Bằng chứng kiểm định] |\n')}>Bảng</button>
             </div>
           </div>
-          <textarea
+          <textarea disabled={!isNew}
             rows="16"
             className="vc-input"
             style={{ fontFamily: 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace', fontSize: '13px', lineHeight: 1.55, flex: 1, minHeight: '340px' }}
@@ -340,7 +186,7 @@ export function ReleaseNoteDetailPage({ id, onNavigate, onSaved, onToast }) {
           />
         </section>
 
-        <section className="vc-card" style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+        <section className="vc-card" style={{ display: 'flex', flexDirection: 'column', gap: '10px', minWidth: 0, maxWidth: '100%' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '1px solid #e2e8f0', paddingBottom: '8px' }}>
             <h2 style={{ margin: 0, fontSize: '15.5px', fontWeight: 700 }}>Xem trước trực tiếp (Live Preview)</h2>
             <span className="dh-badge dh-badge-green">Đồng bộ tức thì</span>
@@ -360,10 +206,10 @@ export function ReleaseNoteDetailPage({ id, onNavigate, onSaved, onToast }) {
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '10px', flexWrap: 'wrap', marginBottom: '12px' }}>
           <div>
             <h2 style={{ margin: 0, fontSize: '16px', fontWeight: 700 }}>
-              Linked Commits &amp; Affected Apps ({commits.length})
+              Commit tham khảo theo App ({commits.length})
             </h2>
             <div style={{ fontSize: '12.5px', color: '#64748b', marginTop: '2px' }}>
-              {commitFilterApp ? `Đang lọc commit của ứng dụng: ${commitFilterApp}` : 'Hiển thị các commit gần nhất trong hệ sinh thái · Bấm "Chèn vào Markdown" để trích dẫn SHA'}
+              {actualApp ? `Commit theo ứng dụng ${actualApp}; chưa chứng minh liên kết Release Note hay kết quả kiểm thử.` : 'Chọn đúng ứng dụng thuộc phạm vi ghi chú để xem commit; không tự lấy toàn hệ sinh thái.'}
             </div>
           </div>
           {commitFilterApp ? (
@@ -374,29 +220,29 @@ export function ReleaseNoteDetailPage({ id, onNavigate, onSaved, onToast }) {
         </div>
 
         <div className="vc-table-wrap" data-no-row-detail="true">
-          <table className="vc-table">
-            <thead>
-              <tr>
-                <th>SHA</th>
-                <th>Ứng dụng</th>
-                <th>Nội dung Commit</th>
-                <th>Tác giả</th>
-                <th>Thời điểm</th>
-                <th>Trích dẫn</th>
+          <table className="vc-table" role="table" data-dhx-table="cards" data-no-row-detail="true" aria-label="SHA · Ứng dụng">
+            <thead role="rowgroup">
+              <tr role="row">
+                <th scope="col" role="columnheader">SHA</th>
+                <th scope="col" role="columnheader">Ứng dụng</th>
+                <th scope="col" role="columnheader">Nội dung Commit</th>
+                <th scope="col" role="columnheader">Tác giả</th>
+                <th scope="col" role="columnheader">Thời điểm</th>
+                <th scope="col" role="columnheader">Trích dẫn</th>
               </tr>
             </thead>
-            <tbody>
+            <tbody role="rowgroup">
               {commits.map((c, idx) => (
-                <tr key={c.sha || c.shortSha || idx}>
-                  <td className="vc-cell-nowrap"><span className="dh-sha">{c.shortSha || String(c.sha || '').slice(0, 7)}</span></td>
-                  <td className="vc-cell-nowrap"><span className="dh-badge dh-badge-blue">{c.app || c.appName}</span></td>
-                  <td>{c.subject || c.message}</td>
-                  <td className="vc-cell-nowrap">{c.author}</td>
-                  <td className="vc-cell-nowrap" style={{ fontSize: '12px', color: '#64748b' }}>
+                <tr key={c.sha || c.shortSha || idx} data-dhx-record="true" role="row">
+                  <td className="vc-cell-nowrap" data-label={"SHA"} data-dhx-first="true" role="cell"><span className="dh-sha">{c.shortSha || String(c.sha || '').slice(0, 7)}</span></td>
+                  <td className="vc-cell-nowrap" data-label={"Ứng dụng"} role="cell"><span className="dh-badge dh-badge-blue">{c.app || c.appName}</span></td>
+                  <td data-label={"Nội dung Commit"} role="cell">{c.subject || c.message}</td>
+                  <td className="vc-cell-nowrap" data-label={"Tác giả"} role="cell">{c.author}</td>
+                  <td className="vc-cell-nowrap" style={{ fontSize: '12px', color: '#64748b' }} data-label={"Thời điểm"} role="cell">
                     {c.dateIso ? String(c.dateIso).slice(0, 16).replace('T', ' ') : (c.committedAt || c.date || '—')}
                   </td>
-                  <td className="vc-cell-nowrap">
-                    <button
+                  <td className="vc-cell-nowrap" data-label={"Trích dẫn"} data-dhx-action="true" role="cell">
+                    <button disabled={!isNew}
                       type="button"
                       className="vc-btn"
                       style={{ padding: '4px 9px', fontSize: '12px' }}
@@ -408,9 +254,9 @@ export function ReleaseNoteDetailPage({ id, onNavigate, onSaved, onToast }) {
                 </tr>
               ))}
               {commits.length === 0 && (
-                <tr>
-                  <td colSpan="6" style={{ textAlign: 'center', padding: '18px', color: '#64748b' }}>
-                    {commitsLoading ? 'Đang tải danh sách commit...' : 'Không có commit phù hợp bộ lọc hiện tại.'}
+                <tr role="row">
+                  <td colSpan="6" style={{ textAlign: 'center', padding: '18px', color: '#64748b' }} role="cell">
+                    {commitsLoading ? 'Đang tải đúng ứng dụng...' : commitsRead.error ? 'Chưa xác minh được danh sách commit.' : actualApp ? 'Không có commit phù hợp bộ lọc hiện tại.' : 'Chọn đúng App thuộc phạm vi để xem commit.'}
                   </td>
                 </tr>
               )}

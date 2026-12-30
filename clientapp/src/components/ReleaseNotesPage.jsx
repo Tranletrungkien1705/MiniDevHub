@@ -1,6 +1,8 @@
-import React, { useEffect, useState } from 'react';
+import '../styles/dhx-workbench-v2.css'
+import React, { useState } from 'react';
+import { useExactDevRead } from './useExactDevRead.js';
+import { exactPage, exactRelease } from './devReadState.mjs';
 import { useVinaPageExport } from '../vinacore-ui/index.js';
-import { downloadExportFile } from '../utils/exportDownload.js';
 
 export function ReleaseNotesPage({ refreshSignal, onNavigate, onToast }) {
   const [query, setQuery] = useState('');
@@ -8,26 +10,9 @@ export function ReleaseNotesPage({ refreshSignal, onNavigate, onToast }) {
   const [status, setStatus] = useState('all');
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(15);
-  const [data, setData] = useState(null);
-
-  const loadData = () => {
-    const params = new URLSearchParams({
-      q: query,
-      wave,
-      status,
-      page: String(page),
-      pageSize: String(pageSize)
-    });
-    fetch(`/api/release-notes?${params.toString()}`)
-      .then((r) => r.json())
-      .then((res) => setData(res))
-      .catch(() => onToast?.('Không tải được danh sách Release Notes.'));
-  };
-
-  useEffect(() => {
-    loadData();
-  }, [query, wave, status, page, pageSize, refreshSignal]);
-
+  const params=new URLSearchParams({q:query,wave,status,page:String(page),pageSize:String(pageSize)});
+  const {data,loading,error}=useExactDevRead('/api/release-notes?'+params.toString(),refreshSignal,x=>exactPage(x,page,pageSize,r=>exactRelease(r,r?.id)?.id));
+  useVinaPageExport(null);
   const openCreate = () => {
     onNavigate?.('/release-notes/new');
   };
@@ -36,44 +21,8 @@ export function ReleaseNotesPage({ refreshSignal, onNavigate, onToast }) {
     onNavigate?.(`/release-notes/${encodeURIComponent(item.id)}`);
   };
 
-  const handleDelete = async (item) => {
-    const res = await fetch(`/api/release-notes/${encodeURIComponent(item.id)}`, {
-      method: 'DELETE',
-      credentials: 'include'
-    });
-    if (res.ok) {
-      onToast?.(`Đã xóa ${item.releaseCode}`);
-      loadData();
-    } else {
-      onToast?.('Không xóa được bản ghi Release Note.');
-    }
-  };
-
-  const exportParams = new URLSearchParams({ query, wave, status }).toString();
-
-  useVinaPageExport(
-    {
-      title: 'Nhật ký Phát hành & Ghi chú Dev (Release Notes)',
-      excelLabel: 'Xuất Excel (.xlsx)',
-      pdfLabel: 'In / Tải PDF',
-      onExportExcel: () =>
-        downloadExportFile(
-          `/api/v1/export/release-notes.xlsx?${exportParams}`,
-          'MiniDevHub-ReleaseNotes.xlsx',
-          onToast
-        ),
-      onExportPdf: () =>
-        downloadExportFile(
-          `/api/v1/export/release-notes.pdf?${exportParams}`,
-          'MiniDevHub-ReleaseNotes.pdf',
-          onToast
-        )
-    },
-    [exportParams, onToast]
-  );
-
   return (
-    <div style={{ display: 'grid', gap: '14px' }}>
+    <div style={{ display: 'grid', gap: '14px' }} data-dhx-surface="release-notes">
       <div className="vc-card">
         <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '10px', marginBottom: '12px' }}>
           <div>
@@ -81,7 +30,7 @@ export function ReleaseNotesPage({ refreshSignal, onNavigate, onToast }) {
               Nhật ký Phát hành & Ghi chú Dev (Release Notes DB)
             </h2>
             <div style={{ fontSize: '13px', color: '#475569', marginTop: '2px' }}>
-              Quản trị lịch sử nâng cấp các Wave bằng ADO.NET DbCommand (SQLite / PostgreSQL)
+              Chỉ xem ghi chú đã lưu; không xác nhận Published/Verified thay cho bằng chứng kiểm thử. Xóa và xuất tạm giữ.
             </div>
           </div>
           <button type="button" className="vc-btn vc-btn-primary" onClick={openCreate}>
@@ -133,32 +82,32 @@ export function ReleaseNotesPage({ refreshSignal, onNavigate, onToast }) {
 
       <div className="vc-datagrid">
         <div className="vc-table-wrap" data-no-row-detail="true">
-          <table className="vc-table">
-            <thead>
-              <tr>
-                <th>Mã Release</th>
-                <th>Đợt (Wave)</th>
-                <th>Tiêu đề & Tóm tắt</th>
-                <th>Phạm vi App</th>
-                <th>Platform</th>
-                <th>Trạng thái</th>
-                <th>Tác giả</th>
-                <th>Thao tác</th>
+          <table className="vc-table" role="table" data-dhx-table="cards" data-no-row-detail="true" aria-label="Mã Release · Đợt (Wave)">
+            <thead role="rowgroup">
+              <tr role="row">
+                <th scope="col" role="columnheader">Mã Release</th>
+                <th scope="col" role="columnheader">Đợt (Wave)</th>
+                <th scope="col" role="columnheader">Tiêu đề & Tóm tắt</th>
+                <th scope="col" role="columnheader">Phạm vi App</th>
+                <th scope="col" role="columnheader">Platform</th>
+                <th scope="col" role="columnheader">Trạng thái</th>
+                <th scope="col" role="columnheader">Tác giả</th>
+                <th scope="col" role="columnheader">Thao tác</th>
               </tr>
             </thead>
-            <tbody>
+            <tbody role="rowgroup">
               {!(data?.items?.length) ? (
-                <tr><td colSpan="8" style={{ textAlign: 'center', padding: '20px', color: '#64748b' }}>Chưa có ghi chú phát hành nào.</td></tr>
+                <tr role="row"><td colSpan="8" style={{ textAlign: 'center', padding: '20px', color: '#64748b' }} role="cell">{loading?'Đang tải đúng bộ lọc…':error?'Chưa xác minh được danh sách.':'Chưa có ghi chú phát hành nào.'}</td></tr>
               ) : (
                 data.items.map((r) => (
-                  <tr key={r.id} style={{ cursor: 'pointer' }} onClick={() => openDetail(r)}>
-                    <td className="vc-cell-nowrap">
+                  <tr key={r.id} style={{ cursor: 'pointer' }} onClick={() => openDetail(r)} data-dhx-record="true" role="row">
+                    <td className="vc-cell-nowrap" data-label={"Mã Release"} data-dhx-first="true" role="cell">
                       <span className="dh-sha">{r.releaseCode}</span>
                     </td>
-                    <td className="vc-cell-nowrap">
+                    <td className="vc-cell-nowrap" data-label={"Đợt (Wave)"} role="cell">
                       <span className="dh-badge dh-badge-blue">{r.waveTag}</span>
                     </td>
-                    <td>
+                    <td data-label={"Tiêu đề & Tóm tắt"} role="cell">
                       <button
                         type="button"
                         onClick={(e) => { e.stopPropagation(); openDetail(r); }}
@@ -168,18 +117,18 @@ export function ReleaseNotesPage({ refreshSignal, onNavigate, onToast }) {
                       </button>
                       <div style={{ fontSize: '12px', color: '#475569', marginTop: '3px' }}>{r.summary}</div>
                     </td>
-                    <td>{r.targetApps}</td>
-                    <td className="vc-cell-nowrap">{r.platformVersion}</td>
-                    <td className="vc-cell-nowrap">
+                    <td data-label={"Phạm vi App"} role="cell">{r.targetApps}</td>
+                    <td className="vc-cell-nowrap" data-label={"Platform"} role="cell">{r.platformVersion}</td>
+                    <td className="vc-cell-nowrap" data-label={"Trạng thái"} role="cell">
                       <span className={`dh-badge ${r.status === 'Verified' ? 'dh-badge-green' : r.status === 'Published' ? 'dh-badge-blue' : 'dh-badge-amber'}`}>
                         {r.status}
                       </span>
                     </td>
-                    <td className="vc-cell-nowrap">{r.author}</td>
-                    <td className="vc-cell-nowrap" onClick={(e) => e.stopPropagation()}>
+                    <td className="vc-cell-nowrap" data-label={"Tác giả"} role="cell">{r.author}</td>
+                    <td className="vc-cell-nowrap" onClick={(e) => e.stopPropagation()} data-label={"Thao tác"} data-dhx-action="true" role="cell">
                       <div style={{ display: 'flex', gap: '6px' }}>
                         <button type="button" className="vc-btn" onClick={() => openDetail(r)}>Mở Editor</button>
-                        <button type="button" className="vc-btn vc-btn-pdf" onClick={() => handleDelete(r)}>Xóa</button>
+                        <button type="button" className="vc-btn vc-btn-pdf" disabled title="Chưa kiểm định quyền và bản ghi">Xóa</button>
                       </div>
                     </td>
                   </tr>
@@ -192,7 +141,7 @@ export function ReleaseNotesPage({ refreshSignal, onNavigate, onToast }) {
         <div className="vc-pagination">
           <div>
             Trang <strong>{data?.page ?? 1}</strong> / <strong>{data?.totalPages ?? 1}</strong> · Tổng{' '}
-            <strong>{data?.total ?? 0}</strong> bản ghi
+            <strong>{data?.total ?? '—'}</strong> bản ghi
           </div>
           <div className="vc-pagination-controls">
             <label style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>

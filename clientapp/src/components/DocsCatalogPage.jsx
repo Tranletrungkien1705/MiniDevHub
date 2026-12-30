@@ -1,6 +1,8 @@
-import React, { useEffect, useState } from 'react';
+import '../styles/dhx-workbench-v2.css'
+import React, { useState } from 'react';
+import { useExactDevRead } from './useExactDevRead.js';
+import { exactDocList, exactDoc } from './devReadState.mjs';
 import { useVinaPageExport } from '../vinacore-ui/index.js';
-import { downloadExportFile } from '../utils/exportDownload.js';
 import { MarkdownViewer } from './MarkdownViewer.jsx';
 
 const CATEGORIES = [
@@ -16,84 +18,16 @@ export function DocsCatalogPage({ slug, onNavigate, onToast }) {
   const [query, setQuery] = useState('');
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(15);
-  const [catalog, setCatalog] = useState(null);
-  const [detail, setDetail] = useState(null);
-  const [loading, setLoading] = useState(false);
-
-  useEffect(() => {
-    if (slug) {
-      setLoading(true);
-      fetch(`/api/docs/${encodeURIComponent(slug)}`)
-        .then((r) => (r.ok ? r.json() : null))
-        .then((data) => setDetail(data))
-        .catch(() => onToast?.('Không tải được chi tiết tài liệu.'))
-        .finally(() => setLoading(false));
-      return;
-    }
-    setDetail(null);
-  }, [slug]);
-
-  useEffect(() => {
-    if (slug) return;
-    setLoading(true);
-    const params = new URLSearchParams({
-      category,
-      q: query,
-      page: String(page),
-      pageSize: String(pageSize)
-    });
-    fetch(`/api/docs?${params.toString()}`)
-      .then((r) => r.json())
-      .then((data) => setCatalog(data))
-      .catch(() => onToast?.('Lỗi tải danh mục tài liệu.'))
-      .finally(() => setLoading(false));
-  }, [slug, category, query, page, pageSize]);
-
-  const activeDocSlug = detail?.meta?.slug || null;
-  const activeDocTitle = detail?.meta?.title || null;
-  useVinaPageExport(
-    slug
-      ? activeDocSlug
-        ? {
-            title: activeDocTitle || activeDocSlug,
-            excelLabel: 'Xuất Excel (.xlsx)',
-            pdfLabel: 'In / Tải PDF',
-            onExportExcel: () =>
-              downloadExportFile(
-                `/api/v1/export/docs/${encodeURIComponent(activeDocSlug)}.xlsx`,
-                `${activeDocSlug}.xlsx`,
-                onToast
-              ),
-            onExportPdf: () =>
-              downloadExportFile(
-                `/api/v1/export/docs/${encodeURIComponent(activeDocSlug)}.pdf`,
-                `${activeDocSlug}.pdf`,
-                onToast
-              )
-          }
-        : null
-      : {
-          title: 'Kho Tài liệu Kiến trúc & 36 Blueprint Nghiệp vụ',
-          excelLabel: 'Xuất Excel (.xlsx)',
-          pdfLabel: 'In / Tải PDF',
-          onExportExcel: () => {
-            const qs = new URLSearchParams({ category, query }).toString();
-            return downloadExportFile(`/api/v1/export/docs.xlsx?${qs}`, 'MiniDevHub-TaiLieu-Blueprints.xlsx', onToast);
-          },
-          onExportPdf: () => {
-            const qs = new URLSearchParams({ category, query }).toString();
-            return downloadExportFile(`/api/v1/export/docs.pdf?${qs}`, 'MiniDevHub-TaiLieu-Blueprints.pdf', onToast);
-          }
-        },
-    [slug, activeDocSlug, activeDocTitle, category, query, onToast]
-  );
-
+  const params=new URLSearchParams({category,q:query,page:String(page),pageSize:String(pageSize)});
+  const current=useExactDevRead(slug?'/api/docs/'+encodeURIComponent(slug):'/api/docs?'+params.toString(),null,x=>slug?exactDoc(x,slug):exactDocList(x,page,pageSize));
+  const catalog=slug?null:current.data, detail=slug?current.data:null, loading=current.loading;
+  useVinaPageExport(null);
   if (slug) {
-    if (loading) return <div className="vc-card">Đang tải nội dung Markdown...</div>;
+    if (loading) return <div className="vc-card" data-dhx-surface="docs">Đang tải nội dung Markdown...</div>;
     if (!detail) {
       return (
-        <div className="vc-card">
-          <p>Không tìm thấy tài liệu <code>{slug}</code>.</p>
+        <div className="vc-card" data-dhx-surface="docs">
+          <p>Chưa xác minh được đúng tài liệu <code>{slug}</code>.</p>
           <button type="button" className="vc-btn vc-btn-primary" onClick={() => onNavigate('/docs')}>
             ← Quay lại Kho Tài liệu
           </button>
@@ -103,7 +37,7 @@ export function DocsCatalogPage({ slug, onNavigate, onToast }) {
 
     const { meta, markdownContent, relatedDocs } = detail;
     return (
-      <div style={{ display: 'grid', gap: '14px' }}>
+      <div style={{ display: 'grid', gap: '14px' }} data-dhx-surface="docs">
         <div className="vc-card" style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '10px' }}>
           <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '10px' }}>
             <button type="button" className="vc-btn" onClick={() => onNavigate('/docs')}>
@@ -115,13 +49,7 @@ export function DocsCatalogPage({ slug, onNavigate, onToast }) {
               {meta.wordCount.toLocaleString('vi-VN')} từ · {meta.lineCount.toLocaleString('vi-VN')} dòng · {meta.headingCount} đề mục
             </span>
           </div>
-          <a
-            href={`/api/v1/export/docs/${encodeURIComponent(meta.slug)}.md`}
-            className="vc-btn vc-btn-xml"
-            download={`${meta.slug}.md`}
-          >
-            Tải Markdown (.md)
-          </a>
+          <button type="button" className="vc-btn vc-btn-xml" disabled title="Cần kiểm định đúng bản tài liệu và phiên">Tải Markdown: tạm giữ</button>
         </div>
 
         <div className="dh-doc-layout">
@@ -169,7 +97,7 @@ export function DocsCatalogPage({ slug, onNavigate, onToast }) {
   }
 
   return (
-    <div style={{ display: 'grid', gap: '14px' }}>
+    <div style={{ display: 'grid', gap: '14px' }} data-dhx-surface="docs">
       <div className="vc-card">
         <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '10px', marginBottom: '12px' }}>
           <div>
@@ -177,7 +105,7 @@ export function DocsCatalogPage({ slug, onNavigate, onToast }) {
               Kho Tài liệu Kiến trúc & 36 Blueprint Nghiệp vụ
             </h2>
             <div style={{ fontSize: '13px', color: '#475569', marginTop: '2px' }}>
-              Tìm kiếm toàn văn (Full-Text Search) trên {catalog?.coreDocCount ?? 9} tài liệu lõi & {catalog?.blueprintCount ?? 36} bản thiết kế Ultra Pro
+              Tìm kiếm toàn văn (Full-Text Search) trên {catalog?.coreDocCount ?? '—'} tài liệu lõi & {catalog?.blueprintCount ?? '—'} bản thiết kế Ultra Pro
             </div>
           </div>
         </div>
@@ -217,25 +145,25 @@ export function DocsCatalogPage({ slug, onNavigate, onToast }) {
 
       <div className="vc-datagrid">
         <div className="vc-table-wrap">
-          <table className="vc-table">
-            <thead>
-              <tr>
-                <th>Tài liệu & Đoạn trích tìm kiếm</th>
-                <th>Nhóm</th>
-                <th>Phạm vi App</th>
-                <th className="vc-cell-num">Số từ</th>
-                <th>Thao tác</th>
+          <table className="vc-table" role="table" data-dhx-table="cards" data-no-row-detail="true" aria-label="Tài liệu & Đoạn trích tìm kiếm · Nhóm">
+            <thead role="rowgroup">
+              <tr role="row">
+                <th scope="col" role="columnheader">Tài liệu & Đoạn trích tìm kiếm</th>
+                <th scope="col" role="columnheader">Nhóm</th>
+                <th scope="col" role="columnheader">Phạm vi App</th>
+                <th className="vc-cell-num" scope="col" role="columnheader">Số từ</th>
+                <th scope="col" role="columnheader">Thao tác</th>
               </tr>
             </thead>
-            <tbody>
+            <tbody role="rowgroup">
               {loading ? (
-                <tr><td colSpan="5" style={{ textAlign: 'center', padding: '20px' }}>Đang tìm kiếm toàn văn...</td></tr>
+                <tr role="row"><td colSpan="5" style={{ textAlign: 'center', padding: '20px' }} role="cell">Đang tìm kiếm toàn văn...</td></tr>
               ) : !(catalog?.items?.length) ? (
-                <tr><td colSpan="5" style={{ textAlign: 'center', padding: '20px', color: '#64748b' }}>Không tìm thấy tài liệu phù hợp.</td></tr>
+                <tr role="row"><td colSpan="5" style={{ textAlign: 'center', padding: '20px', color: '#64748b' }} role="cell">{current.error?'Chưa xác minh được danh mục.':'Không tìm thấy tài liệu phù hợp.'}</td></tr>
               ) : (
                 catalog.items.map((d) => (
-                  <tr key={d.slug}>
-                    <td>
+                  <tr key={d.slug} data-dhx-record="true" role="row">
+                    <td data-label={"Tài liệu & Đoạn trích tìm kiếm"} data-dhx-first="true" role="cell">
                       <button
                         type="button"
                         onClick={() => onNavigate(`/docs/${d.slug}`)}
@@ -247,26 +175,19 @@ export function DocsCatalogPage({ slug, onNavigate, onToast }) {
                         {d.snippet || d.summary}
                       </div>
                     </td>
-                    <td className="vc-cell-nowrap">
+                    <td className="vc-cell-nowrap" data-label={"Nhóm"} role="cell">
                       <span className={`dh-badge ${d.docType === 'blueprint' ? 'dh-badge-blue' : 'dh-badge-green'}`}>
                         {d.category}
                       </span>
                     </td>
-                    <td className="vc-cell-nowrap" style={{ fontWeight: 600 }}>{d.appName}</td>
-                    <td className="vc-cell-num">{d.wordCount.toLocaleString('vi-VN')}</td>
-                    <td className="vc-cell-nowrap">
+                    <td className="vc-cell-nowrap" style={{ fontWeight: 600 }} data-label={"Phạm vi App"} role="cell">{d.appName}</td>
+                    <td className="vc-cell-num" data-label={"Số từ"} role="cell">{d.wordCount.toLocaleString('vi-VN')}</td>
+                    <td className="vc-cell-nowrap" data-label={"Thao tác"} data-dhx-action="true" role="cell">
                       <div style={{ display: 'flex', gap: '6px' }}>
                         <button type="button" className="vc-btn vc-btn-primary" onClick={() => onNavigate(`/docs/${d.slug}`)}>
                           Đọc
                         </button>
-                        <a
-                          href={`/api/v1/export/docs/${encodeURIComponent(d.slug)}.pdf`}
-                          className="vc-btn vc-btn-pdf"
-                          target="_blank"
-                          rel="noopener noreferrer"
-                        >
-                          PDF
-                        </a>
+                        <button type="button" className="vc-btn vc-btn-pdf" disabled title="Cần kiểm định đúng tài liệu và phiên">PDF</button>
                       </div>
                     </td>
                   </tr>
@@ -279,7 +200,7 @@ export function DocsCatalogPage({ slug, onNavigate, onToast }) {
         <div className="vc-pagination">
           <div>
             Trang <strong>{catalog?.page ?? 1}</strong> / <strong>{catalog?.totalPages ?? 1}</strong> · Tổng{' '}
-            <strong>{catalog?.total ?? 0}</strong> tài liệu
+            <strong>{catalog?.total ?? '—'}</strong> tài liệu
           </div>
           <div className="vc-pagination-controls">
             <label style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>

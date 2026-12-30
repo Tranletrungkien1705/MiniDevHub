@@ -1,3 +1,4 @@
+import '../styles/dhx-workbench-v2.css'
 import React, { useEffect, useState } from 'react';
 import { useVinaPageExport } from '../vinacore-ui/index.js';
 import { downloadExportFile } from '../utils/exportDownload.js';
@@ -56,7 +57,7 @@ export function GitHistoryPage({ onToast }) {
   );
 
   return (
-    <div style={{ display: 'grid', gap: '14px' }}>
+    <div style={{ display: 'grid', gap: '14px' }} data-dhx-surface="git-history">
       <div className="vc-card">
         <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '10px', marginBottom: '12px' }}>
           <div>
@@ -168,33 +169,33 @@ export function GitHistoryPage({ onToast }) {
           </div>
         ) : (
           <div className="vc-table-wrap">
-            <table className="vc-table">
-              <thead>
-                <tr>
-                  <th>Ứng dụng</th>
-                  <th>Branch</th>
-                  <th>SHA</th>
-                  <th>Wave</th>
-                  <th>Thời gian</th>
-                  <th>Tác giả</th>
-                  <th className="vc-cell-num">Files</th>
-                  <th>Nội dung Commit</th>
+            <table className="vc-table" role="table" data-dhx-table="cards" data-no-row-detail="true" aria-label="Ứng dụng · Branch">
+              <thead role="rowgroup">
+                <tr role="row">
+                  <th scope="col" role="columnheader">Ứng dụng</th>
+                  <th scope="col" role="columnheader">Branch</th>
+                  <th scope="col" role="columnheader">SHA</th>
+                  <th scope="col" role="columnheader">Wave</th>
+                  <th scope="col" role="columnheader">Thời gian</th>
+                  <th scope="col" role="columnheader">Tác giả</th>
+                  <th className="vc-cell-num" scope="col" role="columnheader">Files</th>
+                  <th scope="col" role="columnheader">Nội dung Commit</th>
                 </tr>
               </thead>
-              <tbody>
+              <tbody role="rowgroup">
                 {!(data?.items?.length) ? (
-                  <tr><td colSpan="8" style={{ textAlign: 'center', padding: '20px', color: '#64748b' }}>Không có commit khớp bộ lọc.</td></tr>
+                  <tr role="row"><td colSpan="8" style={{ textAlign: 'center', padding: '20px', color: '#64748b' }} role="cell">Không có commit khớp bộ lọc.</td></tr>
                 ) : (
                   data.items.map((c) => (
-                    <tr key={c.id}>
-                      <td className="vc-cell-nowrap" style={{ fontWeight: 700 }}>{c.app}</td>
-                      <td className="vc-cell-nowrap">{c.branch}</td>
-                      <td><span className="dh-sha">{c.shortSha}</span></td>
-                      <td className="vc-cell-nowrap"><span className="dh-badge dh-badge-blue">{c.waveTag}</span></td>
-                      <td className="vc-cell-nowrap">{String(c.dateIso).slice(0, 16).replace('T', ' ')}</td>
-                      <td className="vc-cell-nowrap">{c.author}</td>
-                      <td className="vc-cell-num">{c.filesChanged} (+{c.insertions}/-{c.deletions})</td>
-                      <td>{c.subject}</td>
+                    <tr key={c.id} data-dhx-record="true" role="row">
+                      <td className="vc-cell-nowrap" style={{ fontWeight: 700 }} data-label={"Ứng dụng"} data-dhx-first="true" role="cell">{c.app}</td>
+                      <td className="vc-cell-nowrap" data-label={"Branch"} role="cell">{c.branch}</td>
+                      <td data-label={"SHA"} role="cell"><span className="dh-sha">{c.shortSha}</span></td>
+                      <td className="vc-cell-nowrap" data-label={"Wave"} role="cell"><span className="dh-badge dh-badge-blue">{c.waveTag}</span></td>
+                      <td className="vc-cell-nowrap" data-label={"Thời gian"} role="cell">{String(c.dateIso).slice(0, 16).replace('T', ' ')}</td>
+                      <td className="vc-cell-nowrap" data-label={"Tác giả"} role="cell">{c.author}</td>
+                      <td className="vc-cell-num" data-label={"Files"} role="cell">{c.filesChanged} (+{c.insertions}/-{c.deletions})</td>
+                      <td data-label={"Nội dung Commit"} role="cell">{c.subject}</td>
                     </tr>
                   ))
                 )}

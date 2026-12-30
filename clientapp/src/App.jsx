@@ -419,7 +419,8 @@ function AppInner() {
   }
 
   const activeSkyKey = route.view === 'docs' && route.slug ? `doc:${route.slug}` : activeNavKey;
-  const showPageExport = Boolean(exportConfig?.onExportExcel || exportConfig?.onExportPdf);
+  const heldReadScope = ['docs','release-notes','release-notes-detail'].includes(route.view);
+  const showPageExport = !heldReadScope && Boolean(exportConfig?.onExportExcel || exportConfig?.onExportPdf);
 
   return (
     <div className="vsky-shell">
@@ -553,7 +554,7 @@ function AppInner() {
         </div>
       ) : null}
 
-      <VinaCopilotDrawer
+      {!heldReadScope && <VinaCopilotDrawer
         key={`${session?.email || session?.userId || 'guest'}-${(session?.roles || ['Guest']).join(',')}`}
         botName="DevHubCopilot"
         ssoLoginUrl="/api/auth/sso/login"
@@ -569,7 +570,7 @@ function AppInner() {
           setReleaseRefresh((n) => n + 1);
           showToast('DevHubCopilot đã xác nhận ghi Release Note.');
         }}
-      />
+      />}
 
       {toast ? (
         <div className="dh-toast" role="status">

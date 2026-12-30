@@ -1,3 +1,4 @@
+import '../styles/dhx-workbench-v2.css'
 import React, { useEffect, useMemo, useState } from 'react';
 import { VinaDataGrid, useVinaPageExport } from '../vinacore-ui/index.js';
 import { downloadExportFile } from '../utils/exportDownload.js';
@@ -144,7 +145,7 @@ export function PlatformLibPage({ onToast }) {
   }, [data]);
 
   return (
-    <div style={{ display: 'grid', gap: '14px' }}>
+    <div style={{ display: 'grid', gap: '14px' }} data-dhx-surface="platform-lib">
       <div className="vc-card">
         <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '10px', marginBottom: '12px' }}>
           <div>

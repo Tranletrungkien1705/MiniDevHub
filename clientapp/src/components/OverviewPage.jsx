@@ -1,3 +1,4 @@
+import '../styles/dhx-workbench-v2.css'
 import React, { useEffect, useMemo, useState } from 'react';
 import { useVinaPageExport } from '../vinacore-ui/index.js';
 import { downloadExportFile } from '../utils/exportDownload.js';
@@ -53,7 +54,7 @@ export function OverviewPage({ onNavigate, onToast }) {
   ].filter(Boolean);
 
   return (
-    <div className="cb" data-dash="bang-dieu-khien">
+    <div className="cb" data-dash="bang-dieu-khien" data-dhx-surface="overview">
       <section className="cb-top">
         <div className="cb-panel">
           {block('overview', 170, (o) => (
